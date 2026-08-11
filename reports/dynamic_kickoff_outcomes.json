@@ -1,0 +1,357 @@
+{
+  "created_at": "2026-08-07T23:31:26.103459+00:00",
+  "definition": "standard non-onside kickoffs under the dynamic kickoff era",
+  "diagnostics": {
+    "raw_clean_kickoffs": 5884,
+    "standard_kickoffs": 5775,
+    "excluded_onside_or_own_recovery": 109,
+    "unclassified": 41
+  },
+  "combined": {
+    "rows": 5775,
+    "outcomes": {
+      "boundary_or_landing_zone_placement": {
+        "count": 117,
+        "probability": 0.02025974025974026,
+        "representative_own_yard_median": 40.0,
+        "duration_rows": 117,
+        "duration_mean": 0.37606837606837606,
+        "duration_median": 0.0,
+        "duration_q25": 0.0,
+        "duration_q75": 0.0
+      },
+      "receiving_turnover": {
+        "count": 27,
+        "probability": 0.004675324675324675,
+        "representative_own_yard_median": 73.0,
+        "duration_rows": 26,
+        "duration_mean": 6.461538461538462,
+        "duration_median": 6.0,
+        "duration_q25": 6.0,
+        "duration_q75": 7.0
+      },
+      "return_opponent_half": {
+        "count": 72,
+        "probability": 0.012467532467532468,
+        "representative_own_yard_median": 57.0,
+        "duration_rows": 72,
+        "duration_mean": 8.791666666666666,
+        "duration_median": 9.0,
+        "duration_q25": 8.0,
+        "duration_q75": 10.0
+      },
+      "return_own_1_20": {
+        "count": 336,
+        "probability": 0.05818181818181818,
+        "representative_own_yard_median": 17.0,
+        "duration_rows": 333,
+        "duration_mean": 6.018018018018018,
+        "duration_median": 6.0,
+        "duration_q25": 5.0,
+        "duration_q75": 7.0
+      },
+      "return_own_21_25": {
+        "count": 542,
+        "probability": 0.09385281385281385,
+        "representative_own_yard_median": 24.0,
+        "duration_rows": 539,
+        "duration_mean": 5.602968460111318,
+        "duration_median": 5.0,
+        "duration_q25": 5.0,
+        "duration_q75": 6.0
+      },
+      "return_own_26_30": {
+        "count": 1052,
+        "probability": 0.18216450216450217,
+        "representative_own_yard_median": 28.0,
+        "duration_rows": 1051,
+        "duration_mean": 5.752616555661275,
+        "duration_median": 6.0,
+        "duration_q25": 5.0,
+        "duration_q75": 6.0
+      },
+      "return_own_31_35": {
+        "count": 728,
+        "probability": 0.12606060606060607,
+        "representative_own_yard_median": 32.0,
+        "duration_rows": 728,
+        "duration_mean": 5.972527472527473,
+        "duration_median": 6.0,
+        "duration_q25": 5.0,
+        "duration_q75": 7.0
+      },
+      "return_own_36_50": {
+        "count": 356,
+        "probability": 0.06164502164502165,
+        "representative_own_yard_median": 39.0,
+        "duration_rows": 354,
+        "duration_mean": 6.632768361581921,
+        "duration_median": 6.0,
+        "duration_q25": 6.0,
+        "duration_q75": 7.0
+      },
+      "return_touchdown": {
+        "count": 13,
+        "probability": 0.002251082251082251,
+        "representative_own_yard_median": 30.0,
+        "duration_rows": 13,
+        "duration_mean": 12.538461538461538,
+        "duration_median": 13.0,
+        "duration_q25": 12.0,
+        "duration_q75": 13.0
+      },
+      "touchback": {
+        "count": 2491,
+        "probability": 0.43134199134199136,
+        "representative_own_yard_median": 30.0,
+        "duration_rows": 2478,
+        "duration_mean": 0.24656981436642453,
+        "duration_median": 0.0,
+        "duration_q25": 0.0,
+        "duration_q75": 0.0
+      },
+      "unclassified": {
+        "count": 41,
+        "probability": 0.0070995670995670996,
+        "representative_own_yard_median": 29.0,
+        "duration_rows": 30,
+        "duration_mean": 10.366666666666667,
+        "duration_median": 9.0,
+        "duration_q25": 5.25,
+        "duration_q75": 16.0
+      }
+    }
+  },
+  "by_season": {
+    "2024": {
+      "rows": 2900,
+      "outcomes": {
+        "boundary_or_landing_zone_placement": {
+          "count": 34,
+          "probability": 0.011724137931034483,
+          "representative_own_yard_median": 40.0,
+          "duration_rows": 34,
+          "duration_mean": 0.0,
+          "duration_median": 0.0,
+          "duration_q25": 0.0,
+          "duration_q75": 0.0
+        },
+        "receiving_turnover": {
+          "count": 12,
+          "probability": 0.004137931034482759,
+          "representative_own_yard_median": 72.0,
+          "duration_rows": 11,
+          "duration_mean": 6.454545454545454,
+          "duration_median": 6.0,
+          "duration_q25": 5.5,
+          "duration_q75": 7.0
+        },
+        "return_opponent_half": {
+          "count": 27,
+          "probability": 0.009310344827586206,
+          "representative_own_yard_median": 60.0,
+          "duration_rows": 27,
+          "duration_mean": 8.666666666666666,
+          "duration_median": 9.0,
+          "duration_q25": 8.0,
+          "duration_q75": 10.0
+        },
+        "return_own_1_20": {
+          "count": 109,
+          "probability": 0.037586206896551726,
+          "representative_own_yard_median": 16.0,
+          "duration_rows": 109,
+          "duration_mean": 5.889908256880734,
+          "duration_median": 6.0,
+          "duration_q25": 5.0,
+          "duration_q75": 7.0
+        },
+        "return_own_21_25": {
+          "count": 198,
+          "probability": 0.06827586206896552,
+          "representative_own_yard_median": 24.0,
+          "duration_rows": 196,
+          "duration_mean": 5.591836734693878,
+          "duration_median": 5.0,
+          "duration_q25": 5.0,
+          "duration_q75": 6.0
+        },
+        "return_own_26_30": {
+          "count": 317,
+          "probability": 0.10931034482758621,
+          "representative_own_yard_median": 28.0,
+          "duration_rows": 316,
+          "duration_mean": 5.8765822784810124,
+          "duration_median": 6.0,
+          "duration_q25": 5.0,
+          "duration_q75": 6.25
+        },
+        "return_own_31_35": {
+          "count": 191,
+          "probability": 0.06586206896551725,
+          "representative_own_yard_median": 32.0,
+          "duration_rows": 191,
+          "duration_mean": 6.193717277486911,
+          "duration_median": 6.0,
+          "duration_q25": 5.0,
+          "duration_q75": 7.0
+        },
+        "return_own_36_50": {
+          "count": 106,
+          "probability": 0.036551724137931035,
+          "representative_own_yard_median": 40.0,
+          "duration_rows": 105,
+          "duration_mean": 6.904761904761905,
+          "duration_median": 6.0,
+          "duration_q25": 6.0,
+          "duration_q75": 8.0
+        },
+        "return_touchdown": {
+          "count": 6,
+          "probability": 0.0020689655172413794,
+          "representative_own_yard_median": 30.0,
+          "duration_rows": 6,
+          "duration_mean": 12.666666666666666,
+          "duration_median": 13.0,
+          "duration_q25": 12.25,
+          "duration_q75": 13.0
+        },
+        "touchback": {
+          "count": 1880,
+          "probability": 0.6482758620689655,
+          "representative_own_yard_median": 30.0,
+          "duration_rows": 1869,
+          "duration_mean": 0.20117710005350456,
+          "duration_median": 0.0,
+          "duration_q25": 0.0,
+          "duration_q75": 0.0
+        },
+        "unclassified": {
+          "count": 20,
+          "probability": 0.006896551724137931,
+          "representative_own_yard_median": 30.0,
+          "duration_rows": 15,
+          "duration_mean": 11.0,
+          "duration_median": 14.0,
+          "duration_q25": 5.5,
+          "duration_q75": 16.0
+        }
+      }
+    },
+    "2025": {
+      "rows": 2875,
+      "outcomes": {
+        "boundary_or_landing_zone_placement": {
+          "count": 83,
+          "probability": 0.028869565217391303,
+          "representative_own_yard_median": 40.0,
+          "duration_rows": 83,
+          "duration_mean": 0.5301204819277109,
+          "duration_median": 0.0,
+          "duration_q25": 0.0,
+          "duration_q75": 0.0
+        },
+        "receiving_turnover": {
+          "count": 15,
+          "probability": 0.0052173913043478265,
+          "representative_own_yard_median": 74.0,
+          "duration_rows": 15,
+          "duration_mean": 6.466666666666667,
+          "duration_median": 6.0,
+          "duration_q25": 6.0,
+          "duration_q75": 7.0
+        },
+        "return_opponent_half": {
+          "count": 45,
+          "probability": 0.01565217391304348,
+          "representative_own_yard_median": 56.0,
+          "duration_rows": 45,
+          "duration_mean": 8.866666666666667,
+          "duration_median": 9.0,
+          "duration_q25": 8.0,
+          "duration_q75": 10.0
+        },
+        "return_own_1_20": {
+          "count": 227,
+          "probability": 0.07895652173913044,
+          "representative_own_yard_median": 17.0,
+          "duration_rows": 224,
+          "duration_mean": 6.080357142857143,
+          "duration_median": 6.0,
+          "duration_q25": 5.0,
+          "duration_q75": 7.0
+        },
+        "return_own_21_25": {
+          "count": 344,
+          "probability": 0.11965217391304347,
+          "representative_own_yard_median": 24.0,
+          "duration_rows": 343,
+          "duration_mean": 5.60932944606414,
+          "duration_median": 5.0,
+          "duration_q25": 5.0,
+          "duration_q75": 6.0
+        },
+        "return_own_26_30": {
+          "count": 735,
+          "probability": 0.25565217391304346,
+          "representative_own_yard_median": 28.0,
+          "duration_rows": 735,
+          "duration_mean": 5.699319727891156,
+          "duration_median": 5.0,
+          "duration_q25": 5.0,
+          "duration_q75": 6.0
+        },
+        "return_own_31_35": {
+          "count": 537,
+          "probability": 0.18678260869565216,
+          "representative_own_yard_median": 32.0,
+          "duration_rows": 537,
+          "duration_mean": 5.893854748603352,
+          "duration_median": 6.0,
+          "duration_q25": 5.0,
+          "duration_q75": 7.0
+        },
+        "return_own_36_50": {
+          "count": 250,
+          "probability": 0.08695652173913043,
+          "representative_own_yard_median": 39.0,
+          "duration_rows": 249,
+          "duration_mean": 6.518072289156627,
+          "duration_median": 6.0,
+          "duration_q25": 6.0,
+          "duration_q75": 7.0
+        },
+        "return_touchdown": {
+          "count": 7,
+          "probability": 0.002434782608695652,
+          "representative_own_yard_median": 29.0,
+          "duration_rows": 7,
+          "duration_mean": 12.428571428571429,
+          "duration_median": 13.0,
+          "duration_q25": 12.0,
+          "duration_q75": 13.0
+        },
+        "touchback": {
+          "count": 611,
+          "probability": 0.2125217391304348,
+          "representative_own_yard_median": 35.0,
+          "duration_rows": 609,
+          "duration_mean": 0.38587848932676516,
+          "duration_median": 0.0,
+          "duration_q25": 0.0,
+          "duration_q75": 0.0
+        },
+        "unclassified": {
+          "count": 21,
+          "probability": 0.007304347826086957,
+          "representative_own_yard_median": 29.0,
+          "duration_rows": 15,
+          "duration_mean": 9.733333333333333,
+          "duration_median": 8.0,
+          "duration_q25": 5.5,
+          "duration_q75": 14.5
+        }
+      }
+    }
+  }
+}

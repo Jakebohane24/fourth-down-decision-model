@@ -1,0 +1,449 @@
+{
+  "created_at": "2026-08-06T00:26:09.669788+00:00",
+  "status": "development_go_logistic_yardline_split",
+  "cutoff_yardline_100": 38.0,
+  "cutoff_selection": "median of 2016-2022 training attempts only",
+  "regions": {
+    "closer_to_goal": "yardline_100 <= 38",
+    "farther_from_goal": "yardline_100 > 38"
+  },
+  "training_rows": {
+    "global": 4436,
+    "closer_to_goal": 2301,
+    "farther_from_goal": 2135
+  },
+  "models": {
+    "global_logistic": {
+      "validation": {
+        "all_plays": {
+          "rows": 824,
+          "multiclass_log_loss": 0.7158917451781707,
+          "multiclass_brier": 0.46466572044004056,
+          "conversion_log_loss": 0.6214691657167889,
+          "conversion_brier": 0.2172971499249901,
+          "class_brier": {
+            "failed": 0.2172971499249901,
+            "converted_non_touchdown": 0.19908137985287888,
+            "touchdown": 0.04828719066217154
+          },
+          "class_rows": {
+            "failed": 391,
+            "converted_non_touchdown": 368,
+            "touchdown": 65
+          }
+        },
+        "closer_to_goal": {
+          "rows": 412,
+          "multiclass_log_loss": 0.8224543405875606,
+          "multiclass_brier": 0.5151618516384174,
+          "conversion_log_loss": 0.646936570560367,
+          "conversion_brier": 0.22805831739182292,
+          "class_brier": {
+            "failed": 0.22805831739182292,
+            "converted_non_touchdown": 0.19137158246204142,
+            "touchdown": 0.09573195178455308
+          },
+          "class_rows": {
+            "failed": 187,
+            "converted_non_touchdown": 161,
+            "touchdown": 64
+          }
+        },
+        "farther_from_goal": {
+          "rows": 412,
+          "multiclass_log_loss": 0.6117377100944836,
+          "multiclass_brier": 0.41531091822054816,
+          "conversion_log_loss": 0.5965773829352409,
+          "conversion_brier": 0.20677920965170754,
+          "class_brier": {
+            "failed": 0.2067792096517075,
+            "converted_non_touchdown": 0.20661691804851334,
+            "touchdown": 0.0019147905203272838
+          },
+          "class_rows": {
+            "failed": 204,
+            "converted_non_touchdown": 207,
+            "touchdown": 1
+          }
+        }
+      },
+      "test": {
+        "all_plays": {
+          "rows": 1734,
+          "multiclass_log_loss": 0.7632638400931291,
+          "multiclass_brier": 0.49397946375234825,
+          "conversion_log_loss": 0.6448318480192775,
+          "conversion_brier": 0.22708093294661463,
+          "class_brier": {
+            "failed": 0.22708093294661463,
+            "converted_non_touchdown": 0.20604338637180153,
+            "touchdown": 0.060855144433932105
+          },
+          "class_rows": {
+            "failed": 755,
+            "converted_non_touchdown": 811,
+            "touchdown": 168
+          }
+        },
+        "closer_to_goal": {
+          "rows": 863,
+          "multiclass_log_loss": 0.8282697594028251,
+          "multiclass_brier": 0.5215335914862403,
+          "conversion_log_loss": 0.6476477883638367,
+          "conversion_brier": 0.22826059792572345,
+          "class_brier": {
+            "failed": 0.22826059792572345,
+            "converted_non_touchdown": 0.18341627259227605,
+            "touchdown": 0.10985672096824073
+          },
+          "class_rows": {
+            "failed": 367,
+            "converted_non_touchdown": 337,
+            "touchdown": 159
+          }
+        },
+        "farther_from_goal": {
+          "rows": 871,
+          "multiclass_log_loss": 0.6987159223421534,
+          "multiclass_brier": 0.46661946962329276,
+          "conversion_log_loss": 0.6420357474843966,
+          "conversion_brier": 0.22590957933983832,
+          "class_brier": {
+            "failed": 0.2259095793398383,
+            "converted_non_touchdown": 0.22851108000174053,
+            "touchdown": 0.012198810281713933
+          },
+          "class_rows": {
+            "failed": 388,
+            "converted_non_touchdown": 474,
+            "touchdown": 9
+          }
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "all_plays": {
+            "rows": 812,
+            "multiclass_log_loss": 0.7423443157723342,
+            "multiclass_brier": 0.4887988370770438,
+            "conversion_log_loss": 0.6473491252850021,
+            "conversion_brier": 0.2287490558735547,
+            "class_brier": {
+              "failed": 0.2287490558735547,
+              "converted_non_touchdown": 0.20887346803242504,
+              "touchdown": 0.051176313171064094
+            },
+            "class_rows": {
+              "failed": 346,
+              "converted_non_touchdown": 395,
+              "touchdown": 71
+            }
+          },
+          "closer_to_goal": {
+            "rows": 401,
+            "multiclass_log_loss": 0.806670182454399,
+            "multiclass_brier": 0.5132570167509048,
+            "conversion_log_loss": 0.6486648622605019,
+            "conversion_brier": 0.2290144187870127,
+            "class_brier": {
+              "failed": 0.2290144187870127,
+              "converted_non_touchdown": 0.18639933718676197,
+              "touchdown": 0.09784326077713018
+            },
+            "class_rows": {
+              "failed": 164,
+              "converted_non_touchdown": 169,
+              "touchdown": 68
+            }
+          },
+          "farther_from_goal": {
+            "rows": 411,
+            "multiclass_log_loss": 0.6821370879307038,
+            "multiclass_brier": 0.4659066589818163,
+            "conversion_log_loss": 0.6461176319534763,
+            "conversion_brier": 0.22850068354348957,
+            "class_brier": {
+              "failed": 0.22850068354348957,
+              "converted_non_touchdown": 0.22990863143030463,
+              "touchdown": 0.007497344008022199
+            },
+            "class_rows": {
+              "failed": 182,
+              "converted_non_touchdown": 226,
+              "touchdown": 3
+            }
+          }
+        },
+        "2025": {
+          "all_plays": {
+            "rows": 922,
+            "multiclass_log_loss": 0.784183364413924,
+            "multiclass_brier": 0.49916009042765275,
+            "conversion_log_loss": 0.642314570753553,
+            "conversion_brier": 0.22541281001967456,
+            "class_brier": {
+              "failed": 0.22541281001967456,
+              "converted_non_touchdown": 0.20321330471117807,
+              "touchdown": 0.07053397569680012
+            },
+            "class_rows": {
+              "failed": 409,
+              "converted_non_touchdown": 416,
+              "touchdown": 97
+            }
+          },
+          "closer_to_goal": {
+            "rows": 462,
+            "multiclass_log_loss": 0.8486256823993993,
+            "multiclass_brier": 0.5293336200881965,
+            "conversion_log_loss": 0.6466892752424095,
+            "conversion_brier": 0.2275501803354968,
+            "class_brier": {
+              "failed": 0.2275501803354968,
+              "converted_non_touchdown": 0.18060496599473708,
+              "touchdown": 0.12117847375796256
+            },
+            "class_rows": {
+              "failed": 203,
+              "converted_non_touchdown": 168,
+              "touchdown": 91
+            }
+          },
+          "farther_from_goal": {
+            "rows": 460,
+            "multiclass_log_loss": 0.7163002950608844,
+            "multiclass_brier": 0.46737551360603147,
+            "conversion_log_loss": 0.6377062888434727,
+            "conversion_brier": 0.22316131966492356,
+            "class_brier": {
+              "failed": 0.22316131966492356,
+              "converted_non_touchdown": 0.22702876438150033,
+              "touchdown": 0.01718542955960756
+            },
+            "class_rows": {
+              "failed": 206,
+              "converted_non_touchdown": 248,
+              "touchdown": 6
+            }
+          }
+        }
+      }
+    },
+    "yardline_split_logistic": {
+      "validation": {
+        "all_plays": {
+          "rows": 824,
+          "multiclass_log_loss": 0.7168461547664722,
+          "multiclass_brier": 0.46348632588800287,
+          "conversion_log_loss": 0.6213441286106122,
+          "conversion_brier": 0.21718259360969203,
+          "class_brier": {
+            "failed": 0.21718259360969203,
+            "converted_non_touchdown": 0.1982371818402486,
+            "touchdown": 0.0480665504380622
+          },
+          "class_rows": {
+            "failed": 391,
+            "converted_non_touchdown": 368,
+            "touchdown": 65
+          }
+        },
+        "closer_to_goal": {
+          "rows": 412,
+          "multiclass_log_loss": 0.8127226181900151,
+          "multiclass_brier": 0.5052251752893583,
+          "conversion_log_loss": 0.6375152152711299,
+          "conversion_brier": 0.22382631167902592,
+          "class_brier": {
+            "failed": 0.22382631167902592,
+            "converted_non_touchdown": 0.18632377625354385,
+            "touchdown": 0.09507508735678848
+          },
+          "class_rows": {
+            "failed": 187,
+            "converted_non_touchdown": 161,
+            "touchdown": 64
+          }
+        },
+        "farther_from_goal": {
+          "rows": 412,
+          "multiclass_log_loss": 0.623136720449939,
+          "multiclass_brier": 0.42269087070787825,
+          "conversion_log_loss": 0.6055385457894517,
+          "conversion_brier": 0.21068903888515536,
+          "class_brier": {
+            "failed": 0.2106890388851554,
+            "converted_non_touchdown": 0.2098813169955237,
+            "touchdown": 0.002120514827199147
+          },
+          "class_rows": {
+            "failed": 204,
+            "converted_non_touchdown": 207,
+            "touchdown": 1
+          }
+        }
+      },
+      "test": {
+        "all_plays": {
+          "rows": 1734,
+          "multiclass_log_loss": 0.7675753857802209,
+          "multiclass_brier": 0.49774283141637576,
+          "conversion_log_loss": 0.6501327309591456,
+          "conversion_brier": 0.22953977905581083,
+          "class_brier": {
+            "failed": 0.22953977905581083,
+            "converted_non_touchdown": 0.20730922036921595,
+            "touchdown": 0.060893831991349
+          },
+          "class_rows": {
+            "failed": 755,
+            "converted_non_touchdown": 811,
+            "touchdown": 168
+          }
+        },
+        "closer_to_goal": {
+          "rows": 863,
+          "multiclass_log_loss": 0.8282832481847241,
+          "multiclass_brier": 0.5216973644098609,
+          "conversion_log_loss": 0.6492138180517821,
+          "conversion_brier": 0.2289552416847784,
+          "class_brier": {
+            "failed": 0.2289552416847784,
+            "converted_non_touchdown": 0.18286775511307052,
+            "touchdown": 0.10987436761201196
+          },
+          "class_rows": {
+            "failed": 367,
+            "converted_non_touchdown": 337,
+            "touchdown": 159
+          }
+        },
+        "farther_from_goal": {
+          "rows": 871,
+          "multiclass_log_loss": 0.7072952428188558,
+          "multiclass_brier": 0.47395707095262235,
+          "conversion_log_loss": 0.6510451696323413,
+          "conversion_brier": 0.23012019804762632,
+          "class_brier": {
+            "failed": 0.23012019804762632,
+            "converted_non_touchdown": 0.23157848239673864,
+            "touchdown": 0.01225839050825738
+          },
+          "class_rows": {
+            "failed": 388,
+            "converted_non_touchdown": 474,
+            "touchdown": 9
+          }
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "all_plays": {
+            "rows": 812,
+            "multiclass_log_loss": 0.7494752560694428,
+            "multiclass_brier": 0.493150162195746,
+            "conversion_log_loss": 0.6547570002653842,
+            "conversion_brier": 0.23200999704848152,
+            "class_brier": {
+              "failed": 0.23200999704848152,
+              "converted_non_touchdown": 0.21003831621375388,
+              "touchdown": 0.051101848933510524
+            },
+            "class_rows": {
+              "failed": 346,
+              "converted_non_touchdown": 395,
+              "touchdown": 71
+            }
+          },
+          "closer_to_goal": {
+            "rows": 401,
+            "multiclass_log_loss": 0.8015570062954255,
+            "multiclass_brier": 0.5102049554910402,
+            "conversion_log_loss": 0.6488074575532803,
+            "conversion_brier": 0.22912939386410294,
+            "class_brier": {
+              "failed": 0.22912939386410297,
+              "converted_non_touchdown": 0.18360171390547722,
+              "touchdown": 0.09747384772145999
+            },
+            "class_rows": {
+              "failed": 164,
+              "converted_non_touchdown": 169,
+              "touchdown": 68
+            }
+          },
+          "farther_from_goal": {
+            "rows": 411,
+            "multiclass_log_loss": 0.7007281817743533,
+            "multiclass_brier": 0.47718734849909056,
+            "conversion_log_loss": 0.6603256072985645,
+            "conversion_brier": 0.2347061617671072,
+            "class_brier": {
+              "failed": 0.2347061617671072,
+              "converted_non_touchdown": 0.23478224304492978,
+              "touchdown": 0.007698943687053511
+            },
+            "class_rows": {
+              "failed": 182,
+              "converted_non_touchdown": 226,
+              "touchdown": 3
+            }
+          }
+        },
+        "2025": {
+          "all_plays": {
+            "rows": 922,
+            "multiclass_log_loss": 0.7856755154909989,
+            "multiclass_brier": 0.5023355006370057,
+            "conversion_log_loss": 0.6455084616529069,
+            "conversion_brier": 0.22706956106314014,
+            "class_brier": {
+              "failed": 0.2270695610631402,
+              "converted_non_touchdown": 0.20458012452467805,
+              "touchdown": 0.07068581504918747
+            },
+            "class_rows": {
+              "failed": 409,
+              "converted_non_touchdown": 416,
+              "touchdown": 97
+            }
+          },
+          "closer_to_goal": {
+            "rows": 462,
+            "multiclass_log_loss": 0.8534706545485335,
+            "multiclass_brier": 0.5325280668608967,
+            "conversion_log_loss": 0.6495967812475941,
+            "conversion_brier": 0.22879111678731026,
+            "class_brier": {
+              "failed": 0.22879111678731026,
+              "converted_non_touchdown": 0.182176055979492,
+              "touchdown": 0.12156089409409453
+            },
+            "class_rows": {
+              "failed": 203,
+              "converted_non_touchdown": 168,
+              "touchdown": 91
+            }
+          },
+          "farther_from_goal": {
+            "rows": 460,
+            "multiclass_log_loss": 0.714260608791354,
+            "multiclass_brier": 0.47053087083792566,
+            "conversion_log_loss": 0.6412018555086944,
+            "conversion_brier": 0.2252560867767977,
+            "class_brier": {
+              "failed": 0.22525608677679768,
+              "converted_non_touchdown": 0.22818040748138205,
+              "touchdown": 0.017094376579745857
+            },
+            "class_rows": {
+              "failed": 206,
+              "converted_non_touchdown": 248,
+              "touchdown": 6
+            }
+          }
+        }
+      }
+    }
+  }
+}

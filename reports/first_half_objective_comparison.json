@@ -1,0 +1,373 @@
+{
+  "created_at": "2026-08-10T21:08:42.776064+00:00",
+  "seasons": [
+    2024,
+    2025
+  ],
+  "note": "Descriptive objective comparison, not causal decision accuracy; unobserved counterfactual outcomes are unavailable.",
+  "subsets": {
+    "all_first_half": {
+      "plays": 3936,
+      "recommendation_agreement_rate": 0.8772865853658537,
+      "wp_recommendation_share": {
+        "go": 0.46011178861788615,
+        "field_goal": 0.2151930894308943,
+        "punt": 0.3246951219512195
+      },
+      "halftime_margin_recommendation_share": {
+        "go": 0.4634146341463415,
+        "field_goal": 0.20198170731707318,
+        "punt": 0.33460365853658536
+      },
+      "actual_call_agreement": {
+        "wp": 0.6354166666666666,
+        "halftime_margin": 0.646849593495935
+      },
+      "actual_call_counts": {
+        "go": 614,
+        "field_goal": 1105,
+        "punt": 2217
+      },
+      "actual_vs_recommended_counts": {
+        "wp": {
+          "go": {
+            "go": 542,
+            "field_goal": 60,
+            "punt": 12
+          },
+          "field_goal": {
+            "go": 388,
+            "field_goal": 705,
+            "punt": 12
+          },
+          "punt": {
+            "go": 881,
+            "field_goal": 82,
+            "punt": 1254
+          }
+        },
+        "halftime_margin": {
+          "go": {
+            "go": 561,
+            "field_goal": 40,
+            "punt": 13
+          },
+          "field_goal": {
+            "go": 418,
+            "field_goal": 684,
+            "punt": 3
+          },
+          "punt": {
+            "go": 845,
+            "field_goal": 71,
+            "punt": 1301
+          }
+        }
+      },
+      "switches": {
+        "field_goal -> go": 189,
+        "go -> field_goal": 125,
+        "go -> punt": 97,
+        "punt -> go": 46,
+        "punt -> field_goal": 19,
+        "field_goal -> punt": 7
+      },
+      "objective_tradeoff_when_using_other_recommendation": {
+        "mean_wp_loss": 0.0009788760222876548,
+        "median_wp_loss": 0.0,
+        "mean_halftime_margin_loss_points": 0.04344143192019978,
+        "median_halftime_margin_loss_points": 0.0
+      }
+    },
+    "q1": {
+      "plays": 1687,
+      "recommendation_agreement_rate": 0.8535862477771191,
+      "wp_recommendation_share": {
+        "go": 0.5245998814463545,
+        "field_goal": 0.1956135151155898,
+        "punt": 0.2797866034380557
+      },
+      "halftime_margin_recommendation_share": {
+        "go": 0.5779490219324244,
+        "field_goal": 0.12625963248369887,
+        "punt": 0.2957913455838767
+      },
+      "actual_call_agreement": {
+        "wp": 0.5595732068761115,
+        "halftime_margin": 0.5417901600474214
+      },
+      "actual_call_counts": {
+        "go": 247,
+        "field_goal": 407,
+        "punt": 1033
+      },
+      "actual_vs_recommended_counts": {
+        "wp": {
+          "go": {
+            "go": 218,
+            "field_goal": 25,
+            "punt": 4
+          },
+          "field_goal": {
+            "go": 143,
+            "field_goal": 261,
+            "punt": 3
+          },
+          "punt": {
+            "go": 524,
+            "field_goal": 44,
+            "punt": 465
+          }
+        },
+        "halftime_margin": {
+          "go": {
+            "go": 240,
+            "field_goal": 4,
+            "punt": 3
+          },
+          "field_goal": {
+            "go": 227,
+            "field_goal": 179,
+            "punt": 1
+          },
+          "punt": {
+            "go": 508,
+            "field_goal": 30,
+            "punt": 495
+          }
+        }
+      },
+      "switches": {
+        "field_goal -> go": 148,
+        "go -> punt": 44,
+        "go -> field_goal": 30,
+        "punt -> go": 16,
+        "punt -> field_goal": 5,
+        "field_goal -> punt": 4
+      },
+      "objective_tradeoff_when_using_other_recommendation": {
+        "mean_wp_loss": 0.0011546381704479127,
+        "median_wp_loss": 0.0,
+        "mean_halftime_margin_loss_points": 0.050078100091229344,
+        "median_halftime_margin_loss_points": 0.0
+      }
+    },
+    "q2": {
+      "plays": 2249,
+      "recommendation_agreement_rate": 0.8950644730991552,
+      "wp_recommendation_share": {
+        "go": 0.4117385504668742,
+        "field_goal": 0.22987994664295242,
+        "punt": 0.3583815028901734
+      },
+      "halftime_margin_recommendation_share": {
+        "go": 0.37750111160515787,
+        "field_goal": 0.25878168074699864,
+        "punt": 0.3637172076478435
+      },
+      "actual_call_agreement": {
+        "wp": 0.6923076923076923,
+        "halftime_margin": 0.7256558470431302
+      },
+      "actual_call_counts": {
+        "go": 367,
+        "field_goal": 698,
+        "punt": 1184
+      },
+      "actual_vs_recommended_counts": {
+        "wp": {
+          "go": {
+            "go": 324,
+            "field_goal": 35,
+            "punt": 8
+          },
+          "field_goal": {
+            "go": 245,
+            "field_goal": 444,
+            "punt": 9
+          },
+          "punt": {
+            "go": 357,
+            "field_goal": 38,
+            "punt": 789
+          }
+        },
+        "halftime_margin": {
+          "go": {
+            "go": 321,
+            "field_goal": 36,
+            "punt": 10
+          },
+          "field_goal": {
+            "go": 191,
+            "field_goal": 505,
+            "punt": 2
+          },
+          "punt": {
+            "go": 337,
+            "field_goal": 41,
+            "punt": 806
+          }
+        }
+      },
+      "switches": {
+        "go -> field_goal": 95,
+        "go -> punt": 53,
+        "field_goal -> go": 41,
+        "punt -> go": 30,
+        "punt -> field_goal": 14,
+        "field_goal -> punt": 3
+      },
+      "objective_tradeoff_when_using_other_recommendation": {
+        "mean_wp_loss": 0.0008470348733564166,
+        "median_wp_loss": 0.0,
+        "mean_halftime_margin_loss_points": 0.03846319305647061,
+        "median_halftime_margin_loss_points": 0.0
+      }
+    },
+    "final_two_minutes_q2": {
+      "plays": 670,
+      "recommendation_agreement_rate": 0.8805970149253731,
+      "wp_recommendation_share": {
+        "go": 0.3194029850746269,
+        "field_goal": 0.3208955223880597,
+        "punt": 0.3597014925373134
+      },
+      "halftime_margin_recommendation_share": {
+        "go": 0.27313432835820894,
+        "field_goal": 0.3611940298507463,
+        "punt": 0.3656716417910448
+      },
+      "actual_call_agreement": {
+        "wp": 0.735820895522388,
+        "halftime_margin": 0.7805970149253731
+      },
+      "actual_call_counts": {
+        "go": 100,
+        "field_goal": 263,
+        "punt": 307
+      },
+      "actual_vs_recommended_counts": {
+        "wp": {
+          "go": {
+            "go": 74,
+            "field_goal": 20,
+            "punt": 6
+          },
+          "field_goal": {
+            "go": 71,
+            "field_goal": 188,
+            "punt": 4
+          },
+          "punt": {
+            "go": 69,
+            "field_goal": 7,
+            "punt": 231
+          }
+        },
+        "halftime_margin": {
+          "go": {
+            "go": 73,
+            "field_goal": 22,
+            "punt": 5
+          },
+          "field_goal": {
+            "go": 51,
+            "field_goal": 211,
+            "punt": 1
+          },
+          "punt": {
+            "go": 59,
+            "field_goal": 9,
+            "punt": 239
+          }
+        }
+      },
+      "switches": {
+        "go -> field_goal": 31,
+        "go -> punt": 19,
+        "field_goal -> go": 11,
+        "punt -> field_goal": 9,
+        "punt -> go": 8,
+        "field_goal -> punt": 2
+      },
+      "objective_tradeoff_when_using_other_recommendation": {
+        "mean_wp_loss": 0.001155093139165231,
+        "median_wp_loss": 0.0,
+        "mean_halftime_margin_loss_points": 0.05692041530142708,
+        "median_halftime_margin_loss_points": 0.0
+      }
+    },
+    "final_30_seconds_q2": {
+      "plays": 251,
+      "recommendation_agreement_rate": 0.8924302788844621,
+      "wp_recommendation_share": {
+        "go": 0.199203187250996,
+        "field_goal": 0.5378486055776892,
+        "punt": 0.26294820717131473
+      },
+      "halftime_margin_recommendation_share": {
+        "go": 0.13545816733067728,
+        "field_goal": 0.5896414342629482,
+        "punt": 0.2749003984063745
+      },
+      "actual_call_agreement": {
+        "wp": 0.7928286852589641,
+        "halftime_margin": 0.8446215139442231
+      },
+      "actual_call_counts": {
+        "go": 35,
+        "field_goal": 143,
+        "punt": 73
+      },
+      "actual_vs_recommended_counts": {
+        "wp": {
+          "go": {
+            "go": 18,
+            "field_goal": 14,
+            "punt": 3
+          },
+          "field_goal": {
+            "go": 19,
+            "field_goal": 121,
+            "punt": 3
+          },
+          "punt": {
+            "go": 13,
+            "field_goal": 0,
+            "punt": 60
+          }
+        },
+        "halftime_margin": {
+          "go": {
+            "go": 16,
+            "field_goal": 15,
+            "punt": 4
+          },
+          "field_goal": {
+            "go": 12,
+            "field_goal": 131,
+            "punt": 0
+          },
+          "punt": {
+            "go": 6,
+            "field_goal": 2,
+            "punt": 65
+          }
+        }
+      },
+      "switches": {
+        "go -> field_goal": 11,
+        "go -> punt": 8,
+        "punt -> field_goal": 5,
+        "field_goal -> go": 3
+      },
+      "objective_tradeoff_when_using_other_recommendation": {
+        "mean_wp_loss": 0.0009669628167507237,
+        "median_wp_loss": 0.0,
+        "mean_halftime_margin_loss_points": 0.06901368028321765,
+        "median_halftime_margin_loss_points": 0.0
+      }
+    }
+  }
+}

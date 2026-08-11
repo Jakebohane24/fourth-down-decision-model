@@ -1,0 +1,442 @@
+{
+  "created_at": "2026-08-07T18:08:23.575561+00:00",
+  "status": "development_league_average_punt_model",
+  "features": [
+    "yardline_100",
+    "score_differential",
+    "game_seconds_remaining",
+    "half_seconds_remaining",
+    "qtr",
+    "posteam_timeouts_remaining",
+    "defteam_timeouts_remaining",
+    "home_possession"
+  ],
+  "outcome_classes": [
+    "return_touchdown",
+    "kicking_team_recovery",
+    "touchback",
+    "receiving_1_5",
+    "receiving_6_10",
+    "receiving_11_15",
+    "receiving_16_20",
+    "receiving_21_30",
+    "receiving_31_40",
+    "receiving_41_50",
+    "receiving_opponent_half"
+  ],
+  "target_definition": "Non-blocked final punt state reconstructed from the next scrimmage snap. No punter identity or history.",
+  "block_overlay": {
+    "fixed_probability": 0.005,
+    "normal_result_yards_behind_line": 14.55,
+    "conditional_outcomes": [
+      "blocked_touchdown",
+      "blocked_safety",
+      "blocked_normal"
+    ],
+    "note": "Main-model probabilities are multiplied by 0.995."
+  },
+  "partition_rows": {
+    "train": 15727,
+    "validation": 2313,
+    "test": 4076
+  },
+  "class_rows": {
+    "receiving_21_30": 4809,
+    "receiving_31_40": 3509,
+    "receiving_11_15": 2824,
+    "receiving_16_20": 2571,
+    "receiving_6_10": 2516,
+    "receiving_41_50": 1797,
+    "touchback": 1516,
+    "receiving_1_5": 1168,
+    "receiving_opponent_half": 1050,
+    "kicking_team_recovery": 272,
+    "return_touchdown": 84
+  },
+  "models": {
+    "logistic": {
+      "validation": {
+        "rows": 2313,
+        "multiclass_log_loss": 1.7350223215280005,
+        "multiclass_brier": 0.7743680845991664,
+        "class_brier": {
+          "return_touchdown": 0.003768109100020861,
+          "kicking_team_recovery": 0.011974044462513352,
+          "touchback": 0.06587148313720396,
+          "receiving_1_5": 0.03756910749621744,
+          "receiving_6_10": 0.09122719577270906,
+          "receiving_11_15": 0.09374556933076728,
+          "receiving_16_20": 0.10263110804168588,
+          "receiving_21_30": 0.14984774463500727,
+          "receiving_31_40": 0.12090058503786821,
+          "receiving_41_50": 0.06335669893714543,
+          "receiving_opponent_half": 0.033476438648027546
+        },
+        "class_rows": {
+          "return_touchdown": 9,
+          "kicking_team_recovery": 28,
+          "touchback": 172,
+          "receiving_1_5": 98,
+          "receiving_6_10": 279,
+          "receiving_11_15": 267,
+          "receiving_16_20": 276,
+          "receiving_21_30": 504,
+          "receiving_31_40": 389,
+          "receiving_41_50": 191,
+          "receiving_opponent_half": 100
+        }
+      },
+      "test": {
+        "rows": 4076,
+        "multiclass_log_loss": 1.7440268522706919,
+        "multiclass_brier": 0.7796682650437996,
+        "class_brier": {
+          "return_touchdown": 0.005334952484712467,
+          "kicking_team_recovery": 0.008652839078684407,
+          "touchback": 0.06730092557486099,
+          "receiving_1_5": 0.050479202475783524,
+          "receiving_6_10": 0.09637422237323896,
+          "receiving_11_15": 0.10840011740687883,
+          "receiving_16_20": 0.10372725040804927,
+          "receiving_21_30": 0.15102945157105446,
+          "receiving_31_40": 0.103478612394874,
+          "receiving_41_50": 0.049713916241747765,
+          "receiving_opponent_half": 0.035176775033915
+        },
+        "class_rows": {
+          "return_touchdown": 22,
+          "kicking_team_recovery": 39,
+          "touchback": 318,
+          "receiving_1_5": 225,
+          "receiving_6_10": 514,
+          "receiving_11_15": 527,
+          "receiving_16_20": 491,
+          "receiving_21_30": 887,
+          "receiving_31_40": 582,
+          "receiving_41_50": 286,
+          "receiving_opponent_half": 185
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 2073,
+          "multiclass_log_loss": 1.7580134553717641,
+          "multiclass_brier": 0.7828395356008682,
+          "class_brier": {
+            "return_touchdown": 0.003062654264263548,
+            "kicking_team_recovery": 0.009168096971236134,
+            "touchback": 0.07215725690844796,
+            "receiving_1_5": 0.04891117837971665,
+            "receiving_6_10": 0.10124710589579562,
+            "receiving_11_15": 0.10644266857658649,
+            "receiving_16_20": 0.10559412489063222,
+            "receiving_21_30": 0.15008287321069536,
+            "receiving_31_40": 0.10276740437365843,
+            "receiving_41_50": 0.04737373388821604,
+            "receiving_opponent_half": 0.03603243824161975
+          },
+          "class_rows": {
+            "return_touchdown": 7,
+            "kicking_team_recovery": 22,
+            "touchback": 163,
+            "receiving_1_5": 111,
+            "receiving_6_10": 274,
+            "receiving_11_15": 258,
+            "receiving_16_20": 259,
+            "receiving_21_30": 445,
+            "receiving_31_40": 298,
+            "receiving_41_50": 138,
+            "receiving_opponent_half": 98
+          }
+        },
+        "2025": {
+          "rows": 2003,
+          "multiclass_log_loss": 1.7301384007703287,
+          "multiclass_brier": 0.7765192490169561,
+          "class_brier": {
+            "return_touchdown": 0.007591304752737183,
+            "kicking_team_recovery": 0.008141197030992689,
+            "touchback": 0.06247867375940446,
+            "receiving_1_5": 0.05203622289398326,
+            "receiving_6_10": 0.09153553452452479,
+            "receiving_11_15": 0.11034382975415155,
+            "receiving_16_20": 0.10187347679902829,
+            "receiving_21_30": 0.15196938727625314,
+            "receiving_31_40": 0.10418482948260735,
+            "receiving_41_50": 0.052037676262974016,
+            "receiving_opponent_half": 0.0343271164802994
+          },
+          "class_rows": {
+            "return_touchdown": 15,
+            "kicking_team_recovery": 17,
+            "touchback": 155,
+            "receiving_1_5": 114,
+            "receiving_6_10": 240,
+            "receiving_11_15": 269,
+            "receiving_16_20": 232,
+            "receiving_21_30": 442,
+            "receiving_31_40": 284,
+            "receiving_41_50": 148,
+            "receiving_opponent_half": 87
+          }
+        }
+      }
+    },
+    "xgboost": {
+      "validation": {
+        "rows": 2313,
+        "multiclass_log_loss": 1.7374664841017198,
+        "multiclass_brier": 0.7742889434504671,
+        "class_brier": {
+          "return_touchdown": 0.003772765494718298,
+          "kicking_team_recovery": 0.01194143243857555,
+          "touchback": 0.06623939319624243,
+          "receiving_1_5": 0.03763862398232154,
+          "receiving_6_10": 0.09096526834973624,
+          "receiving_11_15": 0.09429118555262189,
+          "receiving_16_20": 0.10217282474712693,
+          "receiving_21_30": 0.14946289468406498,
+          "receiving_31_40": 0.12036215972341542,
+          "receiving_41_50": 0.06408719106427747,
+          "receiving_opponent_half": 0.03335520421736635
+        },
+        "class_rows": {
+          "return_touchdown": 9,
+          "kicking_team_recovery": 28,
+          "touchback": 172,
+          "receiving_1_5": 98,
+          "receiving_6_10": 279,
+          "receiving_11_15": 267,
+          "receiving_16_20": 276,
+          "receiving_21_30": 504,
+          "receiving_31_40": 389,
+          "receiving_41_50": 191,
+          "receiving_opponent_half": 100
+        }
+      },
+      "test": {
+        "rows": 4076,
+        "multiclass_log_loss": 1.7453036229633903,
+        "multiclass_brier": 0.778672500307842,
+        "class_brier": {
+          "return_touchdown": 0.005327638881009157,
+          "kicking_team_recovery": 0.008629992981637857,
+          "touchback": 0.0672482546391589,
+          "receiving_1_5": 0.05050805208172297,
+          "receiving_6_10": 0.09748705838006068,
+          "receiving_11_15": 0.10835513459878561,
+          "receiving_16_20": 0.10359503398852717,
+          "receiving_21_30": 0.1505076742004703,
+          "receiving_31_40": 0.10251352864168829,
+          "receiving_41_50": 0.04959544559568676,
+          "receiving_opponent_half": 0.03490468631909421
+        },
+        "class_rows": {
+          "return_touchdown": 22,
+          "kicking_team_recovery": 39,
+          "touchback": 318,
+          "receiving_1_5": 225,
+          "receiving_6_10": 514,
+          "receiving_11_15": 527,
+          "receiving_16_20": 491,
+          "receiving_21_30": 887,
+          "receiving_31_40": 582,
+          "receiving_41_50": 286,
+          "receiving_opponent_half": 185
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 2073,
+          "multiclass_log_loss": 1.7560399406918286,
+          "multiclass_brier": 0.7818085075680065,
+          "class_brier": {
+            "return_touchdown": 0.003052592298844566,
+            "kicking_team_recovery": 0.009172935391106593,
+            "touchback": 0.07223525419713103,
+            "receiving_1_5": 0.0485537060585935,
+            "receiving_6_10": 0.10200187152126855,
+            "receiving_11_15": 0.10661310874745243,
+            "receiving_16_20": 0.10527715042266082,
+            "receiving_21_30": 0.14982685506210966,
+            "receiving_31_40": 0.10226831744441167,
+            "receiving_41_50": 0.047148604868627875,
+            "receiving_opponent_half": 0.035658111555799885
+          },
+          "class_rows": {
+            "return_touchdown": 7,
+            "kicking_team_recovery": 22,
+            "touchback": 163,
+            "receiving_1_5": 111,
+            "receiving_6_10": 274,
+            "receiving_11_15": 258,
+            "receiving_16_20": 259,
+            "receiving_21_30": 445,
+            "receiving_31_40": 298,
+            "receiving_41_50": 138,
+            "receiving_opponent_half": 98
+          }
+        },
+        "2025": {
+          "rows": 2003,
+          "multiclass_log_loss": 1.7346426478155026,
+          "multiclass_brier": 0.7755585001161696,
+          "class_brier": {
+            "return_touchdown": 0.007586720224000663,
+            "kicking_team_recovery": 0.008090860694340837,
+            "touchback": 0.0622962515693129,
+            "receiving_1_5": 0.052448683395918204,
+            "receiving_6_10": 0.09300392813808935,
+            "receiving_11_15": 0.11008493570730243,
+            "receiving_16_20": 0.10192472188024707,
+            "receiving_21_30": 0.15118371566066696,
+            "receiving_31_40": 0.10275701905863315,
+            "receiving_41_50": 0.05202511551062592,
+            "receiving_opponent_half": 0.03415654827703209
+          },
+          "class_rows": {
+            "return_touchdown": 15,
+            "kicking_team_recovery": 17,
+            "touchback": 155,
+            "receiving_1_5": 114,
+            "receiving_6_10": 240,
+            "receiving_11_15": 269,
+            "receiving_16_20": 232,
+            "receiving_21_30": 442,
+            "receiving_31_40": 284,
+            "receiving_41_50": 148,
+            "receiving_opponent_half": 87
+          }
+        }
+      }
+    },
+    "catboost": {
+      "validation": {
+        "rows": 2313,
+        "multiclass_log_loss": 1.735795550313291,
+        "multiclass_brier": 0.7757600531111052,
+        "class_brier": {
+          "return_touchdown": 0.003776656477451097,
+          "kicking_team_recovery": 0.011957707456307436,
+          "touchback": 0.06608472858949441,
+          "receiving_1_5": 0.03769278443290295,
+          "receiving_6_10": 0.09120315012291233,
+          "receiving_11_15": 0.09428895399918683,
+          "receiving_16_20": 0.10225539953053697,
+          "receiving_21_30": 0.15010264982717728,
+          "receiving_31_40": 0.1213205379460215,
+          "receiving_41_50": 0.06403900955594252,
+          "receiving_opponent_half": 0.0330384751731718
+        },
+        "class_rows": {
+          "return_touchdown": 9,
+          "kicking_team_recovery": 28,
+          "touchback": 172,
+          "receiving_1_5": 98,
+          "receiving_6_10": 279,
+          "receiving_11_15": 267,
+          "receiving_16_20": 276,
+          "receiving_21_30": 504,
+          "receiving_31_40": 389,
+          "receiving_41_50": 191,
+          "receiving_opponent_half": 100
+        }
+      },
+      "test": {
+        "rows": 4076,
+        "multiclass_log_loss": 1.7372968162484788,
+        "multiclass_brier": 0.7771357319076703,
+        "class_brier": {
+          "return_touchdown": 0.005318612554546865,
+          "kicking_team_recovery": 0.00866071760473057,
+          "touchback": 0.06710019338087739,
+          "receiving_1_5": 0.05038490885690616,
+          "receiving_6_10": 0.0968260737755893,
+          "receiving_11_15": 0.1082064459039439,
+          "receiving_16_20": 0.10347455856615248,
+          "receiving_21_30": 0.15023986847309437,
+          "receiving_31_40": 0.10240410555757129,
+          "receiving_41_50": 0.04964608707409747,
+          "receiving_opponent_half": 0.03487416016016051
+        },
+        "class_rows": {
+          "return_touchdown": 22,
+          "kicking_team_recovery": 39,
+          "touchback": 318,
+          "receiving_1_5": 225,
+          "receiving_6_10": 514,
+          "receiving_11_15": 527,
+          "receiving_16_20": 491,
+          "receiving_21_30": 887,
+          "receiving_31_40": 582,
+          "receiving_41_50": 286,
+          "receiving_opponent_half": 185
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 2073,
+          "multiclass_log_loss": 1.7451441901742075,
+          "multiclass_brier": 0.7788479661822676,
+          "class_brier": {
+            "return_touchdown": 0.0030593132940948202,
+            "kicking_team_recovery": 0.009201052348339506,
+            "touchback": 0.07171143205424015,
+            "receiving_1_5": 0.0483832867482404,
+            "receiving_6_10": 0.10121431991282112,
+            "receiving_11_15": 0.10625697017274824,
+            "receiving_16_20": 0.10522321419794944,
+            "receiving_21_30": 0.14896882105088158,
+            "receiving_31_40": 0.10202414474225109,
+            "receiving_41_50": 0.04740573843078613,
+            "receiving_opponent_half": 0.035399673229915045
+          },
+          "class_rows": {
+            "return_touchdown": 7,
+            "kicking_team_recovery": 22,
+            "touchback": 163,
+            "receiving_1_5": 111,
+            "receiving_6_10": 274,
+            "receiving_11_15": 258,
+            "receiving_16_20": 259,
+            "receiving_21_30": 445,
+            "receiving_31_40": 298,
+            "receiving_41_50": 138,
+            "receiving_opponent_half": 98
+          }
+        },
+        "2025": {
+          "rows": 2003,
+          "multiclass_log_loss": 1.7295045116134569,
+          "multiclass_brier": 0.775435513312193,
+          "class_brier": {
+            "return_touchdown": 0.007562057083346614,
+            "kicking_team_recovery": 0.0081241746838838,
+            "touchback": 0.06252131427715225,
+            "receiving_1_5": 0.05237248449463391,
+            "receiving_6_10": 0.09246862234809243,
+            "receiving_11_15": 0.11014224110369256,
+            "receiving_16_20": 0.10173817420194708,
+            "receiving_21_30": 0.1515019962642741,
+            "receiving_31_40": 0.10278139998120499,
+            "receiving_41_50": 0.05187071397254347,
+            "receiving_opponent_half": 0.03435233490142181
+          },
+          "class_rows": {
+            "return_touchdown": 15,
+            "kicking_team_recovery": 17,
+            "touchback": 155,
+            "receiving_1_5": 114,
+            "receiving_6_10": 240,
+            "receiving_11_15": 269,
+            "receiving_16_20": 232,
+            "receiving_21_30": 442,
+            "receiving_31_40": 284,
+            "receiving_41_50": 148,
+            "receiving_opponent_half": 87
+          }
+        }
+      }
+    }
+  }
+}

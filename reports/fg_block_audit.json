@@ -1,0 +1,377 @@
+{
+  "created_at": "2026-08-07T23:15:35.091194+00:00",
+  "seasons": [
+    2016,
+    2025
+  ],
+  "blocks": 192,
+  "outcomes": {
+    "defense_possession": {
+      "count": 147,
+      "probability": 0.765625
+    },
+    "period_or_unknown": {
+      "count": 33,
+      "probability": 0.171875
+    },
+    "defensive_touchdown": {
+      "count": 11,
+      "probability": 0.057291666666666664
+    },
+    "kicking_possession": {
+      "count": 1,
+      "probability": 0.005208333333333333
+    }
+  },
+  "normal_defense_next_own_yard": {
+    "rows": 147,
+    "mean": 38.61224489795919,
+    "median": 38.0,
+    "q25": 27.0,
+    "q75": 44.5
+  },
+  "normal_defense_field_position_gain_from_original_scrimmage": {
+    "mean": 13.408163265306122,
+    "median": 8.0,
+    "distribution": {
+      "gain_nonpositive": {
+        "count": 7,
+        "probability": 0.047619047619047616,
+        "representative_gain_median": -3.0,
+        "mean_gain": -3.857142857142857
+      },
+      "gain_1_10": {
+        "count": 95,
+        "probability": 0.6462585034013606,
+        "representative_gain_median": 8.0,
+        "mean_gain": 7.6421052631578945
+      },
+      "gain_11_20": {
+        "count": 19,
+        "probability": 0.1292517006802721,
+        "representative_gain_median": 15.0,
+        "mean_gain": 15.263157894736842
+      },
+      "gain_21_40": {
+        "count": 19,
+        "probability": 0.1292517006802721,
+        "representative_gain_median": 29.0,
+        "mean_gain": 29.42105263157895
+      },
+      "gain_41_plus": {
+        "count": 7,
+        "probability": 0.047619047619047616,
+        "representative_gain_median": 58.0,
+        "mean_gain": 60.42857142857143
+      }
+    }
+  },
+  "by_kick_scrimmage_band": {
+    "goal_to_19": {
+      "blocks": 51,
+      "outcome_probabilities": {
+        "defense_possession": 0.8431372549019608,
+        "defensive_touchdown": 0.0392156862745098,
+        "kicking_possession": 0.0,
+        "period_or_unknown": 0.11764705882352941
+      },
+      "normal_defense_next_own_yard": {
+        "rows": 43,
+        "mean": 28.674418604651162,
+        "median": 24.0,
+        "q25": 20.0,
+        "q75": 26.5
+      }
+    },
+    "20_to_29": {
+      "blocks": 60,
+      "outcome_probabilities": {
+        "defense_possession": 0.7666666666666667,
+        "defensive_touchdown": 0.11666666666666667,
+        "kicking_possession": 0.0,
+        "period_or_unknown": 0.11666666666666667
+      },
+      "normal_defense_next_own_yard": {
+        "rows": 46,
+        "mean": 39.32608695652174,
+        "median": 36.0,
+        "q25": 31.0,
+        "q75": 43.5
+      }
+    },
+    "30_to_39": {
+      "blocks": 69,
+      "outcome_probabilities": {
+        "defense_possession": 0.7971014492753623,
+        "defensive_touchdown": 0.014492753623188406,
+        "kicking_possession": 0.014492753623188406,
+        "period_or_unknown": 0.17391304347826086
+      },
+      "normal_defense_next_own_yard": {
+        "rows": 55,
+        "mean": 44.69090909090909,
+        "median": 43.0,
+        "q25": 39.5,
+        "q75": 46.0
+      }
+    },
+    "40_plus": {
+      "blocks": 12,
+      "outcome_probabilities": {
+        "defense_possession": 0.25,
+        "defensive_touchdown": 0.08333333333333333,
+        "kicking_possession": 0.0,
+        "period_or_unknown": 0.6666666666666666
+      },
+      "normal_defense_next_own_yard": {
+        "rows": 3,
+        "mean": 58.666666666666664,
+        "median": 52.0,
+        "q25": 51.0,
+        "q75": 63.0
+      }
+    }
+  },
+  "unclassified_examples": [
+    {
+      "season": 2016,
+      "game_id": "2016_14_MIN_JAX",
+      "play_id": 4378.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 21.0,
+      "desc": "(:21) 2-J.Myers 61 yard field goal is BLOCKED (98-L.Joseph), Center-46-C.Tinker, Holder-3-B.Nortman, RECOVERED by MIN-29-X.Rhodes at MIN 49. 29-X.Rhodes to MIN 49 for no gain (46-C.Tinker)."
+    },
+    {
+      "season": 2016,
+      "game_id": "2016_16_ATL_CAR",
+      "play_id": 2043.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1818.0,
+      "desc": "(:18) 3-M.Bryant 30 yard field goal is BLOCKED (92-V.Butler), Center-47-J.Harris, Holder-5-M.Bosher."
+    },
+    {
+      "season": 2017,
+      "game_id": "2017_01_LAC_DEN",
+      "play_id": 3801.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 5.0,
+      "desc": "(:05) 9-Y.Koo 44 yard field goal is BLOCKED (96-S.Harris), Center-47-M.Windt, Holder-8-D.Kaser."
+    },
+    {
+      "season": 2017,
+      "game_id": "2017_05_ARI_PHI",
+      "play_id": 2037.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1805.0,
+      "desc": "(:05) 4-P.Dawson 51 yard field goal is BLOCKED (21-P.Robinson), Center-70-E.Boehm, Holder-2-A.Lee, ball out of bounds at PHI 10."
+    },
+    {
+      "season": 2017,
+      "game_id": "2017_11_CIN_DEN",
+      "play_id": 2081.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1805.0,
+      "desc": "(:05) 8-B.McManus 61 yard field goal is BLOCKED (20-K.Russell), Center-42-C.Kreiter, Holder-9-R.Dixon."
+    },
+    {
+      "season": 2018,
+      "game_id": "2018_05_BAL_CLE",
+      "play_id": 2072.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1805.0,
+      "desc": "(:05) (Field Goal formation) 9-J.Tucker 48 yard field goal is BLOCKED (21-D.Ward), Center-46-M.Cox, Holder-4-S.Koch, recovered by BAL-46-M.Cox at CLE 7."
+    },
+    {
+      "season": 2018,
+      "game_id": "2018_18_PHI_CHI",
+      "play_id": 4569.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 10.0,
+      "desc": "(:10) (Field Goal formation) 1-C.Parkey 43 yard field goal is BLOCKED (90-T.Hester), Center-48-P.Scales, Holder-16-P.O'Donnell."
+    },
+    {
+      "season": 2019,
+      "game_id": "2019_10_KC_TEN",
+      "play_id": 4301.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 3.0,
+      "desc": "(:03) (Field Goal formation) 7-H.Butker 52 yard field goal is BLOCKED (46-J.Kalu), Center-41-J.Winchester, Holder-2-D.Colquitt, RECOVERED by TEN-36-L.Sims at KC 47. 36-L.Sims to KC 33 for 14 yards (42-A.Sherman)."
+    },
+    {
+      "season": 2019,
+      "game_id": "2019_13_BUF_DAL",
+      "play_id": 2165.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1804.0,
+      "desc": "(:04) (Field Goal formation) 2-B.Maher 35 yard field goal is BLOCKED (98-S.Lotulelei), Center-91-L.Ladouceur, Holder-6-C.Jones."
+    },
+    {
+      "season": 2019,
+      "game_id": "2019_13_SF_BAL",
+      "play_id": 1950.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1804.0,
+      "desc": "(:04) (Field Goal formation) 9-R.Gould 51 yard field goal is BLOCKED (44-M.Humphrey), Center-86-K.Nelson, Holder-6-M.Wishnowsky."
+    },
+    {
+      "season": 2019,
+      "game_id": "2019_13_WAS_CAR",
+      "play_id": 2220.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1810.0,
+      "desc": "(:10) 3-D.Hopkins 49 yard field goal is BLOCKED (77-K.Love), Center-57-N.Sundberg, Holder-5-T.Way, recovered by WAS-72-D.Penn at CAR 32. 72-D.Penn to CAR 30 for 2 yards (25-E.Reid)."
+    },
+    {
+      "season": 2020,
+      "game_id": "2020_08_NYJ_KC",
+      "play_id": 1970.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1802.0,
+      "desc": "(:02) 6-S.Castillo 47 yard field goal is BLOCKED (23-A.Watts), Center-42-T.Hennessy, Holder-7-B.Mann, RECOVERED by KC-17-M.Hardman at KC 43. 17-M.Hardman to NYJ 30 for 27 yards (62-G.Van Roten)."
+    },
+    {
+      "season": 2020,
+      "game_id": "2020_17_LV_DEN",
+      "play_id": 2386.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1803.0,
+      "desc": "(:03) 8-B.McManus 70 yard field goal is BLOCKED (98-M.Crosby), Center-46-J.Bobenmoyer, Holder-6-S.Martin, RECOVERED by LV-11-H.Ruggs at LV 8. 11-H.Ruggs pushed ob at LV 40 for 32 yards (52-N.Muti)."
+    },
+    {
+      "season": 2020,
+      "game_id": "2020_17_LV_DEN",
+      "play_id": 4695.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 9.0,
+      "desc": "(:09) 8-B.McManus 63 yard field goal is BLOCKED (98-M.Crosby), Center-46-J.Bobenmoyer, Holder-6-S.Martin, RECOVERED by LV-99-A.Key at LV 43."
+    },
+    {
+      "season": 2021,
+      "game_id": "2021_02_HOU_CLE",
+      "play_id": 3875.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 123.0,
+      "desc": "(2:03) 16-J.Slye 41 yard field goal is BLOCKED (36-M.Stewart), Center-46-J.Weeks, Holder-11-C.Johnston."
+    },
+    {
+      "season": 2021,
+      "game_id": "2021_20_SF_GB",
+      "play_id": 1827.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1803.0,
+      "desc": "(:03) 2-M.Crosby 39 yard field goal is BLOCKED (1-J.Ward), Center-46-S.Wirtel, Holder-7-C.Bojorquez, recovered by GB-7-C.Bojorquez at SF 29."
+    },
+    {
+      "season": 2022,
+      "game_id": "2022_01_NO_ATL",
+      "play_id": 4360.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 2.0,
+      "desc": "(:02) 7-Y.Koo 63 yard field goal is BLOCKED (98-P.Turner), Center-48-L.McCullough, Holder-13-B.Pinion, recovered by ATL-13-B.Pinion at ATL 49. 13-B.Pinion to 50 for 1 yard (53-Z.Baun, 48-J.Gray)."
+    },
+    {
+      "season": 2022,
+      "game_id": "2022_08_ARI_MIN",
+      "play_id": 2105.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1803.0,
+      "desc": "(:03) 1-G.Joseph 56 yard field goal is BLOCKED (95-L.Fotu), Center-42-A.DePaola, Holder-14-R.Wright."
+    },
+    {
+      "season": 2022,
+      "game_id": "2022_08_BAL_TB",
+      "play_id": 2102.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1804.0,
+      "desc": "(:04) 9-J.Tucker 61 yard field goal is BLOCKED (79-P.O'Connor), Center-46-N.Moore, Holder-11-J.Stout."
+    },
+    {
+      "season": 2022,
+      "game_id": "2022_11_LV_DEN",
+      "play_id": 1872.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1802.0,
+      "desc": "(:02) 8-B.McManus 25 yard field goal is BLOCKED (98-M.Crosby), Center-46-J.Bobenmoyer, Holder-17-C.Waitman."
+    },
+    {
+      "season": 2022,
+      "game_id": "2022_12_PIT_IND",
+      "play_id": 1944.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1803.0,
+      "desc": "(:03) 7-C.McLaughlin 59 yard field goal is BLOCKED (92-I.Loudermilk), Center-46-L.Rhodes, Holder-6-M.Haack."
+    },
+    {
+      "season": 2022,
+      "game_id": "2022_13_LAC_LV",
+      "play_id": 2055.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1809.0,
+      "desc": "(:09) 2-D.Carlson 52 yard field goal is BLOCKED (92-J.Gaziano), Center-47-T.Sieg, Holder-6-A.Cole."
+    },
+    {
+      "season": 2022,
+      "game_id": "2022_17_DEN_KC",
+      "play_id": 2022.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1805.0,
+      "desc": "(:05) 7-H.Butker 51 yard field goal is BLOCKED (96-E.Uwazurike), Center-41-J.Winchester, Holder-5-T.Townsend."
+    },
+    {
+      "season": 2023,
+      "game_id": "2023_20_GB_SF",
+      "play_id": 1871.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1810.0,
+      "desc": "(:10) 4-J.Moody 48 yard field goal is BLOCKED (96-C.Wooden), Center-46-T.Pepper, Holder-18-M.Wishnowsky."
+    },
+    {
+      "season": 2024,
+      "game_id": "2024_06_WAS_BAL",
+      "play_id": 2158.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1805.0,
+      "desc": "(:05) 3-A.Seibert 52 yard field goal is BLOCKED (66-B.Cleveland), Center-69-T.Ott, Holder-10-T.Way."
+    },
+    {
+      "season": 2024,
+      "game_id": "2024_10_ATL_NO",
+      "play_id": 2123.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1819.0,
+      "desc": "(:19) 6-Y.Koo 35 yard field goal is BLOCKED (95-J.Ridgeway), Center-49-L.McCullough, Holder-13-B.Pinion."
+    },
+    {
+      "season": 2024,
+      "game_id": "2024_10_DEN_KC",
+      "play_id": 4057.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 1.0,
+      "desc": "(:01) 3-W.Lutz 35 yard field goal is BLOCKED (54-L.Chenal), Center-48-M.Fraboni, Holder-9-R.Dixon, RECOVERED by KC-2-J.Williams at KC 24."
+    },
+    {
+      "season": 2024,
+      "game_id": "2024_11_GB_CHI",
+      "play_id": 3660.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 3.0,
+      "desc": "(:03) 8-C.Santos 46 yard field goal is BLOCKED (94-K.Brooks), Center-46-S.Daly, Holder-19-T.Taylor."
+    },
+    {
+      "season": 2024,
+      "game_id": "2024_14_NO_NYG",
+      "play_id": 2306.0,
+      "qtr": 2.0,
+      "game_seconds_remaining": 1804.0,
+      "desc": "(:04) 19-B.Grupe 60 yard field goal is BLOCKED (91-C.Rogers), Center-49-Z.Wood, Holder-43-M.Hayball."
+    },
+    {
+      "season": 2024,
+      "game_id": "2024_14_NO_NYG",
+      "play_id": 4827.0,
+      "qtr": 4.0,
+      "game_seconds_remaining": 11.0,
+      "desc": "(:11) 9-G.Gano 35 yard field goal is BLOCKED (90-B.Bresee), Center-59-C.Kreiter, Holder-6-J.Gillan."
+    }
+  ]
+}

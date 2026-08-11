@@ -1,0 +1,568 @@
+{
+  "created_at": "2026-08-06T02:11:31.056727+00:00",
+  "status": "development_go_hierarchical_vs_single_stage",
+  "final_classes": [
+    "loss_5plus",
+    "loss_1_4",
+    "zero_gain",
+    "positive_one_yard_short",
+    "positive_2_3_yards_short",
+    "positive_4plus_yards_short",
+    "beyond_0_3",
+    "beyond_4_7",
+    "beyond_8_14",
+    "beyond_15plus",
+    "touchdown"
+  ],
+  "partition_rows": {
+    "train": 4424,
+    "validation": 822,
+    "test": 1734
+  },
+  "models": {
+    "hierarchical": {
+      "validation": {
+        "rows": 822,
+        "multiclass_log_loss": 1.6666616559067355,
+        "multiclass_brier": 0.7316153482010287,
+        "conversion_log_loss": 0.6140497725577844,
+        "conversion_brier": 0.21392201928516308,
+        "class_brier": {
+          "loss_5plus": 0.04911121185879079,
+          "loss_1_4": 0.04126255986383982,
+          "zero_gain": 0.20867659817075424,
+          "positive_one_yard_short": 0.018590727372676367,
+          "positive_2_3_yards_short": 0.01144579424134724,
+          "positive_4plus_yards_short": 0.018243820647773218,
+          "beyond_0_3": 0.15797141785714675,
+          "beyond_4_7": 0.07461512270743054,
+          "beyond_8_14": 0.06787318996407006,
+          "beyond_15plus": 0.035290699523566074,
+          "touchdown": 0.04853420599363354
+        },
+        "class_rows": {
+          "loss_5plus": 43,
+          "loss_1_4": 27,
+          "zero_gain": 277,
+          "positive_one_yard_short": 16,
+          "positive_2_3_yards_short": 9,
+          "positive_4plus_yards_short": 17,
+          "beyond_0_3": 196,
+          "beyond_4_7": 72,
+          "beyond_8_14": 68,
+          "beyond_15plus": 32,
+          "touchdown": 65
+        }
+      },
+      "test": {
+        "rows": 1734,
+        "multiclass_log_loss": 1.7024479592949435,
+        "multiclass_brier": 0.7461370210272391,
+        "conversion_log_loss": 0.6389177607534333,
+        "conversion_brier": 0.22426981047367153,
+        "class_brier": {
+          "loss_5plus": 0.04705778150260241,
+          "loss_1_4": 0.03570400019619941,
+          "zero_gain": 0.20830899558675478,
+          "positive_one_yard_short": 0.017194937731519158,
+          "positive_2_3_yards_short": 0.009418326024987267,
+          "positive_4plus_yards_short": 0.010928534844393354,
+          "beyond_0_3": 0.1580207098889433,
+          "beyond_4_7": 0.08419130841339752,
+          "beyond_8_14": 0.07101263327736868,
+          "beyond_15plus": 0.044088141078290025,
+          "touchdown": 0.06021165248278327
+        },
+        "class_rows": {
+          "loss_5plus": 80,
+          "loss_1_4": 64,
+          "zero_gain": 538,
+          "positive_one_yard_short": 32,
+          "positive_2_3_yards_short": 18,
+          "positive_4plus_yards_short": 23,
+          "beyond_0_3": 427,
+          "beyond_4_7": 164,
+          "beyond_8_14": 129,
+          "beyond_15plus": 91,
+          "touchdown": 168
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 812,
+          "multiclass_log_loss": 1.6735371072093783,
+          "multiclass_brier": 0.7362608854037955,
+          "conversion_log_loss": 0.6377999401205813,
+          "conversion_brier": 0.2241579754107597,
+          "class_brier": {
+            "loss_5plus": 0.0365886017593616,
+            "loss_1_4": 0.03263943294507503,
+            "zero_gain": 0.20678716544393702,
+            "positive_one_yard_short": 0.02084420128403958,
+            "positive_2_3_yards_short": 0.011977738811204404,
+            "positive_4plus_yards_short": 0.009248710481521072,
+            "beyond_0_3": 0.1613400716628095,
+            "beyond_4_7": 0.09067654608403047,
+            "beyond_8_14": 0.06527452806081595,
+            "beyond_15plus": 0.05037336942742811,
+            "touchdown": 0.0505105194435728
+          },
+          "class_rows": {
+            "loss_5plus": 33,
+            "loss_1_4": 26,
+            "zero_gain": 252,
+            "positive_one_yard_short": 17,
+            "positive_2_3_yards_short": 11,
+            "positive_4plus_yards_short": 7,
+            "beyond_0_3": 208,
+            "beyond_4_7": 83,
+            "beyond_8_14": 56,
+            "beyond_15plus": 48,
+            "touchdown": 71
+          }
+        },
+        "2025": {
+          "rows": 922,
+          "multiclass_log_loss": 1.7313588113805087,
+          "multiclass_brier": 0.7560131566506828,
+          "conversion_log_loss": 0.6400355813862855,
+          "conversion_brier": 0.2243816455365833,
+          "class_brier": {
+            "loss_5plus": 0.05752696124584322,
+            "loss_1_4": 0.03876856744732379,
+            "zero_gain": 0.20983082572957257,
+            "positive_one_yard_short": 0.013545674178998742,
+            "positive_2_3_yards_short": 0.0068589132387701255,
+            "positive_4plus_yards_short": 0.012608359207265635,
+            "beyond_0_3": 0.15470134811507702,
+            "beyond_4_7": 0.07770607074276455,
+            "beyond_8_14": 0.07675073849392143,
+            "beyond_15plus": 0.03780291272915194,
+            "touchdown": 0.06991278552199374
+          },
+          "class_rows": {
+            "loss_5plus": 47,
+            "loss_1_4": 38,
+            "zero_gain": 286,
+            "positive_one_yard_short": 15,
+            "positive_2_3_yards_short": 7,
+            "positive_4plus_yards_short": 16,
+            "beyond_0_3": 219,
+            "beyond_4_7": 81,
+            "beyond_8_14": 73,
+            "beyond_15plus": 43,
+            "touchdown": 97
+          }
+        }
+      }
+    },
+    "direct_logistic": {
+      "validation": {
+        "rows": 822,
+        "multiclass_log_loss": 1.7223422394577619,
+        "multiclass_brier": 0.7440374166398865,
+        "conversion_log_loss": 0.619124222569419,
+        "conversion_brier": 0.2162331029653366,
+        "class_brier": {
+          "loss_5plus": 0.04988984614786129,
+          "loss_1_4": 0.04119663847119348,
+          "zero_gain": 0.20930124298604155,
+          "positive_one_yard_short": 0.01890717564555355,
+          "positive_2_3_yards_short": 0.011610543674361878,
+          "positive_4plus_yards_short": 0.019541195502092854,
+          "beyond_0_3": 0.1674383670767011,
+          "beyond_4_7": 0.07408451688906674,
+          "beyond_8_14": 0.06904088726515478,
+          "beyond_15plus": 0.03468115071318805,
+          "touchdown": 0.04834585226867122
+        },
+        "class_rows": {
+          "loss_5plus": 43,
+          "loss_1_4": 27,
+          "zero_gain": 277,
+          "positive_one_yard_short": 16,
+          "positive_2_3_yards_short": 9,
+          "positive_4plus_yards_short": 17,
+          "beyond_0_3": 196,
+          "beyond_4_7": 72,
+          "beyond_8_14": 68,
+          "beyond_15plus": 32,
+          "touchdown": 65
+        }
+      },
+      "test": {
+        "rows": 1734,
+        "multiclass_log_loss": 1.745354906017857,
+        "multiclass_brier": 0.7601174596629292,
+        "conversion_log_loss": 0.6447273081607602,
+        "conversion_brier": 0.22702537796561562,
+        "class_brier": {
+          "loss_5plus": 0.04707142835399887,
+          "loss_1_4": 0.035681006580807056,
+          "zero_gain": 0.21017836117060992,
+          "positive_one_yard_short": 0.01744903493317698,
+          "positive_2_3_yards_short": 0.009499879619640973,
+          "positive_4plus_yards_short": 0.011184669872957137,
+          "beyond_0_3": 0.16756193032065803,
+          "beyond_4_7": 0.08420046316444299,
+          "beyond_8_14": 0.07170259345989397,
+          "beyond_15plus": 0.04471314001502416,
+          "touchdown": 0.06087495217171921
+        },
+        "class_rows": {
+          "loss_5plus": 80,
+          "loss_1_4": 64,
+          "zero_gain": 538,
+          "positive_one_yard_short": 32,
+          "positive_2_3_yards_short": 18,
+          "positive_4plus_yards_short": 23,
+          "beyond_0_3": 427,
+          "beyond_4_7": 164,
+          "beyond_8_14": 129,
+          "beyond_15plus": 91,
+          "touchdown": 168
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 812,
+          "multiclass_log_loss": 1.7231911765693775,
+          "multiclass_brier": 0.7504388001101263,
+          "conversion_log_loss": 0.6469429670551494,
+          "conversion_brier": 0.22851367608749235,
+          "class_brier": {
+            "loss_5plus": 0.037087822733591555,
+            "loss_1_4": 0.03251652164860429,
+            "zero_gain": 0.2087525998173874,
+            "positive_one_yard_short": 0.021192694777693873,
+            "positive_2_3_yards_short": 0.01201424045233276,
+            "positive_4plus_yards_short": 0.009611769442566878,
+            "beyond_0_3": 0.16962305360077434,
+            "beyond_4_7": 0.09129822392450336,
+            "beyond_8_14": 0.06581515630135841,
+            "beyond_15plus": 0.051352499678637135,
+            "touchdown": 0.05117421773267636
+          },
+          "class_rows": {
+            "loss_5plus": 33,
+            "loss_1_4": 26,
+            "zero_gain": 252,
+            "positive_one_yard_short": 17,
+            "positive_2_3_yards_short": 11,
+            "positive_4plus_yards_short": 7,
+            "beyond_0_3": 208,
+            "beyond_4_7": 83,
+            "beyond_8_14": 56,
+            "beyond_15plus": 48,
+            "touchdown": 71
+          }
+        },
+        "2025": {
+          "rows": 922,
+          "multiclass_log_loss": 1.7675186354663361,
+          "multiclass_brier": 0.7697961192157321,
+          "conversion_log_loss": 0.642511649266371,
+          "conversion_brier": 0.22553707984373894,
+          "class_brier": {
+            "loss_5plus": 0.05705503397440618,
+            "loss_1_4": 0.038845491513009804,
+            "zero_gain": 0.2116041225238324,
+            "positive_one_yard_short": 0.013705375088660088,
+            "positive_2_3_yards_short": 0.006985518786949187,
+            "positive_4plus_yards_short": 0.012757570303347397,
+            "beyond_0_3": 0.16550080704054174,
+            "beyond_4_7": 0.07710270240438266,
+            "beyond_8_14": 0.07759003061842949,
+            "beyond_15plus": 0.038073780351411186,
+            "touchdown": 0.07057568661076206
+          },
+          "class_rows": {
+            "loss_5plus": 47,
+            "loss_1_4": 38,
+            "zero_gain": 286,
+            "positive_one_yard_short": 15,
+            "positive_2_3_yards_short": 7,
+            "positive_4plus_yards_short": 16,
+            "beyond_0_3": 219,
+            "beyond_4_7": 81,
+            "beyond_8_14": 73,
+            "beyond_15plus": 43,
+            "touchdown": 97
+          }
+        }
+      }
+    },
+    "direct_xgboost": {
+      "validation": {
+        "rows": 822,
+        "multiclass_log_loss": 1.6828025580661845,
+        "multiclass_brier": 0.734723971354905,
+        "conversion_log_loss": 0.6123642924221502,
+        "conversion_brier": 0.2125076759467474,
+        "class_brier": {
+          "loss_5plus": 0.04885528644145599,
+          "loss_1_4": 0.04234903304003176,
+          "zero_gain": 0.20953234845631905,
+          "positive_one_yard_short": 0.018468547024198294,
+          "positive_2_3_yards_short": 0.011528607394930045,
+          "positive_4plus_yards_short": 0.017975007401717577,
+          "beyond_0_3": 0.1592821376307805,
+          "beyond_4_7": 0.07483949346676487,
+          "beyond_8_14": 0.06848657151657898,
+          "beyond_15plus": 0.03484662846096225,
+          "touchdown": 0.04856031052116565
+        },
+        "class_rows": {
+          "loss_5plus": 43,
+          "loss_1_4": 27,
+          "zero_gain": 277,
+          "positive_one_yard_short": 16,
+          "positive_2_3_yards_short": 9,
+          "positive_4plus_yards_short": 17,
+          "beyond_0_3": 196,
+          "beyond_4_7": 72,
+          "beyond_8_14": 68,
+          "beyond_15plus": 32,
+          "touchdown": 65
+        }
+      },
+      "test": {
+        "rows": 1734,
+        "multiclass_log_loss": 1.7164383254264841,
+        "multiclass_brier": 0.7509081665002459,
+        "conversion_log_loss": 0.6472023846762494,
+        "conversion_brier": 0.22812512754702022,
+        "class_brier": {
+          "loss_5plus": 0.04651609660174337,
+          "loss_1_4": 0.03713049804855213,
+          "zero_gain": 0.2115343987126113,
+          "positive_one_yard_short": 0.017278104189020576,
+          "positive_2_3_yards_short": 0.009442834899468502,
+          "positive_4plus_yards_short": 0.010936840007757041,
+          "beyond_0_3": 0.15806583049945627,
+          "beyond_4_7": 0.08436498755068218,
+          "beyond_8_14": 0.07079436428342858,
+          "beyond_15plus": 0.0443110128787608,
+          "touchdown": 0.060533198828765185
+        },
+        "class_rows": {
+          "loss_5plus": 80,
+          "loss_1_4": 64,
+          "zero_gain": 538,
+          "positive_one_yard_short": 32,
+          "positive_2_3_yards_short": 18,
+          "positive_4plus_yards_short": 23,
+          "beyond_0_3": 427,
+          "beyond_4_7": 164,
+          "beyond_8_14": 129,
+          "beyond_15plus": 91,
+          "touchdown": 168
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 812,
+          "multiclass_log_loss": 1.6883579465633465,
+          "multiclass_brier": 0.7373133063876551,
+          "conversion_log_loss": 0.6436348314590176,
+          "conversion_brier": 0.2261732532515758,
+          "class_brier": {
+            "loss_5plus": 0.035775214877586184,
+            "loss_1_4": 0.03388526095318282,
+            "zero_gain": 0.20825679292923285,
+            "positive_one_yard_short": 0.020947198680154683,
+            "positive_2_3_yards_short": 0.011977452809315206,
+            "positive_4plus_yards_short": 0.009413459471180134,
+            "beyond_0_3": 0.15949553185095092,
+            "beyond_4_7": 0.09153516644295556,
+            "beyond_8_14": 0.06507515805729068,
+            "beyond_15plus": 0.050704556862136096,
+            "touchdown": 0.05024751345366993
+          },
+          "class_rows": {
+            "loss_5plus": 33,
+            "loss_1_4": 26,
+            "zero_gain": 252,
+            "positive_one_yard_short": 17,
+            "positive_2_3_yards_short": 11,
+            "positive_4plus_yards_short": 7,
+            "beyond_0_3": 208,
+            "beyond_4_7": 83,
+            "beyond_8_14": 56,
+            "beyond_15plus": 48,
+            "touchdown": 71
+          }
+        },
+        "2025": {
+          "rows": 922,
+          "multiclass_log_loss": 1.744518704289622,
+          "multiclass_brier": 0.7645030266128368,
+          "conversion_log_loss": 0.6507699378934813,
+          "conversion_brier": 0.2300770018424646,
+          "class_brier": {
+            "loss_5plus": 0.05725697832590057,
+            "loss_1_4": 0.04037573514392145,
+            "zero_gain": 0.2148120044959897,
+            "positive_one_yard_short": 0.013609009697886467,
+            "positive_2_3_yards_short": 0.0069082169896218,
+            "positive_4plus_yards_short": 0.012460220544333949,
+            "beyond_0_3": 0.15663612914796163,
+            "beyond_4_7": 0.07719480865840879,
+            "beyond_8_14": 0.07651357050956652,
+            "beyond_15plus": 0.037917468895385484,
+            "touchdown": 0.07081888420386044
+          },
+          "class_rows": {
+            "loss_5plus": 47,
+            "loss_1_4": 38,
+            "zero_gain": 286,
+            "positive_one_yard_short": 15,
+            "positive_2_3_yards_short": 7,
+            "positive_4plus_yards_short": 16,
+            "beyond_0_3": 219,
+            "beyond_4_7": 81,
+            "beyond_8_14": 73,
+            "beyond_15plus": 43,
+            "touchdown": 97
+          }
+        }
+      }
+    },
+    "direct_catboost": {
+      "validation": {
+        "rows": 822,
+        "multiclass_log_loss": 1.6790712776665222,
+        "multiclass_brier": 0.7323676597084268,
+        "conversion_log_loss": 0.6124161711490357,
+        "conversion_brier": 0.21243872336365183,
+        "class_brier": {
+          "loss_5plus": 0.049360801862666656,
+          "loss_1_4": 0.04142446526926198,
+          "zero_gain": 0.20953689165018816,
+          "positive_one_yard_short": 0.018525982625155344,
+          "positive_2_3_yards_short": 0.011514073826764856,
+          "positive_4plus_yards_short": 0.018425855096733234,
+          "beyond_0_3": 0.1582778340607476,
+          "beyond_4_7": 0.07431365560901537,
+          "beyond_8_14": 0.06816322896162622,
+          "beyond_15plus": 0.03502444149775636,
+          "touchdown": 0.04780042924851092
+        },
+        "class_rows": {
+          "loss_5plus": 43,
+          "loss_1_4": 27,
+          "zero_gain": 277,
+          "positive_one_yard_short": 16,
+          "positive_2_3_yards_short": 9,
+          "positive_4plus_yards_short": 17,
+          "beyond_0_3": 196,
+          "beyond_4_7": 72,
+          "beyond_8_14": 68,
+          "beyond_15plus": 32,
+          "touchdown": 65
+        }
+      },
+      "test": {
+        "rows": 1734,
+        "multiclass_log_loss": 1.7077041064626208,
+        "multiclass_brier": 0.7486031808917523,
+        "conversion_log_loss": 0.6451371625892514,
+        "conversion_brier": 0.22719525697700005,
+        "class_brier": {
+          "loss_5plus": 0.04675547163649587,
+          "loss_1_4": 0.035747885963155875,
+          "zero_gain": 0.2107508810159343,
+          "positive_one_yard_short": 0.017233383609648392,
+          "positive_2_3_yards_short": 0.009455683131603412,
+          "positive_4plus_yards_short": 0.011153701305566371,
+          "beyond_0_3": 0.15851730983096263,
+          "beyond_4_7": 0.08430437428717165,
+          "beyond_8_14": 0.07063869857644269,
+          "beyond_15plus": 0.043934842305621585,
+          "touchdown": 0.06011094922914953
+        },
+        "class_rows": {
+          "loss_5plus": 80,
+          "loss_1_4": 64,
+          "zero_gain": 538,
+          "positive_one_yard_short": 32,
+          "positive_2_3_yards_short": 18,
+          "positive_4plus_yards_short": 23,
+          "beyond_0_3": 427,
+          "beyond_4_7": 164,
+          "beyond_8_14": 129,
+          "beyond_15plus": 91,
+          "touchdown": 168
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 812,
+          "multiclass_log_loss": 1.6812753398598643,
+          "multiclass_brier": 0.7357397323395912,
+          "conversion_log_loss": 0.6418774820688041,
+          "conversion_brier": 0.22551948396217836,
+          "class_brier": {
+            "loss_5plus": 0.036204041827847144,
+            "loss_1_4": 0.032633326382974635,
+            "zero_gain": 0.20785193894324594,
+            "positive_one_yard_short": 0.020870516231850083,
+            "positive_2_3_yards_short": 0.012007701771681749,
+            "positive_4plus_yards_short": 0.009308581165806977,
+            "beyond_0_3": 0.16043648351744047,
+            "beyond_4_7": 0.09152106974750651,
+            "beyond_8_14": 0.06454384535551828,
+            "beyond_15plus": 0.050488484653412394,
+            "touchdown": 0.04987374274230708
+          },
+          "class_rows": {
+            "loss_5plus": 33,
+            "loss_1_4": 26,
+            "zero_gain": 252,
+            "positive_one_yard_short": 17,
+            "positive_2_3_yards_short": 11,
+            "positive_4plus_yards_short": 7,
+            "beyond_0_3": 208,
+            "beyond_4_7": 83,
+            "beyond_8_14": 56,
+            "beyond_15plus": 48,
+            "touchdown": 71
+          }
+        },
+        "2025": {
+          "rows": 922,
+          "multiclass_log_loss": 1.7341328730653776,
+          "multiclass_brier": 0.7614666294439133,
+          "conversion_log_loss": 0.6483968431096985,
+          "conversion_brier": 0.22887102999182177,
+          "class_brier": {
+            "loss_5plus": 0.0573069014451446,
+            "loss_1_4": 0.03886244554333709,
+            "zero_gain": 0.21364982308862265,
+            "positive_one_yard_short": 0.013596250987446705,
+            "positive_2_3_yards_short": 0.006903664491525077,
+            "positive_4plus_yards_short": 0.012998821445325767,
+            "beyond_0_3": 0.1565981361444848,
+            "beyond_4_7": 0.0770876788268368,
+            "beyond_8_14": 0.07673355179736709,
+            "beyond_15plus": 0.03738119995783077,
+            "touchdown": 0.07034815571599196
+          },
+          "class_rows": {
+            "loss_5plus": 47,
+            "loss_1_4": 38,
+            "zero_gain": 286,
+            "positive_one_yard_short": 15,
+            "positive_2_3_yards_short": 7,
+            "positive_4plus_yards_short": 16,
+            "beyond_0_3": 219,
+            "beyond_4_7": 81,
+            "beyond_8_14": 73,
+            "beyond_15plus": 43,
+            "touchdown": 97
+          }
+        }
+      }
+    }
+  }
+}

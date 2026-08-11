@@ -1,0 +1,150 @@
+{
+  "created_at": "2026-08-10T00:15:56.220156+00:00",
+  "definition": "Fourth-and-5-or-shorter go attempts, numbered separately for each offense within each game.",
+  "training_seasons": "2016-2022",
+  "evaluation_seasons": "2023-2025",
+  "expected_model": "Production hybrid logistic specification; <=2 specialist and global model otherwise; yardline capped at 50; distance bands included.",
+  "groups": [
+    {
+      "attempt_number": 1,
+      "attempts": 1173,
+      "offense_games": 1173,
+      "unique_nfl_games": 779,
+      "actual_conversion_rate": 0.6257459505541347,
+      "expected_conversion_rate": 0.6239278024161582,
+      "success_rate_above_expected": 0.0018181481379764876,
+      "approximate_95pct_ci": [
+        -0.025557451987581567,
+        0.02919374826353454
+      ],
+      "mean_ydstogo": 1.9045183290707588
+    },
+    {
+      "attempt_number": 2,
+      "attempts": 559,
+      "offense_games": 559,
+      "unique_nfl_games": 483,
+      "actual_conversion_rate": 0.6332737030411449,
+      "expected_conversion_rate": 0.5815530970496409,
+      "success_rate_above_expected": 0.051720605991504,
+      "approximate_95pct_ci": [
+        0.01228760617518558,
+        0.09115360580782242
+      ],
+      "mean_ydstogo": 2.257602862254025
+    },
+    {
+      "attempt_number": 3,
+      "attempts": 206,
+      "offense_games": 206,
+      "unique_nfl_games": 197,
+      "actual_conversion_rate": 0.6067961165048543,
+      "expected_conversion_rate": 0.5695017187365226,
+      "success_rate_above_expected": 0.03729439776833186,
+      "approximate_95pct_ci": [
+        -0.026773146772069517,
+        0.10136194230873324
+      ],
+      "mean_ydstogo": 2.4563106796116503
+    },
+    {
+      "attempt_number": 4,
+      "attempts": 57,
+      "offense_games": 57,
+      "unique_nfl_games": 56,
+      "actual_conversion_rate": 0.631578947368421,
+      "expected_conversion_rate": 0.5748210900989762,
+      "success_rate_above_expected": 0.056757857269444684,
+      "approximate_95pct_ci": [
+        -0.07171753839254699,
+        0.18523325293143636
+      ],
+      "mean_ydstogo": 2.175438596491228
+    },
+    {
+      "attempt_number": 5,
+      "attempts": 23,
+      "offense_games": 23,
+      "unique_nfl_games": 23,
+      "actual_conversion_rate": 0.7391304347826086,
+      "expected_conversion_rate": 0.5484934100521901,
+      "success_rate_above_expected": 0.19063702473041855,
+      "approximate_95pct_ci": [
+        0.00817495402568294,
+        0.3730990954351542
+      ],
+      "mean_ydstogo": 2.5217391304347827
+    },
+    {
+      "attempt_number": 6,
+      "attempts": 4,
+      "offense_games": 4,
+      "unique_nfl_games": 4,
+      "actual_conversion_rate": 0.5,
+      "expected_conversion_rate": 0.5832836423112503,
+      "success_rate_above_expected": -0.08328364231125027,
+      "approximate_95pct_ci": [
+        -0.5652081216412337,
+        0.3986408370187332
+      ],
+      "mean_ydstogo": 2.75
+    }
+  ],
+  "paired_within_offense_game": [
+    {
+      "later_attempt": 2,
+      "paired_offense_games": 559,
+      "first_attempt_srae_in_same_games": -0.000161127720509261,
+      "later_attempt_srae": 0.051720605991504,
+      "later_minus_first_srae": 0.05188173371201326,
+      "approximate_95pct_ci_for_difference": [
+        -0.001929725120024553,
+        0.10569319254405107
+      ]
+    },
+    {
+      "later_attempt": 3,
+      "paired_offense_games": 206,
+      "first_attempt_srae_in_same_games": -0.014218408492480314,
+      "later_attempt_srae": 0.03729439776833186,
+      "later_minus_first_srae": 0.05151280626081218,
+      "approximate_95pct_ci_for_difference": [
+        -0.03571066610909034,
+        0.1387362786307147
+      ]
+    },
+    {
+      "later_attempt": 4,
+      "paired_offense_games": 57,
+      "first_attempt_srae_in_same_games": -0.08748517732855468,
+      "later_attempt_srae": 0.056757857269444684,
+      "later_minus_first_srae": 0.14424303459799934,
+      "approximate_95pct_ci_for_difference": [
+        -0.02944102329608453,
+        0.3179270924920832
+      ]
+    },
+    {
+      "later_attempt": 5,
+      "paired_offense_games": 23,
+      "first_attempt_srae_in_same_games": -0.09155664428751677,
+      "later_attempt_srae": 0.19063702473041855,
+      "later_minus_first_srae": 0.2821936690179353,
+      "approximate_95pct_ci_for_difference": [
+        0.013992617833502918,
+        0.5503947202023677
+      ]
+    },
+    {
+      "later_attempt": 6,
+      "paired_offense_games": 4,
+      "first_attempt_srae_in_same_games": -0.2127507224141932,
+      "later_attempt_srae": -0.08328364231125027,
+      "later_minus_first_srae": 0.12946708010294294,
+      "approximate_95pct_ci_for_difference": [
+        -0.5874705674223841,
+        0.84640472762827
+      ]
+    }
+  ]
+}

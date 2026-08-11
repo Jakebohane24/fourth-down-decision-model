@@ -1,0 +1,410 @@
+{
+  "created_at": "2026-08-06T02:07:47.451424+00:00",
+  "status": "development_go_conditional_yardage",
+  "features": [
+    "ydstogo",
+    "yardline_100",
+    "goal_to_go",
+    "score_differential",
+    "game_seconds_remaining",
+    "half_seconds_remaining",
+    "qtr",
+    "posteam_timeouts_remaining",
+    "defteam_timeouts_remaining",
+    "home_possession",
+    "possession_spread",
+    "pregame_total"
+  ],
+  "failure_distribution": {
+    "partition_rows": {
+      "train": 2093,
+      "validation": 389,
+      "test": 755
+    },
+    "bin_representative_yards": {
+      "loss_5plus": -9.670212765957446,
+      "loss_1_4": -1.9259259259259258,
+      "zero_gain": 0.0,
+      "positive_one_yard_short": 3.90625,
+      "positive_2_3_yards_short": 5.204081632653061,
+      "positive_4plus_yards_short": 6.21875
+    },
+    "models": {
+      "logistic": {
+        "validation": {
+          "rows": 389,
+          "multiclass_log_loss": 1.0765520417854118,
+          "multiclass_brier": 0.5145954047021742,
+          "expected_yards_mae": 2.102874280136096,
+          "expected_yards_rmse": 4.060065069781808,
+          "class_rows": {
+            "loss_5plus": 43,
+            "loss_1_4": 27,
+            "zero_gain": 277,
+            "positive_one_yard_short": 16,
+            "positive_2_3_yards_short": 9,
+            "positive_4plus_yards_short": 17
+          }
+        },
+        "test": {
+          "rows": 755,
+          "multiclass_log_loss": 0.975402851196543,
+          "multiclass_brier": 0.4668823549271062,
+          "expected_yards_mae": 1.9572384551420254,
+          "expected_yards_rmse": 3.8831817517028333,
+          "class_rows": {
+            "loss_5plus": 80,
+            "loss_1_4": 64,
+            "zero_gain": 538,
+            "positive_one_yard_short": 32,
+            "positive_2_3_yards_short": 18,
+            "positive_4plus_yards_short": 23
+          }
+        },
+        "test_by_season": {
+          "2024": {
+            "rows": 346,
+            "multiclass_log_loss": 0.9490998472230021,
+            "multiclass_brier": 0.44561975398850995,
+            "expected_yards_mae": 1.710869631902421,
+            "expected_yards_rmse": 3.4214586050140885,
+            "class_rows": {
+              "loss_5plus": 33,
+              "loss_1_4": 26,
+              "zero_gain": 252,
+              "positive_one_yard_short": 17,
+              "positive_2_3_yards_short": 11,
+              "positive_4plus_yards_short": 7
+            }
+          },
+          "2025": {
+            "rows": 409,
+            "multiclass_log_loss": 1.0011815408181126,
+            "multiclass_brier": 0.48772111504343146,
+            "expected_yards_mae": 2.1986962533887158,
+            "expected_yards_rmse": 4.287725675020691,
+            "class_rows": {
+              "loss_5plus": 47,
+              "loss_1_4": 38,
+              "zero_gain": 286,
+              "positive_one_yard_short": 15,
+              "positive_2_3_yards_short": 7,
+              "positive_4plus_yards_short": 16
+            }
+          }
+        }
+      },
+      "xgboost": {
+        "validation": {
+          "rows": 389,
+          "multiclass_log_loss": 1.0305343758164336,
+          "multiclass_brier": 0.5163593505679853,
+          "expected_yards_mae": 2.133458900133917,
+          "expected_yards_rmse": 4.0181651139168375,
+          "class_rows": {
+            "loss_5plus": 43,
+            "loss_1_4": 27,
+            "zero_gain": 277,
+            "positive_one_yard_short": 16,
+            "positive_2_3_yards_short": 9,
+            "positive_4plus_yards_short": 17
+          }
+        },
+        "test": {
+          "rows": 755,
+          "multiclass_log_loss": 0.9659179463619962,
+          "multiclass_brier": 0.477828906022846,
+          "expected_yards_mae": 1.968208881601855,
+          "expected_yards_rmse": 3.8835888501320825,
+          "class_rows": {
+            "loss_5plus": 80,
+            "loss_1_4": 64,
+            "zero_gain": 538,
+            "positive_one_yard_short": 32,
+            "positive_2_3_yards_short": 18,
+            "positive_4plus_yards_short": 23
+          }
+        },
+        "test_by_season": {
+          "2024": {
+            "rows": 346,
+            "multiclass_log_loss": 0.9267927883144055,
+            "multiclass_brier": 0.4481550877984724,
+            "expected_yards_mae": 1.7109322356077201,
+            "expected_yards_rmse": 3.4050222541661816,
+            "class_rows": {
+              "loss_5plus": 33,
+              "loss_1_4": 26,
+              "zero_gain": 252,
+              "positive_one_yard_short": 17,
+              "positive_2_3_yards_short": 11,
+              "positive_4plus_yards_short": 7
+            }
+          },
+          "2025": {
+            "rows": 409,
+            "multiclass_log_loss": 1.0042631979810996,
+            "multiclass_brier": 0.5069112173308052,
+            "expected_yards_mae": 2.2203570700989905,
+            "expected_yards_rmse": 4.301257717242391,
+            "class_rows": {
+              "loss_5plus": 47,
+              "loss_1_4": 38,
+              "zero_gain": 286,
+              "positive_one_yard_short": 15,
+              "positive_2_3_yards_short": 7,
+              "positive_4plus_yards_short": 16
+            }
+          }
+        }
+      },
+      "catboost": {
+        "validation": {
+          "rows": 389,
+          "multiclass_log_loss": 1.0064270466487488,
+          "multiclass_brier": 0.5061222210944967,
+          "expected_yards_mae": 2.1265917483291332,
+          "expected_yards_rmse": 4.0347175887125974,
+          "class_rows": {
+            "loss_5plus": 43,
+            "loss_1_4": 27,
+            "zero_gain": 277,
+            "positive_one_yard_short": 16,
+            "positive_2_3_yards_short": 9,
+            "positive_4plus_yards_short": 17
+          }
+        },
+        "test": {
+          "rows": 755,
+          "multiclass_log_loss": 0.9481190736427926,
+          "multiclass_brier": 0.46784507863688096,
+          "expected_yards_mae": 1.9672681918370072,
+          "expected_yards_rmse": 3.889034210062956,
+          "class_rows": {
+            "loss_5plus": 80,
+            "loss_1_4": 64,
+            "zero_gain": 538,
+            "positive_one_yard_short": 32,
+            "positive_2_3_yards_short": 18,
+            "positive_4plus_yards_short": 23
+          }
+        },
+        "test_by_season": {
+          "2024": {
+            "rows": 346,
+            "multiclass_log_loss": 0.9177217456844204,
+            "multiclass_brier": 0.44145149771249803,
+            "expected_yards_mae": 1.7096254657066825,
+            "expected_yards_rmse": 3.4162059478389537,
+            "class_rows": {
+              "loss_5plus": 33,
+              "loss_1_4": 26,
+              "zero_gain": 252,
+              "positive_one_yard_short": 17,
+              "positive_2_3_yards_short": 11,
+              "positive_4plus_yards_short": 7
+            }
+          },
+          "2025": {
+            "rows": 409,
+            "multiclass_log_loss": 0.9779104725093322,
+            "multiclass_brier": 0.4937125396818582,
+            "expected_yards_mae": 2.219775163164306,
+            "expected_yards_rmse": 4.302308434513152,
+            "class_rows": {
+              "loss_5plus": 47,
+              "loss_1_4": 38,
+              "zero_gain": 286,
+              "positive_one_yard_short": 15,
+              "positive_2_3_yards_short": 7,
+              "positive_4plus_yards_short": 16
+            }
+          }
+        }
+      }
+    }
+  },
+  "non_touchdown_conversion_distribution": {
+    "partition_rows": {
+      "train": 1928,
+      "validation": 368,
+      "test": 811
+    },
+    "bin_representative_yards": {
+      "beyond_0_3": 1.3604985618408436,
+      "beyond_4_7": 5.212938005390836,
+      "beyond_8_14": 10.383275261324043,
+      "beyond_15plus": 23.030837004405285
+    },
+    "models": {
+      "logistic": {
+        "validation": {
+          "rows": 368,
+          "multiclass_log_loss": 1.1162948114487428,
+          "multiclass_brier": 0.5972996936356849,
+          "expected_yards_mae": 4.577956852117278,
+          "expected_yards_rmse": 6.185395142491038,
+          "class_rows": {
+            "beyond_0_3": 196,
+            "beyond_4_7": 72,
+            "beyond_8_14": 68,
+            "beyond_15plus": 32
+          }
+        },
+        "test": {
+          "rows": 811,
+          "multiclass_log_loss": 1.1789092087213644,
+          "multiclass_brier": 0.6320919855812885,
+          "expected_yards_mae": 4.8724358030437775,
+          "expected_yards_rmse": 7.016898568723313,
+          "class_rows": {
+            "beyond_0_3": 427,
+            "beyond_4_7": 164,
+            "beyond_8_14": 129,
+            "beyond_15plus": 91
+          }
+        },
+        "test_by_season": {
+          "2024": {
+            "rows": 395,
+            "multiclass_log_loss": 1.170341064876582,
+            "multiclass_brier": 0.6308860221480427,
+            "expected_yards_mae": 4.937388077025366,
+            "expected_yards_rmse": 7.199646158611724,
+            "class_rows": {
+              "beyond_0_3": 208,
+              "beyond_4_7": 83,
+              "beyond_8_14": 56,
+              "beyond_15plus": 48
+            }
+          },
+          "2025": {
+            "rows": 416,
+            "multiclass_log_loss": 1.188049234517449,
+            "multiclass_brier": 0.6333784412114323,
+            "expected_yards_mae": 4.803148280511397,
+            "expected_yards_rmse": 6.816554829621298,
+            "class_rows": {
+              "beyond_0_3": 219,
+              "beyond_4_7": 81,
+              "beyond_8_14": 73,
+              "beyond_15plus": 43
+            }
+          }
+        }
+      },
+      "xgboost": {
+        "validation": {
+          "rows": 368,
+          "multiclass_log_loss": 1.097139415619291,
+          "multiclass_brier": 0.581197030901939,
+          "expected_yards_mae": 4.418269220025635,
+          "expected_yards_rmse": 5.960923592875058,
+          "class_rows": {
+            "beyond_0_3": 196,
+            "beyond_4_7": 72,
+            "beyond_8_14": 68,
+            "beyond_15plus": 32
+          }
+        },
+        "test": {
+          "rows": 811,
+          "multiclass_log_loss": 1.128387226637344,
+          "multiclass_brier": 0.5988146356522621,
+          "expected_yards_mae": 4.516754055624202,
+          "expected_yards_rmse": 6.669826261151819,
+          "class_rows": {
+            "beyond_0_3": 427,
+            "beyond_4_7": 164,
+            "beyond_8_14": 129,
+            "beyond_15plus": 91
+          }
+        },
+        "test_by_season": {
+          "2024": {
+            "rows": 395,
+            "multiclass_log_loss": 1.1160586216472492,
+            "multiclass_brier": 0.5972342938206017,
+            "expected_yards_mae": 4.626966351869423,
+            "expected_yards_rmse": 6.8187078630333735,
+            "class_rows": {
+              "beyond_0_3": 208,
+              "beyond_4_7": 83,
+              "beyond_8_14": 56,
+              "beyond_15plus": 48
+            }
+          },
+          "2025": {
+            "rows": 416,
+            "multiclass_log_loss": 1.14153870608033,
+            "multiclass_brier": 0.6005004576190354,
+            "expected_yards_mae": 4.399185624354177,
+            "expected_yards_rmse": 6.507253688085559,
+            "class_rows": {
+              "beyond_0_3": 219,
+              "beyond_4_7": 81,
+              "beyond_8_14": 73,
+              "beyond_15plus": 43
+            }
+          }
+        }
+      },
+      "catboost": {
+        "validation": {
+          "rows": 368,
+          "multiclass_log_loss": 1.0821572471951073,
+          "multiclass_brier": 0.5755640850411976,
+          "expected_yards_mae": 4.39274445405604,
+          "expected_yards_rmse": 5.945631235432743,
+          "class_rows": {
+            "beyond_0_3": 196,
+            "beyond_4_7": 72,
+            "beyond_8_14": 68,
+            "beyond_15plus": 32
+          }
+        },
+        "test": {
+          "rows": 811,
+          "multiclass_log_loss": 1.1231254594497646,
+          "multiclass_brier": 0.5986529635842288,
+          "expected_yards_mae": 4.512340003785958,
+          "expected_yards_rmse": 6.653734294103916,
+          "class_rows": {
+            "beyond_0_3": 427,
+            "beyond_4_7": 164,
+            "beyond_8_14": 129,
+            "beyond_15plus": 91
+          }
+        },
+        "test_by_season": {
+          "2024": {
+            "rows": 395,
+            "multiclass_log_loss": 1.115706785502788,
+            "multiclass_brier": 0.5988204365119959,
+            "expected_yards_mae": 4.6458151720994305,
+            "expected_yards_rmse": 6.8288186373615405,
+            "class_rows": {
+              "beyond_0_3": 208,
+              "beyond_4_7": 83,
+              "beyond_8_14": 56,
+              "beyond_15plus": 48
+            }
+          },
+          "2025": {
+            "rows": 416,
+            "multiclass_log_loss": 1.1310392938200164,
+            "multiclass_brier": 0.598474312652631,
+            "expected_yards_mae": 4.369956016819552,
+            "expected_yards_rmse": 6.461736502599797,
+            "class_rows": {
+              "beyond_0_3": 219,
+              "beyond_4_7": 81,
+              "beyond_8_14": 73,
+              "beyond_15plus": 43
+            }
+          }
+        }
+      }
+    }
+  }
+}

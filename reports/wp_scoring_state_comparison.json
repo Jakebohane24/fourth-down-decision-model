@@ -1,0 +1,337 @@
+{
+  "created_at": "2026-08-09T23:54:43.723996+00:00",
+  "training_seasons": "2016-2022",
+  "scoring_state_definition": {
+    "0": 0,
+    "1_to_3": 1,
+    "4_to_8": 2,
+    "9_to_11": 3,
+    "12_to_15": 4,
+    "16_plus": "absolute_margin / 3.5",
+    "sign": "positive when possession team leads; negative when trailing"
+  },
+  "models": {
+    "raw_score_differential_only": {
+      "features": [
+        "score_differential",
+        "game_seconds_remaining",
+        "half_seconds_remaining",
+        "qtr",
+        "yardline_100",
+        "down",
+        "ydstogo",
+        "goal_to_go",
+        "posteam_timeouts_remaining",
+        "defteam_timeouts_remaining",
+        "home_possession",
+        "possession_spread",
+        "pregame_total"
+      ],
+      "partitions": {
+        "validation_2023": {
+          "all": {
+            "rows": 37837,
+            "log_loss": 0.4539184422435101,
+            "brier_score": 0.15018773942460711,
+            "roc_auc": 0.8647641152144423
+          },
+          "q1": {
+            "rows": 8574,
+            "log_loss": 0.5830238018279288,
+            "brier_score": 0.19898113062992898,
+            "roc_auc": 0.761955995442426
+          },
+          "q2": {
+            "rows": 10354,
+            "log_loss": 0.5081850880977355,
+            "brier_score": 0.16804291086138257,
+            "roc_auc": 0.8291466533648444
+          },
+          "q3": {
+            "rows": 8572,
+            "log_loss": 0.4250986004273942,
+            "brier_score": 0.13870676339465468,
+            "roc_auc": 0.8840010423956336
+          },
+          "q4": {
+            "rows": 10142,
+            "log_loss": 0.30757988178841006,
+            "brier_score": 0.09782048869428718,
+            "roc_auc": 0.9409686463785703
+          },
+          "final_two_minutes": {
+            "rows": 1619,
+            "log_loss": 0.3144592054005662,
+            "brier_score": 0.1014949378377716,
+            "roc_auc": 0.9344355859019862
+          },
+          "margin_16_plus": {
+            "rows": 5005,
+            "log_loss": 0.07896725906410913,
+            "brier_score": 0.01888390351448021,
+            "roc_auc": 0.9940364741339416
+          }
+        },
+        "test_2024_2025": {
+          "all": {
+            "rows": 74363,
+            "log_loss": 0.4477959293049686,
+            "brier_score": 0.14804253712895382,
+            "roc_auc": 0.8686709891350604
+          },
+          "q1": {
+            "rows": 16590,
+            "log_loss": 0.5809517132486176,
+            "brier_score": 0.1987509526321462,
+            "roc_auc": 0.7616529233207526
+          },
+          "q2": {
+            "rows": 20276,
+            "log_loss": 0.5064560693042417,
+            "brier_score": 0.16869375304332535,
+            "roc_auc": 0.8292639013596605
+          },
+          "q3": {
+            "rows": 16951,
+            "log_loss": 0.4125395786874172,
+            "brier_score": 0.13380623671770933,
+            "roc_auc": 0.8915007344080911
+          },
+          "q4": {
+            "rows": 20147,
+            "log_loss": 0.3072793139712644,
+            "brier_score": 0.09702584710914626,
+            "roc_auc": 0.9410573145327301
+          },
+          "final_two_minutes": {
+            "rows": 3300,
+            "log_loss": 0.31172284630445324,
+            "brier_score": 0.09885176576281529,
+            "roc_auc": 0.9407575091281635
+          },
+          "margin_16_plus": {
+            "rows": 9509,
+            "log_loss": 0.06241939889302127,
+            "brier_score": 0.014357147958783147,
+            "roc_auc": 0.9953906601066381
+          }
+        }
+      }
+    },
+    "scoring_state_index_only": {
+      "features": [
+        "scoring_state_index",
+        "game_seconds_remaining",
+        "half_seconds_remaining",
+        "qtr",
+        "yardline_100",
+        "down",
+        "ydstogo",
+        "goal_to_go",
+        "posteam_timeouts_remaining",
+        "defteam_timeouts_remaining",
+        "home_possession",
+        "possession_spread",
+        "pregame_total"
+      ],
+      "partitions": {
+        "validation_2023": {
+          "all": {
+            "rows": 37837,
+            "log_loss": 0.45626141269815296,
+            "brier_score": 0.15101048724091715,
+            "roc_auc": 0.862877649152152
+          },
+          "q1": {
+            "rows": 8574,
+            "log_loss": 0.5821565943861116,
+            "brier_score": 0.19868493864762615,
+            "roc_auc": 0.7624476009959871
+          },
+          "q2": {
+            "rows": 10354,
+            "log_loss": 0.5077524825707675,
+            "brier_score": 0.16800052238645774,
+            "roc_auc": 0.8286680375244332
+          },
+          "q3": {
+            "rows": 8572,
+            "log_loss": 0.42549115731905984,
+            "brier_score": 0.13909399621750954,
+            "roc_auc": 0.8833361661896173
+          },
+          "q4": {
+            "rows": 10142,
+            "log_loss": 0.31712687915594007,
+            "brier_score": 0.10083764246070219,
+            "roc_auc": 0.93728234968612
+          },
+          "final_two_minutes": {
+            "rows": 1619,
+            "log_loss": 0.32446103049777303,
+            "brier_score": 0.10514823581653478,
+            "roc_auc": 0.9270320635007725
+          },
+          "margin_16_plus": {
+            "rows": 5005,
+            "log_loss": 0.0805490710377454,
+            "brier_score": 0.01893910815643915,
+            "roc_auc": 0.9940838140572223
+          }
+        },
+        "test_2024_2025": {
+          "all": {
+            "rows": 74363,
+            "log_loss": 0.4491127966632354,
+            "brier_score": 0.14862415717024008,
+            "roc_auc": 0.8674667035233783
+          },
+          "q1": {
+            "rows": 16590,
+            "log_loss": 0.5808525051335375,
+            "brier_score": 0.1986485388569195,
+            "roc_auc": 0.7619460588771648
+          },
+          "q2": {
+            "rows": 20276,
+            "log_loss": 0.5085958040246964,
+            "brier_score": 0.1698587326794763,
+            "roc_auc": 0.8266638395361555
+          },
+          "q3": {
+            "rows": 16951,
+            "log_loss": 0.41300877675008363,
+            "brier_score": 0.13407837462522443,
+            "roc_auc": 0.8914924094268659
+          },
+          "q4": {
+            "rows": 20147,
+            "log_loss": 0.3097552242873264,
+            "brier_score": 0.09789105408384761,
+            "roc_auc": 0.939908133388105
+          },
+          "final_two_minutes": {
+            "rows": 3300,
+            "log_loss": 0.31455978961152536,
+            "brier_score": 0.09907504065447494,
+            "roc_auc": 0.9370453354961732
+          },
+          "margin_16_plus": {
+            "rows": 9509,
+            "log_loss": 0.06403967996553758,
+            "brier_score": 0.014466793466099484,
+            "roc_auc": 0.9956625383953607
+          }
+        }
+      }
+    },
+    "raw_plus_scoring_state_index": {
+      "features": [
+        "score_differential",
+        "game_seconds_remaining",
+        "half_seconds_remaining",
+        "qtr",
+        "yardline_100",
+        "down",
+        "ydstogo",
+        "goal_to_go",
+        "posteam_timeouts_remaining",
+        "defteam_timeouts_remaining",
+        "home_possession",
+        "possession_spread",
+        "pregame_total",
+        "scoring_state_index"
+      ],
+      "partitions": {
+        "validation_2023": {
+          "all": {
+            "rows": 37837,
+            "log_loss": 0.4538685326996779,
+            "brier_score": 0.15015666515767354,
+            "roc_auc": 0.8645321878078344
+          },
+          "q1": {
+            "rows": 8574,
+            "log_loss": 0.5822158006573883,
+            "brier_score": 0.19869419387860143,
+            "roc_auc": 0.762458733046713
+          },
+          "q2": {
+            "rows": 10354,
+            "log_loss": 0.5070859876348466,
+            "brier_score": 0.16765831038082743,
+            "roc_auc": 0.8293773864220428
+          },
+          "q3": {
+            "rows": 8572,
+            "log_loss": 0.4243293509259872,
+            "brier_score": 0.13850660896356548,
+            "roc_auc": 0.8842496390348153
+          },
+          "q4": {
+            "rows": 10142,
+            "log_loss": 0.3098313718363082,
+            "brier_score": 0.09849924105974452,
+            "roc_auc": 0.9402098820505214
+          },
+          "final_two_minutes": {
+            "rows": 1619,
+            "log_loss": 0.314942657442689,
+            "brier_score": 0.10176586409372226,
+            "roc_auc": 0.9333424021220065
+          },
+          "margin_16_plus": {
+            "rows": 5005,
+            "log_loss": 0.07904753368551698,
+            "brier_score": 0.01888634535002074,
+            "roc_auc": 0.994054712154193
+          }
+        },
+        "test_2024_2025": {
+          "all": {
+            "rows": 74363,
+            "log_loss": 0.4475976555935696,
+            "brier_score": 0.1480254789803226,
+            "roc_auc": 0.8685498321263352
+          },
+          "q1": {
+            "rows": 16590,
+            "log_loss": 0.5808076831554837,
+            "brier_score": 0.19864018860510416,
+            "roc_auc": 0.7619656098537049
+          },
+          "q2": {
+            "rows": 20276,
+            "log_loss": 0.5068461182463659,
+            "brier_score": 0.16903459324710446,
+            "roc_auc": 0.8283324180852956
+          },
+          "q3": {
+            "rows": 16951,
+            "log_loss": 0.41180875101668973,
+            "brier_score": 0.13361575348596677,
+            "roc_auc": 0.8919452387361398
+          },
+          "q4": {
+            "rows": 20147,
+            "log_loss": 0.30692821334575093,
+            "brier_score": 0.09688899432035532,
+            "roc_auc": 0.9410835933230086
+          },
+          "final_two_minutes": {
+            "rows": 3300,
+            "log_loss": 0.30950706849635595,
+            "brier_score": 0.097840618027033,
+            "roc_auc": 0.9409826651227644
+          },
+          "margin_16_plus": {
+            "rows": 9509,
+            "log_loss": 0.06247052423346619,
+            "brier_score": 0.014361782379147823,
+            "roc_auc": 0.995439232323018
+          }
+        }
+      }
+    }
+  }
+}

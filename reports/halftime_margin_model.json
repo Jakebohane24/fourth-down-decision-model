@@ -1,0 +1,212 @@
+{
+  "created_at": "2026-08-10T20:39:06.166899+00:00",
+  "target": "possession-team halftime score differential",
+  "training_seasons": "2016-2022",
+  "validation_season": 2023,
+  "test_seasons": "2024-2025",
+  "features": [
+    "score_differential",
+    "game_seconds_remaining",
+    "half_seconds_remaining",
+    "qtr",
+    "yardline_100",
+    "down",
+    "ydstogo",
+    "goal_to_go",
+    "posteam_timeouts_remaining",
+    "defteam_timeouts_remaining",
+    "home_possession",
+    "possession_spread",
+    "pregame_total",
+    "score_time_to_half",
+    "field_position_time_to_half"
+  ],
+  "models": {
+    "ridge": {
+      "validation": {
+        "all_first_half": {
+          "rows": 18928,
+          "mae": 5.638797745420123,
+          "rmse": 7.491148277783891,
+          "mean_actual_margin": 0.8989691414629757,
+          "mean_predicted_margin": 0.7844907355708934
+        },
+        "q2": {
+          "rows": 10354,
+          "mae": 4.2640917248705845,
+          "rmse": 5.57008827904088,
+          "mean_actual_margin": 0.8178772861803291,
+          "mean_predicted_margin": 0.7232288737521575
+        },
+        "final_two_minutes_q2": {
+          "rows": 2766,
+          "mae": 2.4930589315186786,
+          "rmse": 3.2549380473337357,
+          "mean_actual_margin": 1.1332044554466962,
+          "mean_predicted_margin": 1.0506882630506198
+        },
+        "final_30_seconds_q2": {
+          "rows": 663,
+          "mae": 1.9442718863431985,
+          "rmse": 2.4753481432411273,
+          "mean_actual_margin": 0.8150697343068601,
+          "mean_predicted_margin": 0.926582614945626
+        }
+      },
+      "test": {
+        "all_first_half": {
+          "rows": 36866,
+          "mae": 5.432370849354171,
+          "rmse": 7.137280452289493,
+          "mean_actual_margin": 0.7027159881455947,
+          "mean_predicted_margin": 0.8490898060456871
+        },
+        "q2": {
+          "rows": 20276,
+          "mae": 4.1607201690561775,
+          "rmse": 5.4114401449391,
+          "mean_actual_margin": 0.564798256846446,
+          "mean_predicted_margin": 0.6933850501881202
+        },
+        "final_two_minutes_q2": {
+          "rows": 5507,
+          "mae": 2.611435342011894,
+          "rmse": 3.391744869060004,
+          "mean_actual_margin": 0.5809499041585434,
+          "mean_predicted_margin": 0.7306026811556321
+        },
+        "final_30_seconds_q2": {
+          "rows": 1493,
+          "mae": 1.9570192202008534,
+          "rmse": 2.4995186574905772,
+          "mean_actual_margin": 0.8386820270242094,
+          "mean_predicted_margin": 0.9549015257295551
+        }
+      }
+    },
+    "xgboost": {
+      "validation": {
+        "all_first_half": {
+          "rows": 18928,
+          "mae": 5.671552529150144,
+          "rmse": 7.537553630196098,
+          "mean_actual_margin": 0.8989691414629757,
+          "mean_predicted_margin": 0.748250079260366
+        },
+        "q2": {
+          "rows": 10354,
+          "mae": 4.325338438800609,
+          "rmse": 5.706569129164789,
+          "mean_actual_margin": 0.8178772861803291,
+          "mean_predicted_margin": 0.7226818726559854
+        },
+        "final_two_minutes_q2": {
+          "rows": 2766,
+          "mae": 2.6164972644451283,
+          "rmse": 3.602333149955091,
+          "mean_actual_margin": 1.1332044554466962,
+          "mean_predicted_margin": 1.12968233723765
+        },
+        "final_30_seconds_q2": {
+          "rows": 663,
+          "mae": 2.0020659844102004,
+          "rmse": 2.776669521971991,
+          "mean_actual_margin": 0.8150697343068601,
+          "mean_predicted_margin": 1.0332907146583055
+        }
+      },
+      "test": {
+        "all_first_half": {
+          "rows": 36866,
+          "mae": 5.424312997611425,
+          "rmse": 7.1246484795402685,
+          "mean_actual_margin": 0.7027159881455947,
+          "mean_predicted_margin": 0.8698230638768121
+        },
+        "q2": {
+          "rows": 20276,
+          "mae": 4.183733463358581,
+          "rmse": 5.476583009586381,
+          "mean_actual_margin": 0.564798256846446,
+          "mean_predicted_margin": 0.7363866327364346
+        },
+        "final_two_minutes_q2": {
+          "rows": 5507,
+          "mae": 2.596785954766496,
+          "rmse": 3.5130265006106054,
+          "mean_actual_margin": 0.5809499041585434,
+          "mean_predicted_margin": 0.7777177078381827
+        },
+        "final_30_seconds_q2": {
+          "rows": 1493,
+          "mae": 1.886219658502509,
+          "rmse": 2.6512532826081148,
+          "mean_actual_margin": 0.8386820270242094,
+          "mean_predicted_margin": 0.9363203363560227
+        }
+      }
+    }
+  },
+  "baselines": {
+    "validation": {
+      "all_first_half": {
+        "rows": 18928,
+        "mae": 6.11132655826943,
+        "rmse": 8.209348094170693,
+        "mean_actual_margin": 0.8989691414629757,
+        "mean_predicted_margin": -1.044247522255543
+      },
+      "q2": {
+        "rows": 10354,
+        "mae": 4.628927558790891,
+        "rmse": 6.222024718985904,
+        "mean_actual_margin": 0.8178772861803291,
+        "mean_predicted_margin": -1.142103753101906
+      },
+      "final_two_minutes_q2": {
+        "rows": 2766,
+        "mae": 2.80309009569521,
+        "rmse": 3.93252474448492,
+        "mean_actual_margin": 1.1332044554466962,
+        "mean_predicted_margin": -0.919038606946053
+      },
+      "final_30_seconds_q2": {
+        "rows": 663,
+        "mae": 2.1099879454785864,
+        "rmse": 3.2411523002169047,
+        "mean_actual_margin": 0.8150697343068601,
+        "mean_predicted_margin": -1.236029814164136
+      }
+    },
+    "test": {
+      "all_first_half": {
+        "rows": 36866,
+        "mae": 5.844095820979755,
+        "rmse": 7.775301508757705,
+        "mean_actual_margin": 0.7027159881455947,
+        "mean_predicted_margin": -1.1280340020636805
+      },
+      "q2": {
+        "rows": 20276,
+        "mae": 4.4776407596311145,
+        "rmse": 6.000642616745384,
+        "mean_actual_margin": 0.564798256846446,
+        "mean_predicted_margin": -1.3202248330315083
+      },
+      "final_two_minutes_q2": {
+        "rows": 5507,
+        "mae": 2.77436980435816,
+        "rmse": 3.91266221349375,
+        "mean_actual_margin": 0.5809499041585434,
+        "mean_predicted_margin": -1.37125738463363
+      },
+      "final_30_seconds_q2": {
+        "rows": 1493,
+        "mae": 2.1157487716785277,
+        "rmse": 3.1578156906826482,
+        "mean_actual_margin": 0.8386820270242094,
+        "mean_predicted_margin": -1.1842372187060106
+      }
+    }
+  }
+}

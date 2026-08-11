@@ -1,0 +1,669 @@
+{
+  "created_at": "2026-08-07T23:41:51.683103+00:00",
+  "status": "working_production_field_goal_model",
+  "artifact": "artifacts/field_goal_model.joblib",
+  "training_rows": 10539,
+  "league_shape_seasons": "2016-2023",
+  "current_era_reference": 2025,
+  "kicker_history_seasons": [
+    2024,
+    2025
+  ],
+  "current_alpha": 0.3859587615190038,
+  "season_alphas": {
+    "2024": 0.107386105914883,
+    "2025": 0.3859587615190038
+  },
+  "general_prior_sd": 0.1,
+  "long_extra_prior_sd": 0.4,
+  "known_kickers": 53,
+  "league_curve": {
+    "30": 0.9767745281772919,
+    "40": 0.9083130399964895,
+    "50": 0.8047935981455435,
+    "55": 0.689783279834998,
+    "57": 0.6743677261378458,
+    "60": 0.5187444047214199,
+    "65": 0.25937220236070996,
+    "69": 0.051874440472141986,
+    "70": 0.0
+  },
+  "kicker_ratings": [
+    {
+      "kicker_id": "00-0031136",
+      "kicker_name": "C.Boswell",
+      "attempts": 76,
+      "attempts_50_plus": 26,
+      "attempts_57_plus": 8,
+      "general_alpha": 0.035695274201711,
+      "long_extra_alpha": 0.44386992481269477,
+      "posterior_sd_general": 0.09747330461237359,
+      "posterior_sd_long_extra": 0.3029370334085613
+    },
+    {
+      "kicker_id": "00-0035358",
+      "kicker_name": "C.McLaughlin",
+      "attempts": 69,
+      "attempts_50_plus": 22,
+      "attempts_57_plus": 3,
+      "general_alpha": 0.028022394213998093,
+      "long_extra_alpha": 0.43111840120819184,
+      "posterior_sd_general": 0.09781873903300624,
+      "posterior_sd_long_extra": 0.31567828567017303
+    },
+    {
+      "kicker_id": "00-0037692",
+      "kicker_name": "B.Aubrey",
+      "attempts": 86,
+      "attempts_50_plus": 33,
+      "attempts_57_plus": 15,
+      "general_alpha": 0.040629130433063806,
+      "long_extra_alpha": 0.3737595571349589,
+      "posterior_sd_general": 0.09695165997411505,
+      "posterior_sd_long_extra": 0.28715654751931324
+    },
+    {
+      "kicker_id": "00-0025565",
+      "kicker_name": "N.Folk",
+      "attempts": 51,
+      "attempts_50_plus": 14,
+      "attempts_57_plus": 1,
+      "general_alpha": 0.040779076176534874,
+      "long_extra_alpha": 0.2683813333563511,
+      "posterior_sd_general": 0.09798448282834409,
+      "posterior_sd_long_extra": 0.33849122746787624
+    },
+    {
+      "kicker_id": "00-0031492",
+      "kicker_name": "J.Myers",
+      "attempts": 84,
+      "attempts_50_plus": 23,
+      "attempts_57_plus": 6,
+      "general_alpha": 0.021239750943847415,
+      "long_extra_alpha": 0.27318064803599973,
+      "posterior_sd_general": 0.09701182083894905,
+      "posterior_sd_long_extra": 0.3050699295637694
+    },
+    {
+      "kicker_id": "00-0034794",
+      "kicker_name": "J.Sanders",
+      "attempts": 41,
+      "attempts_50_plus": 14,
+      "attempts_57_plus": 2,
+      "general_alpha": 0.016475678061741196,
+      "long_extra_alpha": 0.27523234368988136,
+      "posterior_sd_general": 0.09824337430994179,
+      "posterior_sd_long_extra": 0.3357979562892624
+    },
+    {
+      "kicker_id": "00-0034173",
+      "kicker_name": "E.Pineiro",
+      "attempts": 58,
+      "attempts_50_plus": 10,
+      "attempts_57_plus": 2,
+      "general_alpha": 0.01865010227049286,
+      "long_extra_alpha": 0.2438638323402081,
+      "posterior_sd_general": 0.09774609535826462,
+      "posterior_sd_long_extra": 0.3456824557135934
+    },
+    {
+      "kicker_id": "00-0031203",
+      "kicker_name": "C.Santos",
+      "attempts": 55,
+      "attempts_50_plus": 16,
+      "attempts_57_plus": 1,
+      "general_alpha": 0.019784033526507927,
+      "long_extra_alpha": 0.23379738748621948,
+      "posterior_sd_general": 0.0978654269197168,
+      "posterior_sd_long_extra": 0.32772758187791773
+    },
+    {
+      "kicker_id": "00-0037224",
+      "kicker_name": "C.Dicker",
+      "attempts": 86,
+      "attempts_50_plus": 17,
+      "attempts_57_plus": 3,
+      "general_alpha": 0.03680646997316692,
+      "long_extra_alpha": 0.21581374497983474,
+      "posterior_sd_general": 0.09697797339898606,
+      "posterior_sd_long_extra": 0.32077378742530444
+    },
+    {
+      "kicker_id": "00-0039404",
+      "kicker_name": "W.Reichard",
+      "attempts": 66,
+      "attempts_50_plus": 24,
+      "attempts_57_plus": 7,
+      "general_alpha": 0.013820280847817388,
+      "long_extra_alpha": 0.2273339474029602,
+      "posterior_sd_general": 0.09760106738779377,
+      "posterior_sd_long_extra": 0.3047842815651193
+    },
+    {
+      "kicker_id": "00-0032726",
+      "kicker_name": "K.Fairbairn",
+      "attempts": 99,
+      "attempts_50_plus": 31,
+      "attempts_57_plus": 4,
+      "general_alpha": 0.024651300420974843,
+      "long_extra_alpha": 0.2058615157894449,
+      "posterior_sd_general": 0.09678342019075585,
+      "posterior_sd_long_extra": 0.29068622978594116
+    },
+    {
+      "kicker_id": "00-0039409",
+      "kicker_name": "C.Little",
+      "attempts": 65,
+      "attempts_50_plus": 17,
+      "attempts_57_plus": 3,
+      "general_alpha": 0.021871966126865084,
+      "long_extra_alpha": 0.19694509784354094,
+      "posterior_sd_general": 0.09759522689580596,
+      "posterior_sd_long_extra": 0.32580941797051177
+    },
+    {
+      "kicker_id": "00-0026858",
+      "kicker_name": "G.Gano",
+      "attempts": 20,
+      "attempts_50_plus": 3,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.0021875069523382812,
+      "long_extra_alpha": 0.15244346773863215,
+      "posterior_sd_general": 0.09914982726573285,
+      "posterior_sd_long_extra": 0.38159127255848846
+    },
+    {
+      "kicker_id": "00-0033862",
+      "kicker_name": "Z.Gonzalez",
+      "attempts": 35,
+      "attempts_50_plus": 10,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.014242979203505481,
+      "long_extra_alpha": 0.10975362338360822,
+      "posterior_sd_general": 0.0981613473262363,
+      "posterior_sd_long_extra": 0.34885777654697736
+    },
+    {
+      "kicker_id": "00-0039172",
+      "kicker_name": "J.Bates",
+      "attempts": 62,
+      "attempts_50_plus": 16,
+      "attempts_57_plus": 7,
+      "general_alpha": 0.016029117368885598,
+      "long_extra_alpha": 0.10302313227895973,
+      "posterior_sd_general": 0.0976056007623561,
+      "posterior_sd_long_extra": 0.32000919521544763
+    },
+    {
+      "kicker_id": "00-0036162",
+      "kicker_name": "T.Bass",
+      "attempts": 35,
+      "attempts_50_plus": 6,
+      "attempts_57_plus": 1,
+      "general_alpha": -0.005349625653016281,
+      "long_extra_alpha": 0.11454697639699257,
+      "posterior_sd_general": 0.09850472304978887,
+      "posterior_sd_long_extra": 0.3578369995994194
+    },
+    {
+      "kicker_id": "00-0038152",
+      "kicker_name": "L.Havrisik",
+      "attempts": 4,
+      "attempts_50_plus": 1,
+      "attempts_57_plus": 1,
+      "general_alpha": 0.007499561794414274,
+      "long_extra_alpha": 0.08173877636514351,
+      "posterior_sd_general": 0.09977351242553253,
+      "posterior_sd_long_extra": 0.3922545879142187
+    },
+    {
+      "kicker_id": "00-0023853",
+      "kicker_name": "M.Prater",
+      "attempts": 31,
+      "attempts_50_plus": 5,
+      "attempts_57_plus": 1,
+      "general_alpha": 0.013374687735215817,
+      "long_extra_alpha": 0.06959792899258048,
+      "posterior_sd_general": 0.09872481929488654,
+      "posterior_sd_long_extra": 0.3716962116691442
+    },
+    {
+      "kicker_id": "00-0035192",
+      "kicker_name": "J.Slye",
+      "attempts": 66,
+      "attempts_50_plus": 22,
+      "attempts_57_plus": 7,
+      "general_alpha": -0.014401615187638744,
+      "long_extra_alpha": 0.09481247408376847,
+      "posterior_sd_general": 0.09748663808306218,
+      "posterior_sd_long_extra": 0.3091483722047475
+    },
+    {
+      "kicker_id": "00-0039750",
+      "kicker_name": "J.Karty",
+      "attempts": 51,
+      "attempts_50_plus": 9,
+      "attempts_57_plus": 3,
+      "general_alpha": -0.023223156401253685,
+      "long_extra_alpha": 0.10270384913730125,
+      "posterior_sd_general": 0.09810320436766252,
+      "posterior_sd_long_extra": 0.3490828264661168
+    },
+    {
+      "kicker_id": "00-0040200",
+      "kicker_name": "A.Borregales",
+      "attempts": 37,
+      "attempts_50_plus": 5,
+      "attempts_57_plus": 2,
+      "general_alpha": -0.021162907688855724,
+      "long_extra_alpha": 0.09206798109936079,
+      "posterior_sd_general": 0.09865030809121669,
+      "posterior_sd_long_extra": 0.3710243987598911
+    },
+    {
+      "kicker_id": "00-0038567",
+      "kicker_name": "C.Ryland",
+      "attempts": 63,
+      "attempts_50_plus": 14,
+      "attempts_57_plus": 6,
+      "general_alpha": -0.01759977754859865,
+      "long_extra_alpha": 0.08358209412550022,
+      "posterior_sd_general": 0.0975523666052658,
+      "posterior_sd_long_extra": 0.3281089523177926
+    },
+    {
+      "kicker_id": "00-0038905",
+      "kicker_name": "B.Grupe",
+      "attempts": 67,
+      "attempts_50_plus": 17,
+      "attempts_57_plus": 2,
+      "general_alpha": -0.023481675192878856,
+      "long_extra_alpha": 0.08868517398781015,
+      "posterior_sd_general": 0.09740206560440907,
+      "posterior_sd_long_extra": 0.32128474770740245
+    },
+    {
+      "kicker_id": "00-0038428",
+      "kicker_name": "A.Szmyt",
+      "attempts": 27,
+      "attempts_50_plus": 6,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.0010071203041638966,
+      "long_extra_alpha": 0.05401703501037272,
+      "posterior_sd_general": 0.09895815975497585,
+      "posterior_sd_long_extra": 0.36604023457325613
+    },
+    {
+      "kicker_id": "00-0039498",
+      "kicker_name": "H.Mevis",
+      "attempts": 19,
+      "attempts_50_plus": 2,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.009133059212887535,
+      "long_extra_alpha": -0.004508296930373682,
+      "posterior_sd_general": 0.09920526755179414,
+      "posterior_sd_long_extra": 0.3879445020945307
+    },
+    {
+      "kicker_id": "00-0040530",
+      "kicker_name": "B.Sauls",
+      "attempts": 8,
+      "attempts_50_plus": 0,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.0035574747084226115,
+      "long_extra_alpha": 0.0,
+      "posterior_sd_general": 0.09983963858402772,
+      "posterior_sd_long_extra": 0.4
+    },
+    {
+      "kicker_id": "00-0039934",
+      "kicker_name": "J.McAtamney",
+      "attempts": 3,
+      "attempts_50_plus": 0,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.0006553416437862093,
+      "long_extra_alpha": 0.0,
+      "posterior_sd_general": 0.09996822770034774,
+      "posterior_sd_long_extra": 0.4
+    },
+    {
+      "kicker_id": "00-0034941",
+      "kicker_name": "M.Wishnowsky",
+      "attempts": 1,
+      "attempts_50_plus": 0,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.0001379564167973313,
+      "long_extra_alpha": 0.0,
+      "posterior_sd_general": 0.09999319803308906,
+      "posterior_sd_long_extra": 0.4
+    },
+    {
+      "kicker_id": "00-0038402",
+      "kicker_name": "A.Carlson",
+      "attempts": 15,
+      "attempts_50_plus": 3,
+      "attempts_57_plus": 1,
+      "general_alpha": 0.003199900785385838,
+      "long_extra_alpha": -0.015630559839919306,
+      "posterior_sd_general": 0.0991872525641762,
+      "posterior_sd_long_extra": 0.37615989145815915
+    },
+    {
+      "kicker_id": "00-0032569",
+      "kicker_name": "W.Lutz",
+      "attempts": 70,
+      "attempts_50_plus": 15,
+      "attempts_57_plus": 3,
+      "general_alpha": 0.01683094008286109,
+      "long_extra_alpha": -0.031360423153542503,
+      "posterior_sd_general": 0.09734757540895884,
+      "posterior_sd_long_extra": 0.3274388752400216
+    },
+    {
+      "kicker_id": "00-0035189",
+      "kicker_name": "M.Wright",
+      "attempts": 21,
+      "attempts_50_plus": 2,
+      "attempts_57_plus": 1,
+      "general_alpha": 0.011654163430833343,
+      "long_extra_alpha": -0.029930952187531116,
+      "posterior_sd_general": 0.09916796816311217,
+      "posterior_sd_long_extra": 0.3859765376271101
+    },
+    {
+      "kicker_id": "00-0034084",
+      "kicker_name": "M.Badgley",
+      "attempts": 12,
+      "attempts_50_plus": 3,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.005782454950345839,
+      "long_extra_alpha": -0.03348739252448308,
+      "posterior_sd_general": 0.09939288914596368,
+      "posterior_sd_long_extra": 0.38268089794364263
+    },
+    {
+      "kicker_id": "00-0039229",
+      "kicker_name": "C.Smyth",
+      "attempts": 16,
+      "attempts_50_plus": 6,
+      "attempts_57_plus": 2,
+      "general_alpha": -0.009080594131956738,
+      "long_extra_alpha": -0.031690595772972556,
+      "posterior_sd_general": 0.09908548503119936,
+      "posterior_sd_long_extra": 0.36045633296076046
+    },
+    {
+      "kicker_id": "00-0035145",
+      "kicker_name": "A.Seibert",
+      "attempts": 29,
+      "attempts_50_plus": 4,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.011368772715036573,
+      "long_extra_alpha": -0.05938027562039964,
+      "posterior_sd_general": 0.09887529129431287,
+      "posterior_sd_long_extra": 0.36972675952489914
+    },
+    {
+      "kicker_id": "00-0029822",
+      "kicker_name": "B.McManus",
+      "attempts": 54,
+      "attempts_50_plus": 9,
+      "attempts_57_plus": 2,
+      "general_alpha": -0.026945328137722976,
+      "long_extra_alpha": -0.028873277877489868,
+      "posterior_sd_general": 0.09806330653124933,
+      "posterior_sd_long_extra": 0.3469854601386338
+    },
+    {
+      "kicker_id": "00-0039576",
+      "kicker_name": "S.Shrader",
+      "attempts": 19,
+      "attempts_50_plus": 2,
+      "attempts_57_plus": 0,
+      "general_alpha": 0.005161333301708793,
+      "long_extra_alpha": -0.06591569442022131,
+      "posterior_sd_general": 0.09938518300150147,
+      "posterior_sd_long_extra": 0.3873290038555356
+    },
+    {
+      "kicker_id": "00-0036816",
+      "kicker_name": "R.Patterson",
+      "attempts": 36,
+      "attempts_50_plus": 7,
+      "attempts_57_plus": 1,
+      "general_alpha": -0.002701224314187725,
+      "long_extra_alpha": -0.06347226106586104,
+      "posterior_sd_general": 0.0983933960669353,
+      "posterior_sd_long_extra": 0.35572599125368043
+    },
+    {
+      "kicker_id": "00-0037542",
+      "kicker_name": "J.Romo",
+      "attempts": 25,
+      "attempts_50_plus": 3,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.002416593880182067,
+      "long_extra_alpha": -0.10136148134060749,
+      "posterior_sd_general": 0.09896474063449133,
+      "posterior_sd_long_extra": 0.3776095767212695
+    },
+    {
+      "kicker_id": "00-0040279",
+      "kicker_name": "R.Fitzgerald",
+      "attempts": 29,
+      "attempts_50_plus": 5,
+      "attempts_57_plus": 2,
+      "general_alpha": -0.004851767469407947,
+      "long_extra_alpha": -0.10242506641274009,
+      "posterior_sd_general": 0.0988508192331619,
+      "posterior_sd_long_extra": 0.36019366235470446
+    },
+    {
+      "kicker_id": "00-0038097",
+      "kicker_name": "C.York",
+      "attempts": 13,
+      "attempts_50_plus": 2,
+      "attempts_57_plus": 1,
+      "general_alpha": -0.02226680678853282,
+      "long_extra_alpha": -0.10086155796699335,
+      "posterior_sd_general": 0.09942412415496309,
+      "posterior_sd_long_extra": 0.3821218963829541
+    },
+    {
+      "kicker_id": "00-0033303",
+      "kicker_name": "H.Butker",
+      "attempts": 67,
+      "attempts_50_plus": 13,
+      "attempts_57_plus": 3,
+      "general_alpha": -0.008022083644237636,
+      "long_extra_alpha": -0.1277438199335861,
+      "posterior_sd_general": 0.09770849829528776,
+      "posterior_sd_long_extra": 0.3309751112534765
+    },
+    {
+      "kicker_id": "00-0034161",
+      "kicker_name": "D.Carlson",
+      "attempts": 66,
+      "attempts_50_plus": 18,
+      "attempts_57_plus": 5,
+      "general_alpha": 0.00237857903068745,
+      "long_extra_alpha": -0.15387031578435373,
+      "posterior_sd_general": 0.09746589625175485,
+      "posterior_sd_long_extra": 0.3087771669676407
+    },
+    {
+      "kicker_id": "00-0033702",
+      "kicker_name": "Y.Koo",
+      "attempts": 41,
+      "attempts_50_plus": 10,
+      "attempts_57_plus": 1,
+      "general_alpha": -0.03725582550177503,
+      "long_extra_alpha": -0.1143059347508749,
+      "posterior_sd_general": 0.09807045097808519,
+      "posterior_sd_long_extra": 0.3424831864043802
+    },
+    {
+      "kicker_id": "00-0029621",
+      "kicker_name": "G.Zuerlein",
+      "attempts": 14,
+      "attempts_50_plus": 1,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.03730788354407411,
+      "long_extra_alpha": -0.11646982991238608,
+      "posterior_sd_general": 0.0994782008754955,
+      "posterior_sd_long_extra": 0.3938211549055609
+    },
+    {
+      "kicker_id": "00-0034450",
+      "kicker_name": "G.Joseph",
+      "attempts": 20,
+      "attempts_50_plus": 2,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.013486101600636197,
+      "long_extra_alpha": -0.15094618553144407,
+      "posterior_sd_general": 0.09901327916489878,
+      "posterior_sd_long_extra": 0.3820426576967146
+    },
+    {
+      "kicker_id": "00-0039649",
+      "kicker_name": "B.Narveson",
+      "attempts": 18,
+      "attempts_50_plus": 1,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.035806847992176316,
+      "long_extra_alpha": -0.1698386274133558,
+      "posterior_sd_general": 0.09907716705876737,
+      "posterior_sd_long_extra": 0.38806155870911546
+    },
+    {
+      "kicker_id": "00-0030098",
+      "kicker_name": "D.Hopkins",
+      "attempts": 26,
+      "attempts_50_plus": 7,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.03386764286278465,
+      "long_extra_alpha": -0.18804138361932948,
+      "posterior_sd_general": 0.09859649551118153,
+      "posterior_sd_long_extra": 0.3511246974899635
+    },
+    {
+      "kicker_id": "00-0040074",
+      "kicker_name": "T.Loop",
+      "attempts": 34,
+      "attempts_50_plus": 4,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.007923989870590618,
+      "long_extra_alpha": -0.2282141865260292,
+      "posterior_sd_general": 0.09884183582180464,
+      "posterior_sd_long_extra": 0.37133288341731824
+    },
+    {
+      "kicker_id": "00-0036854",
+      "kicker_name": "E.McPherson",
+      "attempts": 50,
+      "attempts_50_plus": 15,
+      "attempts_57_plus": 3,
+      "general_alpha": 0.0015750089793438193,
+      "long_extra_alpha": -0.238768668262414,
+      "posterior_sd_general": 0.09785529399220734,
+      "posterior_sd_long_extra": 0.3213405787011648
+    },
+    {
+      "kicker_id": "00-0029597",
+      "kicker_name": "J.Tucker",
+      "attempts": 32,
+      "attempts_50_plus": 11,
+      "attempts_57_plus": 0,
+      "general_alpha": -0.017499568935581928,
+      "long_extra_alpha": -0.2415643013003021,
+      "posterior_sd_general": 0.09831767272408838,
+      "posterior_sd_long_extra": 0.3348374649630756
+    },
+    {
+      "kicker_id": "00-0038562",
+      "kicker_name": "J.Moody",
+      "attempts": 55,
+      "attempts_50_plus": 11,
+      "attempts_57_plus": 1,
+      "general_alpha": -0.04252432763843364,
+      "long_extra_alpha": -0.23250552541691513,
+      "posterior_sd_general": 0.09777805177057769,
+      "posterior_sd_long_extra": 0.33345239625182366
+    },
+    {
+      "kicker_id": "00-0033787",
+      "kicker_name": "J.Elliott",
+      "attempts": 75,
+      "attempts_50_plus": 16,
+      "attempts_57_plus": 5,
+      "general_alpha": -0.027105810985280157,
+      "long_extra_alpha": -0.4269090379974132,
+      "posterior_sd_general": 0.09694808210837533,
+      "posterior_sd_long_extra": 0.30904247720355005
+    },
+    {
+      "kicker_id": "00-0035269",
+      "kicker_name": "M.Gay",
+      "attempts": 60,
+      "attempts_50_plus": 18,
+      "attempts_57_plus": 1,
+      "general_alpha": -0.012670358471890263,
+      "long_extra_alpha": -0.4923951035207356,
+      "posterior_sd_general": 0.09753985390574291,
+      "posterior_sd_long_extra": 0.3067934529057521
+    }
+  ],
+  "sample_prediction": {
+    "kick_distance": 55.0,
+    "kicker_id": null,
+    "known_kicker": false,
+    "unblocked_make_probability": 0.689783279834998,
+    "outcomes": [
+      {
+        "name": "made",
+        "probability": 0.677367180797968,
+        "duration_seconds": 5
+      },
+      {
+        "name": "missed",
+        "probability": 0.30463281920203195,
+        "duration_seconds": 5
+      },
+      {
+        "name": "blocked_defense_nonpositive",
+        "probability": 0.000857142857142857,
+        "duration_seconds": 5,
+        "possession": "defense",
+        "next_own_yard": 34
+      },
+      {
+        "name": "blocked_defense_gain_1_10",
+        "probability": 0.01163265306122449,
+        "duration_seconds": 6,
+        "possession": "defense",
+        "next_own_yard": 45
+      },
+      {
+        "name": "blocked_defense_gain_11_20",
+        "probability": 0.002326530612244898,
+        "duration_seconds": 7,
+        "possession": "defense",
+        "next_own_yard": 52
+      },
+      {
+        "name": "blocked_defense_gain_21_40",
+        "probability": 0.002326530612244898,
+        "duration_seconds": 10,
+        "possession": "defense",
+        "next_own_yard": 66
+      },
+      {
+        "name": "blocked_defense_gain_41_plus",
+        "probability": 0.000857142857142857,
+        "duration_seconds": 11,
+        "possession": "defense",
+        "next_own_yard": 95
+      }
+    ]
+  }
+}

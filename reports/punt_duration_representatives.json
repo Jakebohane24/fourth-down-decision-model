@@ -1,0 +1,88 @@
+{
+  "created_at": "2026-08-07T18:18:42.468551+00:00",
+  "training_seasons": [
+    2022,
+    2023
+  ],
+  "definition": "Mean snap-to-whistle wall timestamp difference, rounded half-up.",
+  "overall": {
+    "rows": 2148,
+    "average_seconds": 9.203418994413408,
+    "representative_seconds": 9
+  },
+  "outcome_representatives": {
+    "kicking_team_recovery": {
+      "rows": 40,
+      "average_seconds": 10.56385,
+      "representative_seconds": 11
+    },
+    "receiving_11_15": {
+      "rows": 228,
+      "average_seconds": 8.384793859649124,
+      "representative_seconds": 8
+    },
+    "receiving_16_20": {
+      "rows": 249,
+      "average_seconds": 9.115967871485944,
+      "representative_seconds": 9
+    },
+    "receiving_1_5": {
+      "rows": 100,
+      "average_seconds": 9.266739999999999,
+      "representative_seconds": 9
+    },
+    "receiving_21_30": {
+      "rows": 464,
+      "average_seconds": 9.25978448275862,
+      "representative_seconds": 9
+    },
+    "receiving_31_40": {
+      "rows": 358,
+      "average_seconds": 9.58599162011173,
+      "representative_seconds": 10
+    },
+    "receiving_41_50": {
+      "rows": 201,
+      "average_seconds": 9.965014925373135,
+      "representative_seconds": 10
+    },
+    "receiving_6_10": {
+      "rows": 233,
+      "average_seconds": 8.451042918454936,
+      "representative_seconds": 8
+    },
+    "receiving_opponent_half": {
+      "rows": 98,
+      "average_seconds": 10.947602040816326,
+      "representative_seconds": 11
+    },
+    "return_touchdown": {
+      "rows": 5,
+      "average_seconds": 19.6898,
+      "representative_seconds": 20
+    },
+    "touchback": {
+      "rows": 172,
+      "average_seconds": 7.944226744186046,
+      "representative_seconds": 8
+    }
+  },
+  "cross_midfield_representatives": {
+    "receiving_51_60": {
+      "rows": 70,
+      "average_seconds": 10.610385714285716,
+      "representative_seconds": 11
+    },
+    "receiving_61_70": {
+      "rows": 20,
+      "average_seconds": 10.7897,
+      "representative_seconds": 11
+    },
+    "receiving_71_plus": {
+      "rows": 8,
+      "average_seconds": 14.293,
+      "representative_seconds": 14
+    }
+  },
+  "recovery_note": "All recovery-fraction branches share kicking_team_recovery duration."
+}

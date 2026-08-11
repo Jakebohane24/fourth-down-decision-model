@@ -1,0 +1,436 @@
+{
+  "created_at": "2026-08-05T23:40:29.505399+00:00",
+  "status": "development_go_team_epa_ablation",
+  "eligibility": "both teams have five prior current-season games",
+  "epa_features": [
+    "posteam_epa_matchup_edge",
+    "opponent_epa_matchup_edge"
+  ],
+  "epa_definition": {
+    "posteam_epa_matchup_edge": "possession offense EPA/play minus opponent defense EPA/play allowed",
+    "opponent_epa_matchup_edge": "opponent offense EPA/play minus possession defense EPA/play allowed"
+  },
+  "partition_rows": {
+    "train": 3231,
+    "validation": 616,
+    "test": 1265
+  },
+  "models": {
+    "xgboost_market": {
+      "validation": {
+        "rows": 616,
+        "multiclass_log_loss": 1.4277310875423026,
+        "multiclass_brier": 0.7041910881953853,
+        "conversion_log_loss": 0.6257956436659321,
+        "conversion_brier": 0.21885151099586564,
+        "class_brier": {
+          "failed_nonpositive": 0.226930551705498,
+          "failed_positive": 0.0459768836634651,
+          "failed_turnover": 0.043721848211750534,
+          "converted_short": 0.16143089031808242,
+          "converted_medium": 0.1316161249408389,
+          "converted_long": 0.043120517763706165,
+          "touchdown": 0.05139427159204424
+        },
+        "class_rows": {
+          "failed_nonpositive": 225,
+          "failed_positive": 33,
+          "failed_turnover": 30,
+          "converted_short": 146,
+          "converted_medium": 106,
+          "converted_long": 29,
+          "touchdown": 47
+        }
+      },
+      "test": {
+        "rows": 1265,
+        "multiclass_log_loss": 1.40306166851151,
+        "multiclass_brier": 0.6969278214298184,
+        "conversion_log_loss": 0.6471064677436048,
+        "conversion_brier": 0.22786895174133648,
+        "class_brier": {
+          "failed_nonpositive": 0.2274677101922365,
+          "failed_positive": 0.03817550484966244,
+          "failed_turnover": 0.02684563861247909,
+          "converted_short": 0.16344144670396132,
+          "converted_medium": 0.13939567150066515,
+          "converted_long": 0.046904844093650075,
+          "touchdown": 0.054697005477163836
+        },
+        "class_rows": {
+          "failed_nonpositive": 459,
+          "failed_positive": 58,
+          "failed_turnover": 36,
+          "converted_short": 309,
+          "converted_medium": 221,
+          "converted_long": 69,
+          "touchdown": 113
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 577,
+          "multiclass_log_loss": 1.4171514671963041,
+          "multiclass_brier": 0.6988160406251334,
+          "conversion_log_loss": 0.641168975848837,
+          "conversion_brier": 0.22520190343317636,
+          "class_brier": {
+            "failed_nonpositive": 0.21859195651073435,
+            "failed_positive": 0.04084874001282008,
+            "failed_turnover": 0.023830528383995898,
+            "converted_short": 0.15995096357077776,
+            "converted_medium": 0.14898032930544772,
+            "converted_long": 0.05593466682632616,
+            "touchdown": 0.05067885601503137
+          },
+          "class_rows": {
+            "failed_nonpositive": 196,
+            "failed_positive": 26,
+            "failed_turnover": 13,
+            "converted_short": 146,
+            "converted_medium": 107,
+            "converted_long": 37,
+            "touchdown": 52
+          }
+        },
+        "2025": {
+          "rows": 688,
+          "multiclass_log_loss": 1.3890441252045869,
+          "multiclass_brier": 0.695049285409864,
+          "conversion_log_loss": 0.653013510961989,
+          "conversion_brier": 0.2305223228786856,
+          "class_brier": {
+            "failed_nonpositive": 0.23629794718819247,
+            "failed_positive": 0.035515978584777404,
+            "failed_turnover": 0.029845286737226476,
+            "converted_short": 0.16691402992364143,
+            "converted_medium": 0.12986016578718912,
+            "converted_long": 0.03792132814421848,
+            "touchdown": 0.05869454904461868
+          },
+          "class_rows": {
+            "failed_nonpositive": 263,
+            "failed_positive": 32,
+            "failed_turnover": 23,
+            "converted_short": 163,
+            "converted_medium": 114,
+            "converted_long": 32,
+            "touchdown": 61
+          }
+        }
+      }
+    },
+    "xgboost_market_epa": {
+      "validation": {
+        "rows": 616,
+        "multiclass_log_loss": 1.4213063215874941,
+        "multiclass_brier": 0.6989865459545967,
+        "conversion_log_loss": 0.6191047375479345,
+        "conversion_brier": 0.2155558209755871,
+        "class_brier": {
+          "failed_nonpositive": 0.2237849934467467,
+          "failed_positive": 0.046009989486940905,
+          "failed_turnover": 0.04402789598460488,
+          "converted_short": 0.16109900882932354,
+          "converted_medium": 0.1309020661349464,
+          "converted_long": 0.0426047341707103,
+          "touchdown": 0.05055785790132397
+        },
+        "class_rows": {
+          "failed_nonpositive": 225,
+          "failed_positive": 33,
+          "failed_turnover": 30,
+          "converted_short": 146,
+          "converted_medium": 106,
+          "converted_long": 29,
+          "touchdown": 47
+        }
+      },
+      "test": {
+        "rows": 1265,
+        "multiclass_log_loss": 1.4106815628692229,
+        "multiclass_brier": 0.6990486479443986,
+        "conversion_log_loss": 0.649948882261003,
+        "conversion_brier": 0.22890837797969704,
+        "class_brier": {
+          "failed_nonpositive": 0.2270382841277195,
+          "failed_positive": 0.03830674604688167,
+          "failed_turnover": 0.0267668270782707,
+          "converted_short": 0.16518945623631043,
+          "converted_medium": 0.13925142151817843,
+          "converted_long": 0.04739342037528609,
+          "touchdown": 0.0551024925617517
+        },
+        "class_rows": {
+          "failed_nonpositive": 459,
+          "failed_positive": 58,
+          "failed_turnover": 36,
+          "converted_short": 309,
+          "converted_medium": 221,
+          "converted_long": 69,
+          "touchdown": 113
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 577,
+          "multiclass_log_loss": 1.4156781425963219,
+          "multiclass_brier": 0.693923355520858,
+          "conversion_log_loss": 0.6381491217669818,
+          "conversion_brier": 0.22355205822322008,
+          "class_brier": {
+            "failed_nonpositive": 0.21583997125192997,
+            "failed_positive": 0.04086025708373737,
+            "failed_turnover": 0.023737099569631666,
+            "converted_short": 0.15750539433319552,
+            "converted_medium": 0.1474569829998415,
+            "converted_long": 0.05675366811526154,
+            "touchdown": 0.05176998216726056
+          },
+          "class_rows": {
+            "failed_nonpositive": 196,
+            "failed_positive": 26,
+            "failed_turnover": 13,
+            "converted_short": 146,
+            "converted_medium": 107,
+            "converted_long": 37,
+            "touchdown": 52
+          }
+        },
+        "2025": {
+          "rows": 688,
+          "multiclass_log_loss": 1.4057106066279037,
+          "multiclass_brier": 0.704147656817049,
+          "conversion_log_loss": 0.6616881311627472,
+          "conversion_brier": 0.23423722942973055,
+          "class_brier": {
+            "failed_nonpositive": 0.2381791697579922,
+            "failed_positive": 0.035766329938420105,
+            "failed_turnover": 0.029781017522762854,
+            "converted_short": 0.17283411269376836,
+            "converted_medium": 0.1310879398389854,
+            "converted_long": 0.038081173905772064,
+            "touchdown": 0.058417913159348016
+          },
+          "class_rows": {
+            "failed_nonpositive": 263,
+            "failed_positive": 32,
+            "failed_turnover": 23,
+            "converted_short": 163,
+            "converted_medium": 114,
+            "converted_long": 32,
+            "touchdown": 61
+          }
+        }
+      }
+    },
+    "catboost_market": {
+      "validation": {
+        "rows": 616,
+        "multiclass_log_loss": 1.422221682331956,
+        "multiclass_brier": 0.7012879014518191,
+        "conversion_log_loss": 0.6253964932668444,
+        "conversion_brier": 0.21866360447840733,
+        "class_brier": {
+          "failed_nonpositive": 0.22743387150708894,
+          "failed_positive": 0.04667751233806376,
+          "failed_turnover": 0.04414093629859049,
+          "converted_short": 0.1596903447498176,
+          "converted_medium": 0.12955857968093693,
+          "converted_long": 0.04306095469006529,
+          "touchdown": 0.05072570218725605
+        },
+        "class_rows": {
+          "failed_nonpositive": 225,
+          "failed_positive": 33,
+          "failed_turnover": 30,
+          "converted_short": 146,
+          "converted_medium": 106,
+          "converted_long": 29,
+          "touchdown": 47
+        }
+      },
+      "test": {
+        "rows": 1265,
+        "multiclass_log_loss": 1.396570025963045,
+        "multiclass_brier": 0.6930498593893994,
+        "conversion_log_loss": 0.6422686497663233,
+        "conversion_brier": 0.22559804275132087,
+        "class_brier": {
+          "failed_nonpositive": 0.22569749999557773,
+          "failed_positive": 0.03831672033026004,
+          "failed_turnover": 0.02663072846044302,
+          "converted_short": 0.1624289694855605,
+          "converted_medium": 0.1393505859098771,
+          "converted_long": 0.04654103038957793,
+          "touchdown": 0.05408432481810298
+        },
+        "class_rows": {
+          "failed_nonpositive": 459,
+          "failed_positive": 58,
+          "failed_turnover": 36,
+          "converted_short": 309,
+          "converted_medium": 221,
+          "converted_long": 69,
+          "touchdown": 113
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 577,
+          "multiclass_log_loss": 1.4148216914465546,
+          "multiclass_brier": 0.6979647145896991,
+          "conversion_log_loss": 0.6385406427411106,
+          "conversion_brier": 0.22379980671924482,
+          "class_brier": {
+            "failed_nonpositive": 0.21854328085203603,
+            "failed_positive": 0.041087581470479896,
+            "failed_turnover": 0.023543812422401705,
+            "converted_short": 0.16058577240754177,
+            "converted_medium": 0.1487020920182483,
+            "converted_long": 0.05552622169236804,
+            "touchdown": 0.04997595372662332
+          },
+          "class_rows": {
+            "failed_nonpositive": 196,
+            "failed_positive": 26,
+            "failed_turnover": 13,
+            "converted_short": 146,
+            "converted_medium": 107,
+            "converted_long": 37,
+            "touchdown": 52
+          }
+        },
+        "2025": {
+          "rows": 688,
+          "multiclass_log_loss": 1.378411958764066,
+          "multiclass_brier": 0.6881602085747419,
+          "conversion_log_loss": 0.6459775388067911,
+          "conversion_brier": 0.2273870570601555,
+          "class_brier": {
+            "failed_nonpositive": 0.23281503083581914,
+            "failed_positive": 0.035560068734349,
+            "failed_turnover": 0.029701814159827714,
+            "converted_short": 0.16426271427087147,
+            "converted_medium": 0.13004703624308728,
+            "converted_long": 0.03760191699090469,
+            "touchdown": 0.05817162733988275
+          },
+          "class_rows": {
+            "failed_nonpositive": 263,
+            "failed_positive": 32,
+            "failed_turnover": 23,
+            "converted_short": 163,
+            "converted_medium": 114,
+            "converted_long": 32,
+            "touchdown": 61
+          }
+        }
+      }
+    },
+    "catboost_market_epa": {
+      "validation": {
+        "rows": 616,
+        "multiclass_log_loss": 1.4090880382008473,
+        "multiclass_brier": 0.6929339598501912,
+        "conversion_log_loss": 0.6134635625917945,
+        "conversion_brier": 0.21287016382214202,
+        "class_brier": {
+          "failed_nonpositive": 0.22194093104696946,
+          "failed_positive": 0.04646390032139611,
+          "failed_turnover": 0.043772989469922044,
+          "converted_short": 0.15829816915780523,
+          "converted_medium": 0.1291541116890043,
+          "converted_long": 0.04239462562800046,
+          "touchdown": 0.050909232537093736
+        },
+        "class_rows": {
+          "failed_nonpositive": 225,
+          "failed_positive": 33,
+          "failed_turnover": 30,
+          "converted_short": 146,
+          "converted_medium": 106,
+          "converted_long": 29,
+          "touchdown": 47
+        }
+      },
+      "test": {
+        "rows": 1265,
+        "multiclass_log_loss": 1.402685547717842,
+        "multiclass_brier": 0.6959128003896703,
+        "conversion_log_loss": 0.6467089699919231,
+        "conversion_brier": 0.22768414029490947,
+        "class_brier": {
+          "failed_nonpositive": 0.22683529203146563,
+          "failed_positive": 0.03855727102228263,
+          "failed_turnover": 0.026433472207969086,
+          "converted_short": 0.1636061248479954,
+          "converted_medium": 0.13935577028153143,
+          "converted_long": 0.0468891480531368,
+          "touchdown": 0.0542357219452892
+        },
+        "class_rows": {
+          "failed_nonpositive": 459,
+          "failed_positive": 58,
+          "failed_turnover": 36,
+          "converted_short": 309,
+          "converted_medium": 221,
+          "converted_long": 69,
+          "touchdown": 113
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "rows": 577,
+          "multiclass_log_loss": 1.4150545288948342,
+          "multiclass_brier": 0.6974188260673059,
+          "conversion_log_loss": 0.6420673063748655,
+          "conversion_brier": 0.2254969412720729,
+          "class_brier": {
+            "failed_nonpositive": 0.2184322823375415,
+            "failed_positive": 0.0410848420225421,
+            "failed_turnover": 0.023148150518332484,
+            "converted_short": 0.15848455797617875,
+            "converted_medium": 0.14869357184937107,
+            "converted_long": 0.0561543128650357,
+            "touchdown": 0.05142110849830423
+          },
+          "class_rows": {
+            "failed_nonpositive": 196,
+            "failed_positive": 26,
+            "failed_turnover": 13,
+            "converted_short": 146,
+            "converted_medium": 107,
+            "converted_long": 37,
+            "touchdown": 52
+          }
+        },
+        "2025": {
+          "rows": 688,
+          "multiclass_log_loss": 1.390379997213552,
+          "multiclass_brier": 0.6944144979206376,
+          "conversion_log_loss": 0.651326830205816,
+          "conversion_brier": 0.22986012291250066,
+          "class_brier": {
+            "failed_nonpositive": 0.235195209367985,
+            "failed_positive": 0.0360426619245886,
+            "failed_turnover": 0.02970194609406909,
+            "converted_short": 0.16870142727431553,
+            "converted_medium": 0.1300658548755781,
+            "converted_long": 0.03767149690693996,
+            "touchdown": 0.05703590147716142
+          },
+          "class_rows": {
+            "failed_nonpositive": 263,
+            "failed_positive": 32,
+            "failed_turnover": 23,
+            "converted_short": 163,
+            "converted_medium": 114,
+            "converted_long": 32,
+            "touchdown": 61
+          }
+        }
+      }
+    }
+  }
+}

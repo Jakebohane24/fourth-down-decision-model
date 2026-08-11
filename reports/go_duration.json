@@ -1,0 +1,129 @@
+{
+  "created_at": "2026-08-07T00:35:02.546471+00:00",
+  "status": "development_conditional_go_duration",
+  "duration_definition": "Elapsed real time from snap timestamp to end-of-play timestamp.",
+  "coverage_note": "Reliable nflverse timestamp coverage begins in 2022.",
+  "features": [
+    "ydstogo",
+    "yardline_100",
+    "goal_to_go",
+    "score_differential",
+    "game_seconds_remaining",
+    "half_seconds_remaining",
+    "qtr",
+    "posteam_timeouts_remaining",
+    "defteam_timeouts_remaining",
+    "home_possession",
+    "possession_spread",
+    "pregame_total",
+    "yardage_chunk_loss_5plus",
+    "yardage_chunk_loss_1_4",
+    "yardage_chunk_zero_gain",
+    "yardage_chunk_positive_one_yard_short",
+    "yardage_chunk_positive_2_3_yards_short",
+    "yardage_chunk_positive_4plus_yards_short",
+    "yardage_chunk_beyond_0_3",
+    "yardage_chunk_beyond_4_7",
+    "yardage_chunk_beyond_8_14",
+    "yardage_chunk_beyond_15plus",
+    "yardage_chunk_touchdown"
+  ],
+  "yardage_chunk_classes": [
+    "loss_5plus",
+    "loss_1_4",
+    "zero_gain",
+    "positive_one_yard_short",
+    "positive_2_3_yards_short",
+    "positive_4plus_yards_short",
+    "beyond_0_3",
+    "beyond_4_7",
+    "beyond_8_14",
+    "beyond_15plus",
+    "touchdown"
+  ],
+  "duration_classes": [
+    "seconds_1_3",
+    "seconds_4_5",
+    "seconds_6_7",
+    "seconds_8_plus"
+  ],
+  "partition_rows": {
+    "train": 1182,
+    "validation": 743,
+    "test": 816
+  },
+  "models": {
+    "logistic": {
+      "validation": {
+        "rows": 743,
+        "multiclass_log_loss": 1.1431171133652511,
+        "multiclass_brier": 0.6221567998726758,
+        "class_rows": {
+          "seconds_1_3": 88,
+          "seconds_4_5": 371,
+          "seconds_6_7": 191,
+          "seconds_8_plus": 93
+        }
+      },
+      "test": {
+        "rows": 816,
+        "multiclass_log_loss": 1.1427532687082433,
+        "multiclass_brier": 0.6403771314436297,
+        "class_rows": {
+          "seconds_1_3": 99,
+          "seconds_4_5": 386,
+          "seconds_6_7": 220,
+          "seconds_8_plus": 111
+        }
+      }
+    },
+    "xgboost": {
+      "validation": {
+        "rows": 743,
+        "multiclass_log_loss": 1.1650588990854958,
+        "multiclass_brier": 0.648084450428126,
+        "class_rows": {
+          "seconds_1_3": 88,
+          "seconds_4_5": 371,
+          "seconds_6_7": 191,
+          "seconds_8_plus": 93
+        }
+      },
+      "test": {
+        "rows": 816,
+        "multiclass_log_loss": 1.1445457221129975,
+        "multiclass_brier": 0.6494559634026136,
+        "class_rows": {
+          "seconds_1_3": 99,
+          "seconds_4_5": 386,
+          "seconds_6_7": 220,
+          "seconds_8_plus": 111
+        }
+      }
+    },
+    "catboost": {
+      "validation": {
+        "rows": 743,
+        "multiclass_log_loss": 1.11861799597273,
+        "multiclass_brier": 0.6318926696222682,
+        "class_rows": {
+          "seconds_1_3": 88,
+          "seconds_4_5": 371,
+          "seconds_6_7": 191,
+          "seconds_8_plus": 93
+        }
+      },
+      "test": {
+        "rows": 816,
+        "multiclass_log_loss": 1.1107830591222756,
+        "multiclass_brier": 0.6327389768754139,
+        "class_rows": {
+          "seconds_1_3": 99,
+          "seconds_4_5": 386,
+          "seconds_6_7": 220,
+          "seconds_8_plus": 111
+        }
+      }
+    }
+  }
+}

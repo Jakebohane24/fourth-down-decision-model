@@ -1,0 +1,4205 @@
+{
+  "family": "catboost",
+  "results": [
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 5,
+        "random_strength": 2,
+        "bagging_temperature": 2,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4606537072482905,
+      "worst_season_log_loss": 0.5122251180970625,
+      "mean_brier": 0.15246941903861674,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42664259294584495,
+          "brier_score": 0.13884104190919977,
+          "roc_auc": 0.8834874364899408,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44309341070196395,
+          "brier_score": 0.14698034073465358,
+          "roc_auc": 0.8711958630425896,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5122251180970625,
+          "brier_score": 0.17158687447199686,
+          "roc_auc": 0.8242632298719138,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        96,
+        111,
+        54
+      ],
+      "refit_iterations": 96
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 50,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45786759261082827,
+      "worst_season_log_loss": 0.5117373152223036,
+      "mean_brier": 0.15136516390282514,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41715285195016355,
+          "brier_score": 0.1352882701636566,
+          "roc_auc": 0.8890575109397092,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4447126106600177,
+          "brier_score": 0.14764521940574177,
+          "roc_auc": 0.8701524230388484,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5117373152223036,
+          "brier_score": 0.17116200213907706,
+          "roc_auc": 0.8256570094869358,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        243,
+        146,
+        102
+      ],
+      "refit_iterations": 146
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 2,
+        "bagging_temperature": 5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4598730632436428,
+      "worst_season_log_loss": 0.5118190160388538,
+      "mean_brier": 0.1519140447531415,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4231254006882132,
+          "brier_score": 0.13748025837758565,
+          "roc_auc": 0.8856713847526291,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44467477300386143,
+          "brier_score": 0.14750732442447342,
+          "roc_auc": 0.8703927391179143,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5118190160388538,
+          "brier_score": 0.1707545514573654,
+          "roc_auc": 0.8276393349636413,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        72,
+        81,
+        111
+      ],
+      "refit_iterations": 81
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "random_strength": 1,
+        "bagging_temperature": 0,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45821234195527466,
+      "worst_season_log_loss": 0.5121040850866091,
+      "mean_brier": 0.15145129594308826,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4173987859112203,
+          "brier_score": 0.13521087632644793,
+          "roc_auc": 0.889115391005845,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4451341548679945,
+          "brier_score": 0.14767240748410507,
+          "roc_auc": 0.8699599723821412,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5121040850866091,
+          "brier_score": 0.17147060401871178,
+          "roc_auc": 0.8250758086738395,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        194,
+        131,
+        95
+      ],
+      "refit_iterations": 131
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4586246568920383,
+      "worst_season_log_loss": 0.5107346441154476,
+      "mean_brier": 0.15153522056157623,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42124893358201804,
+          "brier_score": 0.13698868765090952,
+          "roc_auc": 0.8864624659184804,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44389039297864924,
+          "brier_score": 0.14712434218790843,
+          "roc_auc": 0.87095839111683,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5107346441154476,
+          "brier_score": 0.17049263184591082,
+          "roc_auc": 0.8276258904149025,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        83,
+        72,
+        76
+      ],
+      "refit_iterations": 76
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "random_strength": 2,
+        "bagging_temperature": 2,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45771109263442894,
+      "worst_season_log_loss": 0.5112125799465441,
+      "mean_brier": 0.15134132642601902,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4164470999204119,
+          "brier_score": 0.1351917027482528,
+          "roc_auc": 0.8892431937176634,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44547359803633085,
+          "brier_score": 0.14789991905248875,
+          "roc_auc": 0.8696144484567274,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5112125799465441,
+          "brier_score": 0.17093235747731547,
+          "roc_auc": 0.8263651833229538,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        294,
+        132,
+        111
+      ],
+      "refit_iterations": 132
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 0,
+        "bagging_temperature": 0,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4576788543766761,
+      "worst_season_log_loss": 0.51083696524614,
+      "mean_brier": 0.1511342607251087,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41610030375864887,
+          "brier_score": 0.1348807836936677,
+          "roc_auc": 0.889669872530738,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4460992941252396,
+          "brier_score": 0.14799798682592324,
+          "roc_auc": 0.8691964249473856,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.51083696524614,
+          "brier_score": 0.17052401165573502,
+          "roc_auc": 0.8273416857058778,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        137,
+        66,
+        93
+      ],
+      "refit_iterations": 93
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 2,
+        "bagging_temperature": 5,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45835101591956856,
+      "worst_season_log_loss": 0.5121430366546349,
+      "mean_brier": 0.15162341075100452,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41760169054444696,
+          "brier_score": 0.1355909173196061,
+          "roc_auc": 0.8886755853514472,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.445308320559624,
+          "brier_score": 0.1478122248260478,
+          "roc_auc": 0.8695779770104033,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5121430366546349,
+          "brier_score": 0.17146709010735975,
+          "roc_auc": 0.8252507115905919,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        204,
+        101,
+        99
+      ],
+      "refit_iterations": 101
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 1,
+        "bagging_temperature": 0,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45953021315836134,
+      "worst_season_log_loss": 0.5127484916166635,
+      "mean_brier": 0.15190616620260516,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41878407850443256,
+          "brier_score": 0.13572451750883727,
+          "roc_auc": 0.8884048366951283,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44705806935398784,
+          "brier_score": 0.14828995365376038,
+          "roc_auc": 0.8687312297244604,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5127484916166635,
+          "brier_score": 0.17170402744521784,
+          "roc_auc": 0.8241646027761742,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        139,
+        91,
+        63
+      ],
+      "refit_iterations": 91
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 5,
+        "random_strength": 0,
+        "bagging_temperature": 1,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4604472085401155,
+      "worst_season_log_loss": 0.5121164794381624,
+      "mean_brier": 0.15215132766831585,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42309426842253706,
+          "brier_score": 0.13775870395875345,
+          "roc_auc": 0.885368817556989,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44613087775964705,
+          "brier_score": 0.14777727597143628,
+          "roc_auc": 0.8694707777684303,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5121164794381624,
+          "brier_score": 0.17091800307475777,
+          "roc_auc": 0.8269231939115187,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        602,
+        397,
+        598
+      ],
+      "refit_iterations": 598
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 1,
+        "random_strength": 0.5,
+        "bagging_temperature": 1,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4595277141199173,
+      "worst_season_log_loss": 0.5096455519473664,
+      "mean_brier": 0.15205720826772412,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42130116634050213,
+          "brier_score": 0.1368112061969952,
+          "roc_auc": 0.8866205526511155,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44763642407188337,
+          "brier_score": 0.14846588761465362,
+          "roc_auc": 0.8683207530071695,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5096455519473664,
+          "brier_score": 0.17089453099152357,
+          "roc_auc": 0.825205894982883,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        292,
+        180,
+        108
+      ],
+      "refit_iterations": 180
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 20,
+        "random_strength": 2,
+        "bagging_temperature": 0,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4592716074566448,
+      "worst_season_log_loss": 0.5095524110449093,
+      "mean_brier": 0.1517453313479223,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42066831873796257,
+          "brier_score": 0.1362896390949271,
+          "roc_auc": 0.8874705989379768,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44759409258706256,
+          "brier_score": 0.1482728019318662,
+          "roc_auc": 0.8684877706551788,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5095524110449093,
+          "brier_score": 0.17067355301697362,
+          "roc_auc": 0.8258238760556743,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        228,
+        165,
+        117
+      ],
+      "refit_iterations": 165
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 1,
+        "random_strength": 5,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4573475249784525,
+      "worst_season_log_loss": 0.512378670015546,
+      "mean_brier": 0.15126732927290154,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41599155727481246,
+          "brier_score": 0.1350503726688497,
+          "roc_auc": 0.8895139905035072,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44367234764499885,
+          "brier_score": 0.14732344900192287,
+          "roc_auc": 0.8707059351136589,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.512378670015546,
+          "brier_score": 0.17142816614793208,
+          "roc_auc": 0.8251933334543355,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        628,
+        354,
+        262
+      ],
+      "refit_iterations": 354
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 20,
+        "random_strength": 2,
+        "bagging_temperature": 0,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4576846671480362,
+      "worst_season_log_loss": 0.511762317479365,
+      "mean_brier": 0.15128248865957644,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41643840499807167,
+          "brier_score": 0.13513629543108535,
+          "roc_auc": 0.8893449126124572,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4448532789666718,
+          "brier_score": 0.14758677357927,
+          "roc_auc": 0.8701447944645866,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.511762317479365,
+          "brier_score": 0.17112439696837395,
+          "roc_auc": 0.8258209962263593,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        837,
+        446,
+        365
+      ],
+      "refit_iterations": 446
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 1,
+        "random_strength": 2,
+        "bagging_temperature": 1,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.46066917121339435,
+      "worst_season_log_loss": 0.5115372940685156,
+      "mean_brier": 0.15258703846063684,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4256915374766528,
+          "brier_score": 0.1388504205027707,
+          "roc_auc": 0.8837740451382637,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44477868209501453,
+          "brier_score": 0.14718108148067613,
+          "roc_auc": 0.8709275224742268,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5115372940685156,
+          "brier_score": 0.1717296133984637,
+          "roc_auc": 0.823741105595625,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        66,
+        68,
+        22
+      ],
+      "refit_iterations": 66
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "random_strength": 2,
+        "bagging_temperature": 0,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45771109263442894,
+      "worst_season_log_loss": 0.5112125799465441,
+      "mean_brier": 0.15134132642601902,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4164470999204119,
+          "brier_score": 0.1351917027482528,
+          "roc_auc": 0.8892431937176634,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44547359803633085,
+          "brier_score": 0.14789991905248875,
+          "roc_auc": 0.8696144484567274,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5112125799465441,
+          "brier_score": 0.17093235747731547,
+          "roc_auc": 0.8263651833229538,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        294,
+        132,
+        111
+      ],
+      "refit_iterations": 132
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 5,
+        "random_strength": 1,
+        "bagging_temperature": 1,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4604182384392061,
+      "worst_season_log_loss": 0.509668924916046,
+      "mean_brier": 0.15222416823850438,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42385615681267447,
+          "brier_score": 0.13758228368733433,
+          "roc_auc": 0.8855537085536038,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44772963358889767,
+          "brier_score": 0.14826888966340043,
+          "roc_auc": 0.8684352033475047,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.509668924916046,
+          "brier_score": 0.17082133136477842,
+          "roc_auc": 0.8253455583614637,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        74,
+        60,
+        42
+      ],
+      "refit_iterations": 60
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 1,
+        "random_strength": 2,
+        "bagging_temperature": 5,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4592648553579528,
+      "worst_season_log_loss": 0.5099706504908531,
+      "mean_brier": 0.15187996530733874,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4215794493812666,
+          "brier_score": 0.13685191005989805,
+          "roc_auc": 0.8866164734035175,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4462444662017387,
+          "brier_score": 0.1478733963103589,
+          "roc_auc": 0.8695531343475856,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5099706504908531,
+          "brier_score": 0.17091458955175934,
+          "roc_auc": 0.8248795325825073,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        230,
+        221,
+        94
+      ],
+      "refit_iterations": 221
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4577875574803887,
+      "worst_season_log_loss": 0.510593629155945,
+      "mean_brier": 0.1515267098409311,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4180915668899402,
+          "brier_score": 0.13585206836191582,
+          "roc_auc": 0.8882407683110394,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4446774763952808,
+          "brier_score": 0.14780370518986433,
+          "roc_auc": 0.8698767001914154,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.510593629155945,
+          "brier_score": 0.17092435597101316,
+          "roc_auc": 0.8260284047468944,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        94,
+        59,
+        35
+      ],
+      "refit_iterations": 59
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.462003226850033,
+      "worst_season_log_loss": 0.5122831844574055,
+      "mean_brier": 0.1526736105807943,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4276601751563089,
+          "brier_score": 0.13864220956195114,
+          "roc_auc": 0.8843024674263319,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44606632093638476,
+          "brier_score": 0.14761452187781207,
+          "roc_auc": 0.869900198563971,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5122831844574055,
+          "brier_score": 0.17176410030261968,
+          "roc_auc": 0.8233568853424523,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        49,
+        95,
+        40
+      ],
+      "refit_iterations": 49
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 2,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4567852542703796,
+      "worst_season_log_loss": 0.5101388565495527,
+      "mean_brier": 0.1509079843352276,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41664898915398296,
+          "brier_score": 0.13538308540342991,
+          "roc_auc": 0.8890461743512119,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4435679171076031,
+          "brier_score": 0.14701775240654918,
+          "roc_auc": 0.8708564825723921,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5101388565495527,
+          "brier_score": 0.17032311519570364,
+          "roc_auc": 0.827333774410396,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        199,
+        71,
+        71
+      ],
+      "refit_iterations": 71
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 2,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.46010370033154313,
+      "worst_season_log_loss": 0.5122184109823985,
+      "mean_brier": 0.15205689984928086,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4235341647202266,
+          "brier_score": 0.1377640671966069,
+          "roc_auc": 0.8852646775392379,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44455852529200446,
+          "brier_score": 0.1474678144569144,
+          "roc_auc": 0.8704739247379583,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5122184109823985,
+          "brier_score": 0.17093881789432125,
+          "roc_auc": 0.8268646726189407,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        356,
+        357,
+        338
+      ],
+      "refit_iterations": 356
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45774332926963596,
+      "worst_season_log_loss": 0.5114478640418746,
+      "mean_brier": 0.15133322663222865,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4164949032188898,
+          "brier_score": 0.13519368354113237,
+          "roc_auc": 0.8892741441938963,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44528722054814357,
+          "brier_score": 0.14754708495506216,
+          "roc_auc": 0.8700316791606862,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5114478640418746,
+          "brier_score": 0.17125891140049138,
+          "roc_auc": 0.8256447420818338,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        223,
+        123,
+        106
+      ],
+      "refit_iterations": 123
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 1,
+        "bagging_temperature": 2,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45848270471052893,
+      "worst_season_log_loss": 0.5108638682947133,
+      "mean_brier": 0.15150286147865286,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41732265720118217,
+          "brier_score": 0.1352244868045689,
+          "roc_auc": 0.8891822707542537,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4472615886356913,
+          "brier_score": 0.14845770705232247,
+          "roc_auc": 0.8684990175302464,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5108638682947133,
+          "brier_score": 0.1708263905790672,
+          "roc_auc": 0.8264685559713905,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        81,
+        46,
+        43
+      ],
+      "refit_iterations": 46
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 5,
+        "random_strength": 0,
+        "bagging_temperature": 0,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4587444427119683,
+      "worst_season_log_loss": 0.5113822393564635,
+      "mean_brier": 0.15158579827725197,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41782685483032556,
+          "brier_score": 0.1354956878795363,
+          "roc_auc": 0.8887934064195395,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44702423394911583,
+          "brier_score": 0.14802446189112994,
+          "roc_auc": 0.8688722038061417,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5113822393564635,
+          "brier_score": 0.17123724506108967,
+          "roc_auc": 0.8252889158406864,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        65,
+        35,
+        35
+      ],
+      "refit_iterations": 35
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 1,
+        "random_strength": 0.5,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.45985859997438067,
+      "worst_season_log_loss": 0.5117871513434898,
+      "mean_brier": 0.15186550310636868,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42275541777689124,
+          "brier_score": 0.13734076092064143,
+          "roc_auc": 0.886069500760685,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44503323080276097,
+          "brier_score": 0.14738627742473742,
+          "roc_auc": 0.870209315661697,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5117871513434898,
+          "brier_score": 0.17086947097372723,
+          "roc_auc": 0.8268873893511688,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        84,
+        80,
+        111
+      ],
+      "refit_iterations": 84
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 20,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4605258182223646,
+      "worst_season_log_loss": 0.5108741593757102,
+      "mean_brier": 0.1523688852960998,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42382156726467435,
+          "brier_score": 0.1374640561257388,
+          "roc_auc": 0.8855877895748406,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44688172802670934,
+          "brier_score": 0.14843889722682088,
+          "roc_auc": 0.868541123351779,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5108741593757102,
+          "brier_score": 0.17120370253573972,
+          "roc_auc": 0.8244369542241156,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        44,
+        37,
+        19
+      ],
+      "refit_iterations": 37
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 0,
+        "bagging_temperature": 2,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.46091301567427784,
+      "worst_season_log_loss": 0.5117839407580171,
+      "mean_brier": 0.15254974240218522,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4266639838541147,
+          "brier_score": 0.13872895761732956,
+          "roc_auc": 0.8836322533506171,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4442911224107016,
+          "brier_score": 0.14755727608244298,
+          "roc_auc": 0.870296745668681,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5117839407580171,
+          "brier_score": 0.1713629935067831,
+          "roc_auc": 0.8251722972564463,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        80,
+        118,
+        64
+      ],
+      "refit_iterations": 80
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 1,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4601617728320811,
+      "worst_season_log_loss": 0.5124169899386031,
+      "mean_brier": 0.15203514438747148,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.422547838337796,
+          "brier_score": 0.13760358826893038,
+          "roc_auc": 0.885642594806635,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44552049021984425,
+          "brier_score": 0.14763266511975343,
+          "roc_auc": 0.8699300351237245,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5124169899386031,
+          "brier_score": 0.17086917977373065,
+          "roc_auc": 0.8270337910060833,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        680,
+        479,
+        633
+      ],
+      "refit_iterations": 633
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 0,
+        "bagging_temperature": 0,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45841132802882517,
+      "worst_season_log_loss": 0.5121530815361152,
+      "mean_brier": 0.1513333122891857,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4171927180306467,
+          "brier_score": 0.134999251927689,
+          "roc_auc": 0.8893919397940979,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4458881845197136,
+          "brier_score": 0.1477333110208123,
+          "roc_auc": 0.8694290776185049,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5121530815361152,
+          "brier_score": 0.1712673739190558,
+          "roc_auc": 0.8258335787585055,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        91,
+        43,
+        58
+      ],
+      "refit_iterations": 58
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4608510057390214,
+      "worst_season_log_loss": 0.5139720859166821,
+      "mean_brier": 0.1523993279060256,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4235768381986064,
+          "brier_score": 0.1378097047149339,
+          "roc_auc": 0.8851373681820642,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4450040931017756,
+          "brier_score": 0.1474986689821606,
+          "roc_auc": 0.8701506560538983,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5139720859166821,
+          "brier_score": 0.17188961002098224,
+          "roc_auc": 0.8239019862940129,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        70,
+        59,
+        32
+      ],
+      "refit_iterations": 59
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 3,
+        "random_strength": 1,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4580660224414523,
+      "worst_season_log_loss": 0.5090455075986627,
+      "mean_brier": 0.1513862780980418,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.418849923515056,
+          "brier_score": 0.13582724898473275,
+          "roc_auc": 0.8881988400674917,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44630263621063804,
+          "brier_score": 0.1480134168182719,
+          "roc_auc": 0.8691670155528334,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5090455075986627,
+          "brier_score": 0.1703181684911208,
+          "roc_auc": 0.8272577860059449,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        310,
+        206,
+        172
+      ],
+      "refit_iterations": 206
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 50,
+        "random_strength": 1,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4603045502749688,
+      "worst_season_log_loss": 0.5124838260409449,
+      "mean_brier": 0.15204943479418823,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42301675399275324,
+          "brier_score": 0.13774366777428684,
+          "roc_auc": 0.8854209868097946,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44541307079120845,
+          "brier_score": 0.14756454121257526,
+          "roc_auc": 0.8700789781001639,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5124838260409449,
+          "brier_score": 0.17084009539570258,
+          "roc_auc": 0.827296075138358,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        255,
+        197,
+        304
+      ],
+      "refit_iterations": 255
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 5,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45692051638912834,
+      "worst_season_log_loss": 0.510397780501052,
+      "mean_brier": 0.1508758892049993,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41552187590941947,
+          "brier_score": 0.13455319484640954,
+          "roc_auc": 0.8901874888781022,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4448418927569135,
+          "brier_score": 0.14735746987518053,
+          "roc_auc": 0.8701550895685433,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.510397780501052,
+          "brier_score": 0.1707170028934078,
+          "roc_auc": 0.8266812841446026,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        78,
+        33,
+        43
+      ],
+      "refit_iterations": 43
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 5,
+        "bagging_temperature": 0.5,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45714353639636746,
+      "worst_season_log_loss": 0.5124341728398042,
+      "mean_brier": 0.1511961725444966,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41563183694171474,
+          "brier_score": 0.13487818563385362,
+          "roc_auc": 0.8897879190285733,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44336459940758355,
+          "brier_score": 0.14727384925717346,
+          "roc_auc": 0.8709189794702147,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5124341728398042,
+          "brier_score": 0.17143648274246273,
+          "roc_auc": 0.8253940258664327,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        145,
+        107,
+        75
+      ],
+      "refit_iterations": 107
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 20,
+        "random_strength": 0.5,
+        "bagging_temperature": 1,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45825836110443124,
+      "worst_season_log_loss": 0.5110350987923055,
+      "mean_brier": 0.15152433428055656,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4179442897407233,
+          "brier_score": 0.1356708954938029,
+          "roc_auc": 0.8884871908894838,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4457956947802648,
+          "brier_score": 0.14782886399197961,
+          "roc_auc": 0.8694941033358896,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5110350987923055,
+          "brier_score": 0.17107324335588717,
+          "roc_auc": 0.8256862714648117,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        494,
+        218,
+        182
+      ],
+      "refit_iterations": 218
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3,
+        "random_strength": 0,
+        "bagging_temperature": 0.5,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.458285728911126,
+      "worst_season_log_loss": 0.5118310278283474,
+      "mean_brier": 0.15156951804991795,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4179279113591436,
+          "brier_score": 0.13559684960400423,
+          "roc_auc": 0.8885757599914114,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44509824754588717,
+          "brier_score": 0.14782459118276392,
+          "roc_auc": 0.8698809359457784,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5118310278283474,
+          "brier_score": 0.17128711336298574,
+          "roc_auc": 0.825470877713712,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        231,
+        140,
+        101
+      ],
+      "refit_iterations": 140
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 5,
+        "random_strength": 0.5,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4613723814107411,
+      "worst_season_log_loss": 0.5116842217081677,
+      "mean_brier": 0.1527848985795082,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4265057528290352,
+          "brier_score": 0.13886231522908363,
+          "roc_auc": 0.8833880450022664,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4459271696950205,
+          "brier_score": 0.14794054041163435,
+          "roc_auc": 0.8697809455562878,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5116842217081677,
+          "brier_score": 0.17155184009780666,
+          "roc_auc": 0.8235083279825762,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        109,
+        119,
+        36
+      ],
+      "refit_iterations": 109
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 1,
+        "bagging_temperature": 2,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4583320993377978,
+      "worst_season_log_loss": 0.5122436057094181,
+      "mean_brier": 0.15152259535666454,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41675133190433367,
+          "brier_score": 0.13524932082579957,
+          "roc_auc": 0.8891662397731881,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44600136039964183,
+          "brier_score": 0.14780518384640812,
+          "roc_auc": 0.8693586014989387,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5122436057094181,
+          "brier_score": 0.17151328139778585,
+          "roc_auc": 0.8245897189512613,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        196,
+        78,
+        63
+      ],
+      "refit_iterations": 78
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3,
+        "random_strength": 2,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.45978814417964653,
+      "worst_season_log_loss": 0.5119347233124322,
+      "mean_brier": 0.15208089750011491,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4232728025275033,
+          "brier_score": 0.13760795473616805,
+          "roc_auc": 0.8855590750881766,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4441569066990041,
+          "brier_score": 0.14726354984106516,
+          "roc_auc": 0.8707303806188067,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5119347233124322,
+          "brier_score": 0.17137118792311157,
+          "roc_auc": 0.8252812196174072,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        103,
+        124,
+        76
+      ],
+      "refit_iterations": 103
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 5,
+        "random_strength": 5,
+        "bagging_temperature": 0.5,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4583828330896889,
+      "worst_season_log_loss": 0.5128699113078543,
+      "mean_brier": 0.15181867425310627,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4158496847034265,
+          "brier_score": 0.13528322455522712,
+          "roc_auc": 0.8893094213195558,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44642890325778606,
+          "brier_score": 0.14829783946856723,
+          "roc_auc": 0.8688828145804537,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5128699113078543,
+          "brier_score": 0.1718749587355245,
+          "roc_auc": 0.8237694784439669,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        233,
+        107,
+        60
+      ],
+      "refit_iterations": 107
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 5,
+        "random_strength": 1,
+        "bagging_temperature": 0.5,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45764475040975866,
+      "worst_season_log_loss": 0.5107543508289495,
+      "mean_brier": 0.1511778947289905,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41624268470497583,
+          "brier_score": 0.13528491376406468,
+          "roc_auc": 0.889182554250518,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44593721569535055,
+          "brier_score": 0.147464115560596,
+          "roc_auc": 0.8698052409532158,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5107543508289495,
+          "brier_score": 0.17078465486231076,
+          "roc_auc": 0.8268777911372347,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        165,
+        36,
+        59
+      ],
+      "refit_iterations": 59
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 0.5,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45746020491999156,
+      "worst_season_log_loss": 0.5127002279979208,
+      "mean_brier": 0.15110141226791107,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41563723791168244,
+          "brier_score": 0.13478745303990017,
+          "roc_auc": 0.8898464518457846,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4440431488503712,
+          "brier_score": 0.14700221408215766,
+          "roc_auc": 0.8707168988684266,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5127002279979208,
+          "brier_score": 0.17151456968167536,
+          "roc_auc": 0.8247130277226766,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        167,
+        56,
+        57
+      ],
+      "refit_iterations": 57
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "random_strength": 0,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.461040595193907,
+      "worst_season_log_loss": 0.5112043045959359,
+      "mean_brier": 0.15252344218412658,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42690163004340426,
+          "brier_score": 0.13875699344588202,
+          "roc_auc": 0.8835618401675956,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4450158509423809,
+          "brier_score": 0.1474983188566162,
+          "roc_auc": 0.8704889075366231,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5112043045959359,
+          "brier_score": 0.17131501424988152,
+          "roc_auc": 0.8240179073261094,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        75,
+        117,
+        38
+      ],
+      "refit_iterations": 75
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3,
+        "random_strength": 0.5,
+        "bagging_temperature": 0.5,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45791170652965363,
+      "worst_season_log_loss": 0.511697541439044,
+      "mean_brier": 0.15134874533269924,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41656649349059,
+          "brier_score": 0.13501108739120068,
+          "roc_auc": 0.8895158081619309,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44547108465932705,
+          "brier_score": 0.14773452507173437,
+          "roc_auc": 0.8697286535767543,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.511697541439044,
+          "brier_score": 0.17130062353516268,
+          "roc_auc": 0.8256625246227938,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        189,
+        106,
+        109
+      ],
+      "refit_iterations": 109
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 1,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4600016096456421,
+      "worst_season_log_loss": 0.5123177130549887,
+      "mean_brier": 0.15198313606296723,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42216229879623657,
+          "brier_score": 0.13727282283285808,
+          "roc_auc": 0.8860570232604392,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44552481708570085,
+          "brier_score": 0.1477181852714827,
+          "roc_auc": 0.8698808879209208,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5123177130549887,
+          "brier_score": 0.170958400084561,
+          "roc_auc": 0.8267394195640501,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        436,
+        396,
+        394
+      ],
+      "refit_iterations": 396
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 0,
+        "bagging_temperature": 2,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4607005138343488,
+      "worst_season_log_loss": 0.5117530336691976,
+      "mean_brier": 0.1522140809769068,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4244814795118977,
+          "brier_score": 0.13791629105982903,
+          "roc_auc": 0.884919020617781,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4458670283219513,
+          "brier_score": 0.14771022534569359,
+          "roc_auc": 0.8696530807368502,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5117530336691976,
+          "brier_score": 0.1710157265251978,
+          "roc_auc": 0.8262934187484442,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        61,
+        52,
+        46
+      ],
+      "refit_iterations": 52
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 1,
+        "bagging_temperature": 5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4615711612512363,
+      "worst_season_log_loss": 0.510911780740495,
+      "mean_brier": 0.15271625708348374,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42673842244814447,
+          "brier_score": 0.13899819788909462,
+          "roc_auc": 0.8832464508484621,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44706328056506944,
+          "brier_score": 0.1479324133975972,
+          "roc_auc": 0.8697805367116265,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.510911780740495,
+          "brier_score": 0.1712181599637594,
+          "roc_auc": 0.8248479344163286,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        74,
+        136,
+        48
+      ],
+      "refit_iterations": 74
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 5,
+        "random_strength": 1,
+        "bagging_temperature": 0,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45755919040012344,
+      "worst_season_log_loss": 0.5121198071402013,
+      "mean_brier": 0.1514352712603976,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4156257853719371,
+          "brier_score": 0.1350793761907232,
+          "roc_auc": 0.8897161130613067,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4449319786882318,
+          "brier_score": 0.14774852467754895,
+          "roc_auc": 0.8698867192121968,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5121198071402013,
+          "brier_score": 0.17147791291292067,
+          "roc_auc": 0.825259582146921,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        100,
+        60,
+        51
+      ],
+      "refit_iterations": 60
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 10,
+        "random_strength": 1,
+        "bagging_temperature": 2,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4599350662885566,
+      "worst_season_log_loss": 0.5120097437244482,
+      "mean_brier": 0.15208014594000446,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4232389550861089,
+          "brier_score": 0.13778800606538172,
+          "roc_auc": 0.885295474134239,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4445565000551129,
+          "brier_score": 0.1473565765789794,
+          "roc_auc": 0.8704229432389505,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5120097437244482,
+          "brier_score": 0.17109585517565223,
+          "roc_auc": 0.8262748729392939,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        451,
+        354,
+        343
+      ],
+      "refit_iterations": 354
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 5,
+        "bagging_temperature": 5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.46188259504642537,
+      "worst_season_log_loss": 0.5128368436590598,
+      "mean_brier": 0.1528158160883389,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4265325008325087,
+          "brier_score": 0.1386665847865195,
+          "roc_auc": 0.8836706363778554,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4462784406477076,
+          "brier_score": 0.14790774877855867,
+          "roc_auc": 0.8694091152301356,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5128368436590598,
+          "brier_score": 0.17187311469993857,
+          "roc_auc": 0.8233229729403075,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        260,
+        212,
+        111
+      ],
+      "refit_iterations": 212
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45978872114795716,
+      "worst_season_log_loss": 0.5106702428924741,
+      "mean_brier": 0.15199322179040997,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.422314474377221,
+          "brier_score": 0.13707920411977376,
+          "roc_auc": 0.8862611104384439,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4463814461741762,
+          "brier_score": 0.14772151130401268,
+          "roc_auc": 0.8693750539242038,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5106702428924741,
+          "brier_score": 0.17117894994744345,
+          "roc_auc": 0.8250652961731397,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        93,
+        58,
+        50
+      ],
+      "refit_iterations": 58
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 1,
+        "bagging_temperature": 1,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4581914531109485,
+      "worst_season_log_loss": 0.5105672538056505,
+      "mean_brier": 0.15150043180096082,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4179635903115838,
+          "brier_score": 0.13563939982486736,
+          "roc_auc": 0.8886679001979374,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4460435152156111,
+          "brier_score": 0.1479687395632826,
+          "roc_auc": 0.8692610070170703,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5105672538056505,
+          "brier_score": 0.17089315601473243,
+          "roc_auc": 0.8262674899123011,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        132,
+        92,
+        85
+      ],
+      "refit_iterations": 92
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 50,
+        "random_strength": 0.5,
+        "bagging_temperature": 5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.46191870644672667,
+      "worst_season_log_loss": 0.5126574882125348,
+      "mean_brier": 0.15296425492658794,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4266056199707752,
+          "brier_score": 0.13896052613950927,
+          "roc_auc": 0.8832956068576995,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44649301115687007,
+          "brier_score": 0.14812237127877337,
+          "roc_auc": 0.869287117483909,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5126574882125348,
+          "brier_score": 0.17180986736148118,
+          "roc_auc": 0.8231017475495053,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        114,
+        104,
+        37
+      ],
+      "refit_iterations": 104
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 1,
+        "random_strength": 5,
+        "bagging_temperature": 5,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45873480099015135,
+      "worst_season_log_loss": 0.5127790116229721,
+      "mean_brier": 0.15169328374856572,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41738848579159216,
+          "brier_score": 0.13532973311967192,
+          "roc_auc": 0.888982671483055,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4460369055558898,
+          "brier_score": 0.14790523106158476,
+          "roc_auc": 0.8694687158554095,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5127790116229721,
+          "brier_score": 0.17184488706444048,
+          "roc_auc": 0.8239900336746075,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        386,
+        259,
+        163
+      ],
+      "refit_iterations": 259
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 0,
+        "bagging_temperature": 5,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.46008483316860316,
+      "worst_season_log_loss": 0.5098368474082239,
+      "mean_brier": 0.1519536696883503,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42214149956429187,
+          "brier_score": 0.13694349831374775,
+          "roc_auc": 0.8863270447546775,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44827615253329384,
+          "brier_score": 0.14836111298203977,
+          "roc_auc": 0.8681784495435877,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5098368474082239,
+          "brier_score": 0.17055639776926335,
+          "roc_auc": 0.8262934161477886,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        53,
+        29,
+        25
+      ],
+      "refit_iterations": 29
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 10,
+        "random_strength": 2,
+        "bagging_temperature": 2,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.458203327948352,
+      "worst_season_log_loss": 0.5114553807092114,
+      "mean_brier": 0.1515742516996276,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41716103603366694,
+          "brier_score": 0.13533332719025987,
+          "roc_auc": 0.8890493282582234,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4459935671021778,
+          "brier_score": 0.14806768612381488,
+          "roc_auc": 0.8692911654756514,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5114553807092114,
+          "brier_score": 0.1713217417848081,
+          "roc_auc": 0.8252161050393174,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        412,
+        266,
+        183
+      ],
+      "refit_iterations": 266
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.45938558624378995,
+      "worst_season_log_loss": 0.5121987230594834,
+      "mean_brier": 0.15151942161646006,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42174200729910866,
+          "brier_score": 0.13711001659073957,
+          "roc_auc": 0.8863759460322946,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4442160283727776,
+          "brier_score": 0.1470733589931511,
+          "roc_auc": 0.8706554197065011,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5121987230594834,
+          "brier_score": 0.17037488926548952,
+          "roc_auc": 0.828309977914567,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        101,
+        79,
+        207
+      ],
+      "refit_iterations": 101
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 20,
+        "random_strength": 0.5,
+        "bagging_temperature": 5,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4583781863879166,
+      "worst_season_log_loss": 0.5115801613226707,
+      "mean_brier": 0.15145839016121876,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4169368898791493,
+          "brier_score": 0.13522434387623128,
+          "roc_auc": 0.8891382656332769,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4466175079619299,
+          "brier_score": 0.14792049803491847,
+          "roc_auc": 0.8691560948279355,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5115801613226707,
+          "brier_score": 0.1712303285725065,
+          "roc_auc": 0.825424796597556,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        630,
+        239,
+        229
+      ],
+      "refit_iterations": 239
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 2,
+        "bagging_temperature": 2,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4579629765056536,
+      "worst_season_log_loss": 0.5115411645963787,
+      "mean_brier": 0.1514186257609976,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4162919300945161,
+          "brier_score": 0.13496483741118695,
+          "roc_auc": 0.8895712102710935,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.446055834826066,
+          "brier_score": 0.14787587784022718,
+          "roc_auc": 0.8692362417017567,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5115411645963787,
+          "brier_score": 0.17141516203157867,
+          "roc_auc": 0.8249509482083363,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        154,
+        72,
+        67
+      ],
+      "refit_iterations": 72
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 0.5,
+        "bagging_temperature": 2,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45848777262458534,
+      "worst_season_log_loss": 0.5114234473549875,
+      "mean_brier": 0.15163955268330742,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.418397259025446,
+          "brier_score": 0.13582791865546737,
+          "roc_auc": 0.8884392290126977,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4456426114933226,
+          "brier_score": 0.14783584019080237,
+          "roc_auc": 0.8694428482254227,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5114234473549875,
+          "brier_score": 0.17125489920365258,
+          "roc_auc": 0.8254920043822281,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        70,
+        41,
+        36
+      ],
+      "refit_iterations": 41
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 20,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4584175642335273,
+      "worst_season_log_loss": 0.5095919521996026,
+      "mean_brier": 0.15164910560344946,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4203955662667778,
+          "brier_score": 0.13650460902267939,
+          "roc_auc": 0.8871261174033814,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4452651742342016,
+          "brier_score": 0.14783997132776325,
+          "roc_auc": 0.8697099050631144,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5095919521996026,
+          "brier_score": 0.17060273645990573,
+          "roc_auc": 0.8258370764164186,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        81,
+        42,
+        22
+      ],
+      "refit_iterations": 42
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 3,
+        "random_strength": 2,
+        "bagging_temperature": 2,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4585017640821507,
+      "worst_season_log_loss": 0.511995065239584,
+      "mean_brier": 0.15160031532269125,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41736995079434286,
+          "brier_score": 0.13542412418049712,
+          "roc_auc": 0.8889334150116737,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4461402762125252,
+          "brier_score": 0.14786274788006062,
+          "roc_auc": 0.8693129238210702,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.511995065239584,
+          "brier_score": 0.17151407390751597,
+          "roc_auc": 0.8245902672552663,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        405,
+        201,
+        163
+      ],
+      "refit_iterations": 201
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 0,
+        "bagging_temperature": 1,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45868755591665783,
+      "worst_season_log_loss": 0.5099848755123462,
+      "mean_brier": 0.15164637656233895,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41963227355073746,
+          "brier_score": 0.136002260379138,
+          "roc_auc": 0.8879147324199739,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44644551868688986,
+          "brier_score": 0.14807469035503876,
+          "roc_auc": 0.8689937119295729,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5099848755123462,
+          "brier_score": 0.17086217895284006,
+          "roc_auc": 0.8255880712570985,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        121,
+        72,
+        50
+      ],
+      "refit_iterations": 72
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 5,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4597352670624302,
+      "worst_season_log_loss": 0.5123314869331225,
+      "mean_brier": 0.15176551706685057,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42264336730782043,
+          "brier_score": 0.13768432458527008,
+          "roc_auc": 0.8854847281713575,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44423094694634757,
+          "brier_score": 0.14728689144877774,
+          "roc_auc": 0.8705390876880851,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5123314869331225,
+          "brier_score": 0.1703253351665039,
+          "roc_auc": 0.8283600370748501,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        99,
+        73,
+        117
+      ],
+      "refit_iterations": 99
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 5,
+        "random_strength": 0,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4583810538983896,
+      "worst_season_log_loss": 0.5108777541255315,
+      "mean_brier": 0.15158464457150758,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41824327539136474,
+          "brier_score": 0.13564650421678506,
+          "roc_auc": 0.8887467485393449,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44602213217827275,
+          "brier_score": 0.14797475494830045,
+          "roc_auc": 0.8693087447106439,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5108777541255315,
+          "brier_score": 0.17113267454943723,
+          "roc_auc": 0.8258449660762354,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        52,
+        42,
+        39
+      ],
+      "refit_iterations": 42
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 1,
+        "random_strength": 0,
+        "bagging_temperature": 1,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45847506222827555,
+      "worst_season_log_loss": 0.5087838695207425,
+      "mean_brier": 0.15135343531767473,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4192039587849962,
+          "brier_score": 0.1358994548109964,
+          "roc_auc": 0.8879718547434667,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.447437358379088,
+          "brier_score": 0.14794276053119612,
+          "roc_auc": 0.8690152564417265,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5087838695207425,
+          "brier_score": 0.17021809061083165,
+          "roc_auc": 0.8266338564946506,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        59,
+        26,
+        23
+      ],
+      "refit_iterations": 26
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4577704216188207,
+      "worst_season_log_loss": 0.5128254486846732,
+      "mean_brier": 0.1512372767335259,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4163596949019715,
+          "brier_score": 0.13506446952910434,
+          "roc_auc": 0.8894687131658037,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4441261212698174,
+          "brier_score": 0.1472611828361635,
+          "roc_auc": 0.8704391454590382,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5128254486846732,
+          "brier_score": 0.17138617783530988,
+          "roc_auc": 0.8255474185575219,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        299,
+        151,
+        181
+      ],
+      "refit_iterations": 181
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 20,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4588481360174032,
+      "worst_season_log_loss": 0.5106501361842931,
+      "mean_brier": 0.15173509590453657,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4187195340666808,
+          "brier_score": 0.1357771339471988,
+          "roc_auc": 0.8883204254435222,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4471747378012357,
+          "brier_score": 0.14830591416401218,
+          "roc_auc": 0.8688664338355637,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5106501361842931,
+          "brier_score": 0.17112223960239872,
+          "roc_auc": 0.8253212135089107,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        299,
+        233,
+        133
+      ],
+      "refit_iterations": 233
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 0.5,
+        "bagging_temperature": 5,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45859580868401945,
+      "worst_season_log_loss": 0.5101316816666079,
+      "mean_brier": 0.15161530001286339,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4189077710787423,
+          "brier_score": 0.13576125702972738,
+          "roc_auc": 0.8882420438403835,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44674797330670807,
+          "brier_score": 0.1482466672328083,
+          "roc_auc": 0.8688510135774903,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5101316816666079,
+          "brier_score": 0.1708379757760545,
+          "roc_auc": 0.8255651712197017,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        389,
+        208,
+        127
+      ],
+      "refit_iterations": 208
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 0.5,
+        "bagging_temperature": 5,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4588882299327464,
+      "worst_season_log_loss": 0.511175207694053,
+      "mean_brier": 0.1516212969943685,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41926695906482236,
+          "brier_score": 0.1358810824197617,
+          "roc_auc": 0.8879055567725277,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44622252303936394,
+          "brier_score": 0.14783568595534366,
+          "roc_auc": 0.8694058981596596,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.511175207694053,
+          "brier_score": 0.17114712260800008,
+          "roc_auc": 0.8254079793091552,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        104,
+        44,
+        32
+      ],
+      "refit_iterations": 44
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 0,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4596575170574552,
+      "worst_season_log_loss": 0.5123891412830479,
+      "mean_brier": 0.15197714313445157,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42224470315054907,
+          "brier_score": 0.13724633760398136,
+          "roc_auc": 0.8861121565789043,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44433870673876863,
+          "brier_score": 0.14733801110366485,
+          "roc_auc": 0.8705172614303045,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5123891412830479,
+          "brier_score": 0.1713470806957085,
+          "roc_auc": 0.8252868821138789,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        334,
+        314,
+        201
+      ],
+      "refit_iterations": 314
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 1,
+        "random_strength": 0.5,
+        "bagging_temperature": 5,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4561576781271219,
+      "worst_season_log_loss": 0.5093432512223357,
+      "mean_brier": 0.15060736747633813,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4142298696108728,
+          "brier_score": 0.13433209088831682,
+          "roc_auc": 0.8906634288368778,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.444899913548157,
+          "brier_score": 0.14721190752805757,
+          "roc_auc": 0.8702096186490246,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5093432512223357,
+          "brier_score": 0.17027810401263999,
+          "roc_auc": 0.8270563579105544,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        89,
+        39,
+        41
+      ],
+      "refit_iterations": 41
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 0.5,
+        "bagging_temperature": 0,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.461159227977028,
+      "worst_season_log_loss": 0.5133203409761076,
+      "mean_brier": 0.15256756570237323,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42489287282198923,
+          "brier_score": 0.13811547991874776,
+          "roc_auc": 0.8846575787638127,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4452644701329872,
+          "brier_score": 0.1477179138483324,
+          "roc_auc": 0.8698252768435425,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5133203409761076,
+          "brier_score": 0.17186930334003953,
+          "roc_auc": 0.8239498950087876,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        48,
+        50,
+        28
+      ],
+      "refit_iterations": 48
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4586387439753071,
+      "worst_season_log_loss": 0.5104338035163645,
+      "mean_brier": 0.15160814629167674,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4190247186175819,
+          "brier_score": 0.135931305092376,
+          "roc_auc": 0.888072291212391,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4464577097919748,
+          "brier_score": 0.14782915251673717,
+          "roc_auc": 0.8692316365139059,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5104338035163645,
+          "brier_score": 0.17106398126591707,
+          "roc_auc": 0.8252047720247406,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        296,
+        170,
+        126
+      ],
+      "refit_iterations": 170
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 20,
+        "random_strength": 2,
+        "bagging_temperature": 5,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4590025330884917,
+      "worst_season_log_loss": 0.5117629736362257,
+      "mean_brier": 0.15173118564328292,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41781012769393056,
+          "brier_score": 0.13547102260986177,
+          "roc_auc": 0.8888206473515178,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4474344979353189,
+          "brier_score": 0.14838660218900177,
+          "roc_auc": 0.8684755514395507,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5117629736362257,
+          "brier_score": 0.1713359321309852,
+          "roc_auc": 0.8249556194841583,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        396,
+        213,
+        164
+      ],
+      "refit_iterations": 213
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 5,
+        "bagging_temperature": 0,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45841106466947146,
+      "worst_season_log_loss": 0.5109394933558279,
+      "mean_brier": 0.1515242138207417,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.418151744533636,
+          "brier_score": 0.13551778083813648,
+          "roc_auc": 0.8886729701292879,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44614195611895036,
+          "brier_score": 0.14769879241440115,
+          "roc_auc": 0.8694196883761119,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5109394933558279,
+          "brier_score": 0.1713560682096874,
+          "roc_auc": 0.8244701551291986,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        107,
+        68,
+        46
+      ],
+      "refit_iterations": 68
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 1,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.457699142749983,
+      "worst_season_log_loss": 0.5114334787772212,
+      "mean_brier": 0.1512462571287291,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41600318204571335,
+          "brier_score": 0.13489061253257953,
+          "roc_auc": 0.8896746616498319,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44566076742701455,
+          "brier_score": 0.14786643183734174,
+          "roc_auc": 0.8696571001230842,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5114334787772212,
+          "brier_score": 0.17098172701626607,
+          "roc_auc": 0.8262457663776464,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        856,
+        440,
+        394
+      ],
+      "refit_iterations": 440
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "random_strength": 1,
+        "bagging_temperature": 0.5,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45789572414189417,
+      "worst_season_log_loss": 0.5121309192440588,
+      "mean_brier": 0.1512716141627832,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41597977985215634,
+          "brier_score": 0.13492789221798898,
+          "roc_auc": 0.8896712865723257,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4455764733294674,
+          "brier_score": 0.14762693703765675,
+          "roc_auc": 0.8696887312250682,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5121309192440588,
+          "brier_score": 0.17126001323270387,
+          "roc_auc": 0.825778639709393,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        265,
+        131,
+        158
+      ],
+      "refit_iterations": 158
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 0.5,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45888905668447827,
+      "worst_season_log_loss": 0.5110659567034312,
+      "mean_brier": 0.15179730511455836,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4191343752044663,
+          "brier_score": 0.13603548193274537,
+          "roc_auc": 0.8878860658938617,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44646683814553734,
+          "brier_score": 0.14796780391955972,
+          "roc_auc": 0.8692247269814651,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5110659567034312,
+          "brier_score": 0.17138862949137004,
+          "roc_auc": 0.8246872400197839,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        312,
+        201,
+        122
+      ],
+      "refit_iterations": 201
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10,
+        "random_strength": 0.5,
+        "bagging_temperature": 0,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45810732163376594,
+      "worst_season_log_loss": 0.5117427681358875,
+      "mean_brier": 0.1515418205900798,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4165527104603369,
+          "brier_score": 0.13534139375133045,
+          "roc_auc": 0.8891628076370724,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4460264863050735,
+          "brier_score": 0.1479165238139633,
+          "roc_auc": 0.8692679352967151,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5117427681358875,
+          "brier_score": 0.1713675442049457,
+          "roc_auc": 0.8248566266215985,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        112,
+        37,
+        30
+      ],
+      "refit_iterations": 37
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4607717444252379,
+      "worst_season_log_loss": 0.5138334183543277,
+      "mean_brier": 0.15246274815782124,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42407820761365594,
+          "brier_score": 0.13781631437568395,
+          "roc_auc": 0.8851498582635472,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4444036073077299,
+          "brier_score": 0.14741827906369048,
+          "roc_auc": 0.8705321341014575,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5138334183543277,
+          "brier_score": 0.17215365103408928,
+          "roc_auc": 0.8232498990789507,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        52,
+        58,
+        28
+      ],
+      "refit_iterations": 52
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 3,
+        "random_strength": 1,
+        "bagging_temperature": 1,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.458743385787701,
+      "worst_season_log_loss": 0.5090825898643282,
+      "mean_brier": 0.15164516586348434,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4202492031916388,
+          "brier_score": 0.13621803293837245,
+          "roc_auc": 0.8874938221582916,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44689836430713625,
+          "brier_score": 0.14817031390642638,
+          "roc_auc": 0.8688354494431516,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5090825898643282,
+          "brier_score": 0.17054715074565413,
+          "roc_auc": 0.8258102553530351,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        283,
+        177,
+        104
+      ],
+      "refit_iterations": 177
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 5,
+        "random_strength": 2,
+        "bagging_temperature": 1,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.46033972005985485,
+      "worst_season_log_loss": 0.5129734930146207,
+      "mean_brier": 0.15206502348109086,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42279820374579674,
+          "brier_score": 0.1372625581064891,
+          "roc_auc": 0.8861829918480055,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44524746341914695,
+          "brier_score": 0.14742607024161755,
+          "roc_auc": 0.8700412152356439,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5129734930146207,
+          "brier_score": 0.17150644209516594,
+          "roc_auc": 0.8251450895704783,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        69,
+        73,
+        76
+      ],
+      "refit_iterations": 73
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 0,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.457273404978328,
+      "worst_season_log_loss": 0.5108901079702359,
+      "mean_brier": 0.15113084848425817,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4160917281459141,
+          "brier_score": 0.1349364695341422,
+          "roc_auc": 0.8896488138128227,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.444838378818834,
+          "brier_score": 0.14758056016625418,
+          "roc_auc": 0.8701074571293582,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5108901079702359,
+          "brier_score": 0.1708755157523781,
+          "roc_auc": 0.8258602098998967,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        252,
+        167,
+        107
+      ],
+      "refit_iterations": 167
+    },
+    {
+      "config": {
+        "depth": 3,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 0.5,
+        "bagging_temperature": 2,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4584171811201747,
+      "worst_season_log_loss": 0.5136023823244144,
+      "mean_brier": 0.15163664189285816,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4162996157036952,
+          "brier_score": 0.13509138736289478,
+          "roc_auc": 0.8894237889550134,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4453495453324146,
+          "brier_score": 0.14777521557861242,
+          "roc_auc": 0.8697452506095988,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5136023823244144,
+          "brier_score": 0.1720433227370672,
+          "roc_auc": 0.8235490951004613,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        150,
+        79,
+        49
+      ],
+      "refit_iterations": 79
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 50,
+        "random_strength": 2,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45753415703583156,
+      "worst_season_log_loss": 0.5110567048241057,
+      "mean_brier": 0.15114601905085837,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4163014394826148,
+          "brier_score": 0.13485081771592358,
+          "roc_auc": 0.8897461474331976,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44524432680077425,
+          "brier_score": 0.14766349618047883,
+          "roc_auc": 0.8697523542080605,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5110567048241057,
+          "brier_score": 0.17092374325617266,
+          "roc_auc": 0.8264284124382767,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        94,
+        43,
+        44
+      ],
+      "refit_iterations": 44
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 0,
+        "bagging_temperature": 0,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.45883811735254176,
+      "worst_season_log_loss": 0.5092059851717413,
+      "mean_brier": 0.15176453346559957,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.41983258483300273,
+          "brier_score": 0.13635951003869007,
+          "roc_auc": 0.8874058132090544,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44747578205288124,
+          "brier_score": 0.14844973278764012,
+          "roc_auc": 0.8683344621089193,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5092059851717413,
+          "brier_score": 0.17048435757046848,
+          "roc_auc": 0.8271602403083306,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        62,
+        38,
+        35
+      ],
+      "refit_iterations": 38
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3,
+        "random_strength": 2,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4605481067092388,
+      "worst_season_log_loss": 0.5120003343661383,
+      "mean_brier": 0.1525136613707557,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42649865806381454,
+          "brier_score": 0.1388483890751884,
+          "roc_auc": 0.883562762683081,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44314532769776344,
+          "brier_score": 0.1472153826231844,
+          "roc_auc": 0.8713233691216462,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5120003343661383,
+          "brier_score": 0.17147721241389424,
+          "roc_auc": 0.8244279892262038,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        82,
+        174,
+        53
+      ],
+      "refit_iterations": 82
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 20,
+        "random_strength": 0.5,
+        "bagging_temperature": 1,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4616585691947674,
+      "worst_season_log_loss": 0.5106525400517745,
+      "mean_brier": 0.15246184513126848,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4285265734719862,
+          "brier_score": 0.13930593401789937,
+          "roc_auc": 0.8825395421699284,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44579659406054134,
+          "brier_score": 0.14765978049212472,
+          "roc_auc": 0.8701816506271681,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5106525400517745,
+          "brier_score": 0.1704198208837814,
+          "roc_auc": 0.827897153974942,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        46,
+        64,
+        43
+      ],
+      "refit_iterations": 46
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "random_strength": 1,
+        "bagging_temperature": 0.5,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4594712252960804,
+      "worst_season_log_loss": 0.5103217156416076,
+      "mean_brier": 0.15185558339264604,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42042010987662987,
+          "brier_score": 0.13630207233867858,
+          "roc_auc": 0.8874274017854569,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4476718503700039,
+          "brier_score": 0.14824461733108713,
+          "roc_auc": 0.8684657364550713,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5103217156416076,
+          "brier_score": 0.17102006050817245,
+          "roc_auc": 0.8251349165397742,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        120,
+        59,
+        45
+      ],
+      "refit_iterations": 59
+    },
+    {
+      "config": {
+        "depth": 7,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4604028521655939,
+      "worst_season_log_loss": 0.5117572449202772,
+      "mean_brier": 0.15206100351482213,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4225826445901898,
+          "brier_score": 0.13684128555410022,
+          "roc_auc": 0.8863706877972723,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4468686669863148,
+          "brier_score": 0.14770560395568796,
+          "roc_auc": 0.8691250984927479,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5117572449202772,
+          "brier_score": 0.17163612103467826,
+          "roc_auc": 0.8240771033169726,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        53,
+        29,
+        22
+      ],
+      "refit_iterations": 29
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 0,
+        "bagging_temperature": 1,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45826019426161263,
+      "worst_season_log_loss": 0.5094165886219606,
+      "mean_brier": 0.15153950227171867,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4193477871008116,
+          "brier_score": 0.13609359425094464,
+          "roc_auc": 0.8879519540980657,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4460162070620656,
+          "brier_score": 0.1478450869926475,
+          "roc_auc": 0.8692700045123423,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5094165886219606,
+          "brier_score": 0.17067982557156386,
+          "roc_auc": 0.8256430119257463,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        48,
+        33,
+        22
+      ],
+      "refit_iterations": 33
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.4572330363241008,
+      "worst_season_log_loss": 0.5096210730248364,
+      "mean_brier": 0.1511460113689087,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4177790585105178,
+          "brier_score": 0.1354879144694772,
+          "roc_auc": 0.8887810171989372,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.4442989774369483,
+          "brier_score": 0.1473372062746384,
+          "roc_auc": 0.8703748599107634,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5096210730248364,
+          "brier_score": 0.17061291336261056,
+          "roc_auc": 0.8260988398644022,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        150,
+        89,
+        51
+      ],
+      "refit_iterations": 89
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 1,
+        "random_strength": 0,
+        "bagging_temperature": 5,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.4575608039782333,
+      "worst_season_log_loss": 0.5104219849596113,
+      "mean_brier": 0.15135148556597378,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4160927252557052,
+          "brier_score": 0.13511518284359228,
+          "roc_auc": 0.8894200789764974,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44616770171938336,
+          "brier_score": 0.14812098980347904,
+          "roc_auc": 0.8691391678631433,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5104219849596113,
+          "brier_score": 0.17081828405084998,
+          "roc_auc": 0.8263052985873012,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        524,
+        253,
+        197
+      ],
+      "refit_iterations": 253
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 0,
+        "bagging_temperature": 2,
+        "border_count": 254
+      },
+      "mean_log_loss": 0.4579440506088061,
+      "worst_season_log_loss": 0.5113284240766953,
+      "mean_brier": 0.151482550732853,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4165342955987314,
+          "brier_score": 0.13511331248862835,
+          "roc_auc": 0.8893746005633908,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44596943215099155,
+          "brier_score": 0.14801205903121215,
+          "roc_auc": 0.8692352190038695,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5113284240766953,
+          "brier_score": 0.17132228067871846,
+          "roc_auc": 0.8247799040813829,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        196,
+        90,
+        61
+      ],
+      "refit_iterations": 90
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3,
+        "random_strength": 2,
+        "bagging_temperature": 0.5,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.45898108364578855,
+      "worst_season_log_loss": 0.5125305402472693,
+      "mean_brier": 0.1518813344059241,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4238883383719762,
+          "brier_score": 0.13786050814322745,
+          "roc_auc": 0.8852288913531687,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44052437231812,
+          "brier_score": 0.14613447454396206,
+          "roc_auc": 0.8728202032708765,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5125305402472693,
+          "brier_score": 0.1716490205305828,
+          "roc_auc": 0.8245059183237209,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        44,
+        80,
+        35
+      ],
+      "refit_iterations": 44
+    },
+    {
+      "config": {
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "random_strength": 5,
+        "bagging_temperature": 2,
+        "border_count": 64
+      },
+      "mean_log_loss": 0.45870440200076246,
+      "worst_season_log_loss": 0.5111655960869242,
+      "mean_brier": 0.15182583142252834,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.4187839397196157,
+          "brier_score": 0.13596748649686458,
+          "roc_auc": 0.8880992095978215,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44616367019574754,
+          "brier_score": 0.14814245224494613,
+          "roc_auc": 0.869009407926645,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5111655960869242,
+          "brier_score": 0.1713675555257743,
+          "roc_auc": 0.8247239941617803,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        111,
+        82,
+        52
+      ],
+      "refit_iterations": 82
+    },
+    {
+      "config": {
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 1,
+        "random_strength": 0,
+        "bagging_temperature": 2,
+        "border_count": 128
+      },
+      "mean_log_loss": 0.45871862146669035,
+      "worst_season_log_loss": 0.5111413088136985,
+      "mean_brier": 0.1517807198378175,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42002790780166666,
+          "brier_score": 0.13636811956178582,
+          "roc_auc": 0.88737510207011,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44498664778470604,
+          "brier_score": 0.14777083495235024,
+          "roc_auc": 0.8695738485047737,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.5111413088136985,
+          "brier_score": 0.17120320499931638,
+          "roc_auc": 0.8254609592442168,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        67,
+        40,
+        34
+      ],
+      "refit_iterations": 40
+    },
+    {
+      "config": {
+        "depth": 4,
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 50,
+        "random_strength": 5,
+        "bagging_temperature": 1,
+        "border_count": 32
+      },
+      "mean_log_loss": 0.4599482224597475,
+      "worst_season_log_loss": 0.512450084880163,
+      "mean_brier": 0.15203421494775912,
+      "folds": [
+        {
+          "rows": 36088,
+          "log_loss": 0.42246104038070653,
+          "brier_score": 0.13747695004106095,
+          "roc_auc": 0.8857742564617903,
+          "validation_season": 2020
+        },
+        {
+          "rows": 37878,
+          "log_loss": 0.44493354211837294,
+          "brier_score": 0.14737438159234573,
+          "roc_auc": 0.8702475338928402,
+          "validation_season": 2021
+        },
+        {
+          "rows": 37263,
+          "log_loss": 0.512450084880163,
+          "brier_score": 0.1712513132098706,
+          "roc_auc": 0.8256758847623971,
+          "validation_season": 2022
+        }
+      ],
+      "best_iterations": [
+        489,
+        333,
+        288
+      ],
+      "refit_iterations": 333
+    }
+  ]
+}

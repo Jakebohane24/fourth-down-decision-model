@@ -1,0 +1,440 @@
+FOURTH-DOWN DECISION MODEL — WORKING FEATURE LIST
+=================================================
+
+Status: Planning document; not executable
+Primary raw-data window: 2016–2025
+
+This file is the working source of truth for feature decisions. A feature being
+listed as a candidate does not mean it will enter the final model. Feature
+groups must improve calibration or decision quality on held-out seasons.
+
+
+SHARED POINT-IN-TIME RULES
+--------------------------
+
+- Use only information available before the decision.
+- Team/player ratings must use previously completed plays or games.
+- Never split plays from the same game across training and validation.
+- Never treat a structurally inapplicable value as zero.
+- Missing pressure observations must not be treated as unpressured plays.
+- Pressure rate denominators must contain eligible pass plays only.
+- Current formation, box count, coverage, and intended play call are not known
+  to the default decision model.
+- All player/team estimates should retain sample size and uncertainty.
+
+
+1. WIN-PROBABILITY MODEL
+------------------------
+
+Version 1 architecture (locked for the next project stage):
+- Four separately trained logistic-regression models: Q1, Q2, Q3, and Q4
+- Route each pre-play state to its quarter model
+- Route overtime to the Q4 model provisionally
+- Include the core situational features, possession-relative pregame spread,
+  and pregame total
+- Train through 2022, use 2023 for development validation, and report 2024
+  and 2025 as separate chronological tests
+
+Current exclusions:
+- Do not add rolling team EPA, prior-five spread performance, or prior-five
+  third-down conversion rate to Version 1; held-out results did not show a
+  stable improvement
+- Do not split Q4 at two minutes or 7:30 in Version 1; those experiments did
+  not improve consistently across seasons
+- Retain full-game XGBoost as a challenger benchmark, not the selected model
+
+Target:
+- 1 if the team currently possessing the ball eventually wins
+- 0 if it loses
+- Ties require an explicit policy before training
+
+Core situational features:
+- Score differential from possession-team perspective
+- Game seconds remaining
+- Half seconds remaining
+- Quarter
+- Overtime/rules state
+- Yard line (yards from opponent end zone)
+- Down
+- Yards to go
+- Goal-to-go indicator
+- Possession-team timeouts remaining
+- Defensive-team timeouts remaining
+- Home-possession indicator
+
+Core market features:
+- Pregame spread from possession-team perspective
+- Pregame total
+
+Team-strength candidates retained for later research:
+- Prior-five possession-team points above spread minus opponent points above
+  spread (experimental; small logistic benefit, XGBoost harm in first test)
+- Possession offense EPA minus opponent defense EPA allowed
+- Opponent offense EPA minus possession defense EPA allowed
+- Rolling offensive success rate
+- Rolling defensive success rate allowed
+- Starting-quarterback strength/availability
+
+Later candidates:
+- Passing and rushing strength separately
+- Scoring strength
+- Explosive-play rates
+- Special-teams strength
+- Rest/travel variables
+- Raw team identity or hierarchical team effect
+
+Do not use:
+- Final score or final margin as a feature
+- Post-play game state
+- Team ratings calculated using the current or future game
+
+
+2. GO-FOR-IT CONVERSION MODEL — STAGE 1
+---------------------------------------
+
+Target:
+- Converted
+- Failed
+
+Core current-situation features:
+- Yards to go
+- Yard line
+- Goal-to-go indicator
+- Fourth-and-inches indicator when reliably parsed
+- Home/away indicator
+
+Core offensive capability features:
+- Rolling pass EPA per play
+- Rolling rush EPA per play
+- Rolling passing success rate
+- Rolling rushing success rate
+- Rolling yards per pass play
+- Rolling yards per rush
+- Rolling short-yardage conversion over expected
+- Rolling short-yardage pass success
+- Rolling short-yardage rush success
+- Pressure rate allowed on eligible pass plays
+- Sack rate allowed
+- Completion percentage
+- CPOE
+
+Core quarterback capability candidates:
+- QB EPA per dropback
+- QB CPOE
+- QB sack rate or pressure-to-sack rate
+- QB scramble EPA and success rate
+- QB short-yardage rushing performance
+- Starting-QB/backup indicator
+- QB sample size and uncertainty
+
+Core defensive capability features:
+- Rolling pass EPA allowed
+- Rolling rush EPA allowed
+- Rolling passing success rate allowed
+- Rolling rushing success rate allowed
+- Rolling yards per pass allowed
+- Rolling yards per rush allowed
+- Rolling short-yardage conversion prevented over expected
+- Rolling short-yardage pass success allowed
+- Rolling short-yardage rush success allowed
+- Pressure rate on eligible pass plays
+- Sack rate
+- Pressure-to-sack rate
+- QB scramble EPA/success allowed
+
+Feature group to test separately:
+- Score differential
+- Game/half clock
+- Timeouts
+
+Reason for separation:
+These may capture forced-versus-discretionary attempt selection rather than
+physical conversion ability.
+
+Later candidates:
+- Shotgun tendency
+- Historical formation tendency
+- Historical defenders-in-box tendency
+- Personnel stability
+- Designed-QB-run classification
+- QB-sneak classification and rating
+- Team or hierarchical offense/defense effects
+
+Do not use in the default pre-call model:
+- Observed play type
+- Current formation
+- Current defenders in the box
+- Current coverage
+- Post-play yards/EPA
+
+
+3. GO-FOR-IT CONDITIONAL OUTCOME MODEL — STAGE 2
+------------------------------------------------
+
+Possible target classes:
+- Failed with loss or no gain
+- Failed with positive gain
+- Short conversion
+- Medium conversion
+- Long conversion
+- Touchdown
+- Defensive penalty/automatic first down
+- Turnover or other rare terminal outcome
+
+Core features:
+- All approved Stage 1 conversion features
+- Yards needed for conversion
+- Distance to goal
+- Goal-to-go
+
+Conditional/scenario feature:
+- Play family, when supplied by the play-selection model or explicitly entered
+  by an analyst
+
+Possible play families:
+- QB sneak
+- Other designed QB run
+- Other designed run
+- Dropback, including sacks and scrambles
+
+Class boundaries remain undecided and must be chosen using sample counts and
+the amount of WP variation they preserve.
+
+
+4. PLAY-FAMILY SELECTION MODEL
+------------------------------
+
+Target:
+- QB sneak
+- Other designed QB run
+- Other run
+- Dropback
+
+Features:
+- Yards to go
+- Yard line
+- Goal-to-go
+- Score differential
+- Clock
+- Timeouts
+- Offense/team identity or partially pooled tendency
+- Coach identity or partially pooled tendency
+- QB identity/mobility
+- Historical play-family rates
+- Shotgun and heavy-formation tendencies
+- Pregame team strength
+
+Purpose:
+- Estimate the play-family mixture conditional on choosing to go
+- Do not use this model to decide whether going is optimal
+
+
+5. FIELD-GOAL OUTCOME MODEL
+---------------------------
+
+Primary target:
+- Made
+- Missed
+
+Possible expanded classes:
+- Made
+- Missed
+- Blocked
+- Returned/other rare outcome
+
+Core features:
+- Continuous kick distance
+- Kicker identity
+- Kicker date-aware ability estimate
+- Kicker sample size and uncertainty
+- Stadium
+- Roof
+- Surface
+- Season/rule era
+
+Kicker rating inputs:
+- Attempts and makes by distance
+- Field goals made over expected
+- Recent and career attempts with time decay
+- Partial pooling toward league average
+
+Later candidates:
+- Elevation
+- Temperature
+- Wind
+- Precipitation
+- Kicker injury/availability
+- Pressure-situation indicator
+
+Weather is not approved until a separate historically complete and timestamped
+source is available.
+
+Score and clock normally belong in the WP valuation after make/miss, not in the
+physical make model. Test pressure effects separately if desired.
+
+
+6. PUNT RESULT-TYPE MODEL
+-------------------------
+
+Possible target classes:
+- Return
+- Fair catch
+- Downed
+- Out of bounds
+- Touchback
+- Blocked
+- Penalty/no-play
+
+Version 1 decision:
+- Use a league-average punt model
+- Do not include punter identity or punter-specific ability
+- Do not include returner identity or returner-specific ability
+
+Core Version 1 features:
+- Yard line
+- Stadium
+- Roof
+- Surface
+- Season/rule era
+
+Later candidates:
+- Punter identity
+- Punter date-aware ability estimate
+- Punter sample size and uncertainty
+- Coverage-team strength
+- Return-team/returner strength when known
+- Score differential
+- Clock
+- Weather from an improved source
+- Returner availability
+- Coach/team punt-style tendency
+
+
+7. PUNT DESTINATION MODEL
+-------------------------
+
+Target options:
+- Opponent starting yard line
+- Net yards
+- Binned destination distribution
+
+Core features:
+- All approved punt result-type features
+- Predicted or observed result class, depending on training stage
+- Starting yard line
+- Distance to opponent end zone
+
+Version 1 uses the league-average conditional destination distribution. Punter,
+coverage-unit, and returner adjustments are deferred until the complete decision
+engine has been evaluated.
+
+Important data task:
+- nflverse end_yard_line is unavailable in the local data
+- Reconstruct the next state using punt result, return yards, touchback rules,
+  penalties, and the next valid possession play
+
+
+8. HISTORICAL ACTION/SELECTION MODEL
+------------------------------------
+
+Target:
+- Go
+- Field goal
+- Punt
+
+Features:
+- Yards to go
+- Yard line
+- Goal-to-go
+- Score differential
+- Game and half clock
+- Quarter
+- Both teams' timeouts
+- Pregame spread/team strength
+- Season
+- Postseason indicator
+- Team/coach identity with partial pooling
+- Prior situation-adjusted coach aggressiveness
+- Forced-versus-discretionary indicator
+- Kicker range and availability
+- Roof/weather if available before the game
+
+Purpose:
+- Describe the historical behavior policy
+- Support preferential-selection analysis and off-policy evaluation
+- Do not feed historical conservatism directly into the optimal action rule
+
+
+9. PLAYER AND TEAM RATING TABLES
+--------------------------------
+
+Shared fields:
+- Entity ID
+- Entity type/position
+- Team
+- Season
+- Week/effective timestamp
+- Rating
+- Eligible sample size
+- Shrunk/partially pooled rating
+- Uncertainty
+- Availability status
+
+Initial player groups:
+- Quarterbacks
+- Kickers
+- Punters
+
+Potential later groups:
+- Returners
+- Offensive-line unit
+- Defensive front
+
+
+10. DECISION/OPTIMIZATION LAYER
+-------------------------------
+
+This is not a predictive model, but it requires these values:
+- Outcome probabilities for go, field goal, and punt
+- Resulting game state for every outcome
+- WP of every resulting game state
+- Expected WP for every action
+- Advantage over the next-best action
+- Break-even conversion probability
+- Uncertainty interval
+- Probability each action is best
+- Sensitivity to uncertain inputs
+
+Output labels:
+- Clear recommendation
+- Lean
+- Toss-up
+
+
+OPEN DECISIONS
+--------------
+
+DEFERRED SCORING TRANSITION REQUIREMENT:
+- Go touchdowns, punt-return touchdowns, and blocked-punt touchdowns cannot be
+  sent directly into the scrimmage-only WP model.
+- For each touchdown branch, subtract the touchdown play's representative
+  snap-to-whistle duration, then model the PAT versus two-point decision and
+  result, including the additional time consumed by that sequence where the
+  game-clock/rules require it.
+- After resolving the try, transition through the shared post-score kickoff
+  assumption (receiving team first-and-10 at its own 30; kickoff clock held at
+  the period start for the initial version) before calling the WP model.
+- Apply end-of-period, game-ending, and untimed-try rules before the kickoff
+  transition. Do not double-count touchdown, try, or kickoff time.
+
+- Exact short-yardage definition: 1–2 yards or 1–3 yards
+- Exact go outcome classes
+- Tie treatment in the WP target
+- Current-season-only versus prior-season partially pooled ratings
+- Minimum samples and shrinkage method for QB/kicker/punter/coach ratings
+- Whether score/clock improves the physical conversion model after selection
+  controls
+- Whether pressure should use 2016 onward directly or include an era adjustment
+- How to identify QB sneaks and designed QB runs reliably
+- Whether market spread is included in the public WP model, a challenger only,
+  or exposed as a replaceable team-strength input

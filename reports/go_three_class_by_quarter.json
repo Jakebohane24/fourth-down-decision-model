@@ -1,0 +1,747 @@
+{
+  "created_at": "2026-08-06T00:14:16.626162+00:00",
+  "status": "development_go_three_class_quarter_split",
+  "features": [
+    "ydstogo",
+    "yardline_100",
+    "goal_to_go",
+    "score_differential",
+    "game_seconds_remaining",
+    "half_seconds_remaining",
+    "qtr",
+    "posteam_timeouts_remaining",
+    "defteam_timeouts_remaining",
+    "home_possession",
+    "possession_spread",
+    "pregame_total"
+  ],
+  "training_rows": {
+    "global": 4436,
+    "q1": 558,
+    "q2": 881,
+    "q3": 726,
+    "q4_and_overtime": 2271
+  },
+  "models": {
+    "global_logistic": {
+      "validation": {
+        "all_plays": {
+          "rows": 824,
+          "multiclass_log_loss": 0.7158917451781707,
+          "multiclass_brier": 0.46466572044004056,
+          "conversion_log_loss": 0.6214691657167889,
+          "conversion_brier": 0.2172971499249901,
+          "class_brier": {
+            "failed": 0.2172971499249901,
+            "converted_non_touchdown": 0.19908137985287888,
+            "touchdown": 0.04828719066217154
+          },
+          "class_rows": {
+            "failed": 391,
+            "converted_non_touchdown": 368,
+            "touchdown": 65
+          }
+        },
+        "by_quarter": {
+          "q1": {
+            "rows": 107,
+            "multiclass_log_loss": 0.7266014917881158,
+            "multiclass_brier": 0.45468961819763914,
+            "conversion_log_loss": 0.5891080639982498,
+            "conversion_brier": 0.20126502128883686,
+            "class_brier": {
+              "failed": 0.20126502128883686,
+              "converted_non_touchdown": 0.19518819817943298,
+              "touchdown": 0.058236398729369324
+            },
+            "class_rows": {
+              "failed": 38,
+              "converted_non_touchdown": 61,
+              "touchdown": 8
+            }
+          },
+          "q2": {
+            "rows": 159,
+            "multiclass_log_loss": 0.7390623658238534,
+            "multiclass_brier": 0.48627887428482036,
+            "conversion_log_loss": 0.6464079239868414,
+            "conversion_brier": 0.2283705629913482,
+            "class_brier": {
+              "failed": 0.22837056299134814,
+              "converted_non_touchdown": 0.2006443984349032,
+              "touchdown": 0.057263912858569035
+            },
+            "class_rows": {
+              "failed": 69,
+              "converted_non_touchdown": 77,
+              "touchdown": 13
+            }
+          },
+          "q3": {
+            "rows": 133,
+            "multiclass_log_loss": 0.7613961620440445,
+            "multiclass_brier": 0.48135364580043605,
+            "conversion_log_loss": 0.6346477107020047,
+            "conversion_brier": 0.22105420666213332,
+            "class_brier": {
+              "failed": 0.22105420666213332,
+              "converted_non_touchdown": 0.2040837011646815,
+              "touchdown": 0.056215737973621255
+            },
+            "class_rows": {
+              "failed": 49,
+              "converted_non_touchdown": 68,
+              "touchdown": 16
+            }
+          },
+          "q4_and_overtime": {
+            "rows": 425,
+            "multiclass_log_loss": 0.6924339714697701,
+            "multiclass_brier": 0.4551053457652158,
+            "conversion_log_loss": 0.6173926913955704,
+            "conversion_brier": 0.21649886317845043,
+            "class_brier": {
+              "failed": 0.2164988631784504,
+              "converted_non_touchdown": 0.19810798054481593,
+              "touchdown": 0.04049850204194942
+            },
+            "class_rows": {
+              "failed": 235,
+              "converted_non_touchdown": 162,
+              "touchdown": 28
+            }
+          }
+        }
+      },
+      "test": {
+        "all_plays": {
+          "rows": 1734,
+          "multiclass_log_loss": 0.7632638400931291,
+          "multiclass_brier": 0.49397946375234825,
+          "conversion_log_loss": 0.6448318480192775,
+          "conversion_brier": 0.22708093294661463,
+          "class_brier": {
+            "failed": 0.22708093294661463,
+            "converted_non_touchdown": 0.20604338637180153,
+            "touchdown": 0.060855144433932105
+          },
+          "class_rows": {
+            "failed": 755,
+            "converted_non_touchdown": 811,
+            "touchdown": 168
+          }
+        },
+        "by_quarter": {
+          "q1": {
+            "rows": 247,
+            "multiclass_log_loss": 0.777373273661648,
+            "multiclass_brier": 0.49050427941500985,
+            "conversion_log_loss": 0.6303628631835795,
+            "conversion_brier": 0.21919182616436383,
+            "class_brier": {
+              "failed": 0.21919182616436383,
+              "converted_non_touchdown": 0.21570958114159078,
+              "touchdown": 0.055602872109055276
+            },
+            "class_rows": {
+              "failed": 85,
+              "converted_non_touchdown": 142,
+              "touchdown": 20
+            }
+          },
+          "q2": {
+            "rows": 367,
+            "multiclass_log_loss": 0.7828984085529708,
+            "multiclass_brier": 0.5103234313998387,
+            "conversion_log_loss": 0.661254854738903,
+            "conversion_brier": 0.23495096359243375,
+            "class_brier": {
+              "failed": 0.23495096359243375,
+              "converted_non_touchdown": 0.20937307471421962,
+              "touchdown": 0.06599939309318531
+            },
+            "class_rows": {
+              "failed": 153,
+              "converted_non_touchdown": 175,
+              "touchdown": 39
+            }
+          },
+          "q3": {
+            "rows": 318,
+            "multiclass_log_loss": 0.7591814469787548,
+            "multiclass_brier": 0.48598130839510656,
+            "conversion_log_loss": 0.6228789275639534,
+            "conversion_brier": 0.21622462919241342,
+            "class_brier": {
+              "failed": 0.21622462919241342,
+              "converted_non_touchdown": 0.20908373207627204,
+              "touchdown": 0.06067294712642106
+            },
+            "class_rows": {
+              "failed": 121,
+              "converted_non_touchdown": 163,
+              "touchdown": 34
+            }
+          },
+          "q4_and_overtime": {
+            "rows": 802,
+            "multiclass_log_loss": 0.7519094548147452,
+            "multiclass_brier": 0.490916109299577,
+            "conversion_log_loss": 0.6504502912501927,
+            "conversion_brier": 0.23019269665390407,
+            "class_brier": {
+              "failed": 0.23019269665390407,
+              "converted_non_touchdown": 0.2004730257829233,
+              "touchdown": 0.060250386862749715
+            },
+            "class_rows": {
+              "failed": 396,
+              "converted_non_touchdown": 331,
+              "touchdown": 75
+            }
+          }
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "all_plays": {
+            "rows": 812,
+            "multiclass_log_loss": 0.7423443157723342,
+            "multiclass_brier": 0.4887988370770438,
+            "conversion_log_loss": 0.6473491252850021,
+            "conversion_brier": 0.2287490558735547,
+            "class_brier": {
+              "failed": 0.2287490558735547,
+              "converted_non_touchdown": 0.20887346803242504,
+              "touchdown": 0.051176313171064094
+            },
+            "class_rows": {
+              "failed": 346,
+              "converted_non_touchdown": 395,
+              "touchdown": 71
+            }
+          },
+          "by_quarter": {
+            "q1": {
+              "rows": 114,
+              "multiclass_log_loss": 0.7460222324187409,
+              "multiclass_brier": 0.4944860381830197,
+              "conversion_log_loss": 0.6475363787056775,
+              "conversion_brier": 0.22687321749296085,
+              "class_brier": {
+                "failed": 0.2268732174929608,
+                "converted_non_touchdown": 0.228405115789434,
+                "touchdown": 0.039207704900624904
+              },
+              "class_rows": {
+                "failed": 40,
+                "converted_non_touchdown": 66,
+                "touchdown": 8
+              }
+            },
+            "q2": {
+              "rows": 177,
+              "multiclass_log_loss": 0.758371208086331,
+              "multiclass_brier": 0.508683864511672,
+              "conversion_log_loss": 0.6735766098091605,
+              "conversion_brier": 0.240859319720555,
+              "class_brier": {
+                "failed": 0.24085931972055502,
+                "converted_non_touchdown": 0.20863551239054293,
+                "touchdown": 0.05918903240057407
+              },
+              "class_rows": {
+                "failed": 72,
+                "converted_non_touchdown": 89,
+                "touchdown": 16
+              }
+            },
+            "q3": {
+              "rows": 148,
+              "multiclass_log_loss": 0.7973736117220108,
+              "multiclass_brier": 0.5160843742787924,
+              "conversion_log_loss": 0.6510661444110541,
+              "conversion_brier": 0.2293936689977271,
+              "class_brier": {
+                "failed": 0.22939366899772706,
+                "converted_non_touchdown": 0.22460148522815326,
+                "touchdown": 0.06208922005291206
+              },
+              "class_rows": {
+                "failed": 55,
+                "converted_non_touchdown": 75,
+                "touchdown": 18
+              }
+            },
+            "q4_and_overtime": {
+              "rows": 373,
+              "multiclass_log_loss": 0.7136075085960732,
+              "multiclass_brier": 0.46826841318269896,
+              "conversion_log_loss": 0.6345844144108599,
+              "conversion_brier": 0.2238352275568248,
+              "class_brier": {
+                "failed": 0.22383522755682483,
+                "converted_non_touchdown": 0.19731217497855164,
+                "touchdown": 0.047121010647322464
+              },
+              "class_rows": {
+                "failed": 179,
+                "converted_non_touchdown": 165,
+                "touchdown": 29
+              }
+            }
+          }
+        },
+        "2025": {
+          "all_plays": {
+            "rows": 922,
+            "multiclass_log_loss": 0.784183364413924,
+            "multiclass_brier": 0.49916009042765275,
+            "conversion_log_loss": 0.642314570753553,
+            "conversion_brier": 0.22541281001967456,
+            "class_brier": {
+              "failed": 0.22541281001967456,
+              "converted_non_touchdown": 0.20321330471117807,
+              "touchdown": 0.07053397569680012
+            },
+            "class_rows": {
+              "failed": 409,
+              "converted_non_touchdown": 416,
+              "touchdown": 97
+            }
+          },
+          "by_quarter": {
+            "q1": {
+              "rows": 133,
+              "multiclass_log_loss": 0.807581748634958,
+              "multiclass_brier": 0.48666763299675425,
+              "conversion_log_loss": 0.6138152241487701,
+              "conversion_brier": 0.21179037764747857,
+              "class_brier": {
+                "failed": 0.21179037764747854,
+                "converted_non_touchdown": 0.20347672617161658,
+                "touchdown": 0.07140052917765914
+              },
+              "class_rows": {
+                "failed": 45,
+                "converted_non_touchdown": 76,
+                "touchdown": 12
+              }
+            },
+            "q2": {
+              "rows": 190,
+              "multiclass_log_loss": 0.8070049093280092,
+              "multiclass_brier": 0.5119348758251442,
+              "conversion_log_loss": 0.6491444470079021,
+              "conversion_brier": 0.22914394979257172,
+              "class_brier": {
+                "failed": 0.2291439497925717,
+                "converted_non_touchdown": 0.21009798609379324,
+                "touchdown": 0.07269293993877923
+              },
+              "class_rows": {
+                "failed": 81,
+                "converted_non_touchdown": 86,
+                "touchdown": 23
+              }
+            },
+            "q3": {
+              "rows": 170,
+              "multiclass_log_loss": 0.7217395826383224,
+              "multiclass_brier": 0.4564696293210083,
+              "conversion_log_loss": 0.5952454599032901,
+              "conversion_brier": 0.20331430045878557,
+              "class_brier": {
+                "failed": 0.20331430045878557,
+                "converted_non_touchdown": 0.19387083141230413,
+                "touchdown": 0.05928449744991858
+              },
+              "class_rows": {
+                "failed": 66,
+                "converted_non_touchdown": 88,
+                "touchdown": 16
+              }
+            },
+            "q4_and_overtime": {
+              "rows": 429,
+              "multiclass_log_loss": 0.7912412562524174,
+              "multiclass_brier": 0.5141727522284826,
+              "conversion_log_loss": 0.666742766674718,
+              "conversion_brier": 0.2367211041333799,
+              "class_brier": {
+                "failed": 0.23672110413337988,
+                "converted_non_touchdown": 0.20371886492388702,
+                "touchdown": 0.07373278317121561
+              },
+              "class_rows": {
+                "failed": 217,
+                "converted_non_touchdown": 166,
+                "touchdown": 46
+              }
+            }
+          }
+        }
+      }
+    },
+    "quarter_routed_logistic": {
+      "validation": {
+        "all_plays": {
+          "rows": 824,
+          "multiclass_log_loss": 0.722988649555713,
+          "multiclass_brier": 0.46862692774865206,
+          "conversion_log_loss": 0.6237555830593058,
+          "conversion_brier": 0.21862040742038305,
+          "class_brier": {
+            "failed": 0.21862040742038302,
+            "converted_non_touchdown": 0.20065965693609158,
+            "touchdown": 0.049346863392177434
+          },
+          "class_rows": {
+            "failed": 391,
+            "converted_non_touchdown": 368,
+            "touchdown": 65
+          }
+        },
+        "by_quarter": {
+          "q1": {
+            "rows": 107,
+            "multiclass_log_loss": 0.7426538354244647,
+            "multiclass_brier": 0.4611610054485278,
+            "conversion_log_loss": 0.5857088126875303,
+            "conversion_brier": 0.20098056544611473,
+            "class_brier": {
+              "failed": 0.20098056544611473,
+              "converted_non_touchdown": 0.19850563144233122,
+              "touchdown": 0.061674808560081694
+            },
+            "class_rows": {
+              "failed": 38,
+              "converted_non_touchdown": 61,
+              "touchdown": 8
+            }
+          },
+          "q2": {
+            "rows": 159,
+            "multiclass_log_loss": 0.7520864235745687,
+            "multiclass_brier": 0.4938440931798699,
+            "conversion_log_loss": 0.6578578600262036,
+            "conversion_brier": 0.23348585762552707,
+            "class_brier": {
+              "failed": 0.23348585762552707,
+              "converted_non_touchdown": 0.20062026093929514,
+              "touchdown": 0.05973797461504763
+            },
+            "class_rows": {
+              "failed": 69,
+              "converted_non_touchdown": 77,
+              "touchdown": 13
+            }
+          },
+          "q3": {
+            "rows": 133,
+            "multiclass_log_loss": 0.7660519178388082,
+            "multiclass_brier": 0.4818573089640401,
+            "conversion_log_loss": 0.6353492563483802,
+            "conversion_brier": 0.22131256049387762,
+            "class_brier": {
+              "failed": 0.22131256049387768,
+              "converted_non_touchdown": 0.20266935372760905,
+              "touchdown": 0.05787539474255333
+            },
+            "class_rows": {
+              "failed": 49,
+              "converted_non_touchdown": 68,
+              "touchdown": 16
+            }
+          },
+          "q4_and_overtime": {
+            "rows": 425,
+            "multiclass_log_loss": 0.6959689577852146,
+            "multiclass_brier": 0.4581971318392064,
+            "conversion_log_loss": 0.6184495731819651,
+            "conversion_brier": 0.2172425542556468,
+            "class_brier": {
+              "failed": 0.2172425542556468,
+              "converted_non_touchdown": 0.20064272479363662,
+              "touchdown": 0.040311852789922914
+            },
+            "class_rows": {
+              "failed": 235,
+              "converted_non_touchdown": 162,
+              "touchdown": 28
+            }
+          }
+        }
+      },
+      "test": {
+        "all_plays": {
+          "rows": 1734,
+          "multiclass_log_loss": 0.7713346639917797,
+          "multiclass_brier": 0.4968490642517774,
+          "conversion_log_loss": 0.6469076550497656,
+          "conversion_brier": 0.22809145916363396,
+          "class_brier": {
+            "failed": 0.22809145916363396,
+            "converted_non_touchdown": 0.20602718712013562,
+            "touchdown": 0.06273041796800771
+          },
+          "class_rows": {
+            "failed": 755,
+            "converted_non_touchdown": 811,
+            "touchdown": 168
+          }
+        },
+        "by_quarter": {
+          "q1": {
+            "rows": 247,
+            "multiclass_log_loss": 0.7749474487257731,
+            "multiclass_brier": 0.4866954982281563,
+            "conversion_log_loss": 0.6276894999702315,
+            "conversion_brier": 0.21779179119455905,
+            "class_brier": {
+              "failed": 0.2177917911945591,
+              "converted_non_touchdown": 0.21333931944082066,
+              "touchdown": 0.05556438759277648
+            },
+            "class_rows": {
+              "failed": 85,
+              "converted_non_touchdown": 142,
+              "touchdown": 20
+            }
+          },
+          "q2": {
+            "rows": 367,
+            "multiclass_log_loss": 0.808071980459866,
+            "multiclass_brier": 0.5177463735162205,
+            "conversion_log_loss": 0.6653025659916821,
+            "conversion_brier": 0.23667133073429406,
+            "class_brier": {
+              "failed": 0.23667133073429408,
+              "converted_non_touchdown": 0.20965883287383125,
+              "touchdown": 0.07141620990809518
+            },
+            "class_rows": {
+              "failed": 153,
+              "converted_non_touchdown": 175,
+              "touchdown": 39
+            }
+          },
+          "q3": {
+            "rows": 318,
+            "multiclass_log_loss": 0.7561700559259228,
+            "multiclass_brier": 0.47949884964921907,
+            "conversion_log_loss": 0.6150306393804548,
+            "conversion_brier": 0.21242340889441538,
+            "class_brier": {
+              "failed": 0.21242340889441538,
+              "converted_non_touchdown": 0.2065612382865016,
+              "touchdown": 0.060514202468302046
+            },
+            "class_rows": {
+              "failed": 121,
+              "converted_non_touchdown": 163,
+              "touchdown": 34
+            }
+          },
+          "q4_and_overtime": {
+            "rows": 802,
+            "multiclass_log_loss": 0.759900742805609,
+            "multiclass_brier": 0.49741174767346563,
+            "conversion_log_loss": 0.6569257268721732,
+            "conversion_brier": 0.23347763047510675,
+            "class_brier": {
+              "failed": 0.23347763047510675,
+              "converted_non_touchdown": 0.20200432066582708,
+              "touchdown": 0.0619297965325318
+            },
+            "class_rows": {
+              "failed": 396,
+              "converted_non_touchdown": 331,
+              "touchdown": 75
+            }
+          }
+        }
+      },
+      "test_by_season": {
+        "2024": {
+          "all_plays": {
+            "rows": 812,
+            "multiclass_log_loss": 0.7505933091973708,
+            "multiclass_brier": 0.48986417059896886,
+            "conversion_log_loss": 0.6455749413673905,
+            "conversion_brier": 0.2279591388125627,
+            "class_brier": {
+              "failed": 0.2279591388125627,
+              "converted_non_touchdown": 0.20797236737877758,
+              "touchdown": 0.05393266440762854
+            },
+            "class_rows": {
+              "failed": 346,
+              "converted_non_touchdown": 395,
+              "touchdown": 71
+            }
+          },
+          "by_quarter": {
+            "q1": {
+              "rows": 114,
+              "multiclass_log_loss": 0.7315578175243993,
+              "multiclass_brier": 0.4712385114870432,
+              "conversion_log_loss": 0.6228047340747337,
+              "conversion_brier": 0.21556758431012885,
+              "class_brier": {
+                "failed": 0.21556758431012885,
+                "converted_non_touchdown": 0.2143631538573984,
+                "touchdown": 0.04130777331951595
+              },
+              "class_rows": {
+                "failed": 40,
+                "converted_non_touchdown": 66,
+                "touchdown": 8
+              }
+            },
+            "q2": {
+              "rows": 177,
+              "multiclass_log_loss": 0.7765282639793383,
+              "multiclass_brier": 0.5087475689373396,
+              "conversion_log_loss": 0.6657780781238216,
+              "conversion_brier": 0.2369204355101958,
+              "class_brier": {
+                "failed": 0.2369204355101958,
+                "converted_non_touchdown": 0.2068702716163102,
+                "touchdown": 0.06495686181083354
+              },
+              "class_rows": {
+                "failed": 72,
+                "converted_non_touchdown": 89,
+                "touchdown": 16
+              }
+            },
+            "q3": {
+              "rows": 148,
+              "multiclass_log_loss": 0.7946454321125203,
+              "multiclass_brier": 0.5123220586980647,
+              "conversion_log_loss": 0.6439558091907177,
+              "conversion_brier": 0.2256511895264208,
+              "class_brier": {
+                "failed": 0.22565118952642085,
+                "converted_non_touchdown": 0.22338405929822966,
+                "touchdown": 0.06328680987341426
+              },
+              "class_rows": {
+                "failed": 55,
+                "converted_non_touchdown": 75,
+                "touchdown": 18
+              }
+            },
+            "q4_and_overtime": {
+              "rows": 373,
+              "multiclass_log_loss": 0.7283913722213123,
+              "multiclass_brier": 0.47872361499065363,
+              "conversion_log_loss": 0.6441595045994224,
+              "conversion_brier": 0.2286034560003979,
+              "class_brier": {
+                "failed": 0.2286034560003979,
+                "converted_non_touchdown": 0.2007608910998436,
+                "touchdown": 0.0493592678904121
+              },
+              "class_rows": {
+                "failed": 179,
+                "converted_non_touchdown": 165,
+                "touchdown": 29
+              }
+            }
+          }
+        },
+        "2025": {
+          "all_plays": {
+            "rows": 922,
+            "multiclass_log_loss": 0.7920760187861888,
+            "multiclass_brier": 0.5038339579045857,
+            "conversion_log_loss": 0.6482403687321409,
+            "conversion_brier": 0.22822377951470527,
+            "class_brier": {
+              "failed": 0.22822377951470524,
+              "converted_non_touchdown": 0.20408200686149366,
+              "touchdown": 0.07152817152838688
+            },
+            "class_rows": {
+              "failed": 409,
+              "converted_non_touchdown": 416,
+              "touchdown": 97
+            }
+          },
+          "by_quarter": {
+            "q1": {
+              "rows": 133,
+              "multiclass_log_loss": 0.816755775858908,
+              "multiclass_brier": 0.5015891661454007,
+              "conversion_log_loss": 0.6323962440672241,
+              "conversion_brier": 0.21993493845028145,
+              "class_brier": {
+                "failed": 0.2199349384502814,
+                "converted_non_touchdown": 0.21235279793710504,
+                "touchdown": 0.06930142975801436
+              },
+              "class_rows": {
+                "failed": 45,
+                "converted_non_touchdown": 76,
+                "touchdown": 12
+              }
+            },
+            "q2": {
+              "rows": 190,
+              "multiclass_log_loss": 0.8390746473488044,
+              "multiclass_brier": 0.5265908272422081,
+              "conversion_log_loss": 0.66483521002101,
+              "conversion_brier": 0.23642649869643032,
+              "class_brier": {
+                "failed": 0.23642649869643032,
+                "converted_non_touchdown": 0.21239956368846724,
+                "touchdown": 0.0777647648573105
+              },
+              "class_rows": {
+                "failed": 81,
+                "converted_non_touchdown": 86,
+                "touchdown": 23
+              }
+            },
+            "q3": {
+              "rows": 170,
+              "multiclass_log_loss": 0.7184505439446058,
+              "multiclass_brier": 0.44732046571402884,
+              "conversion_log_loss": 0.5866737161387294,
+              "conversion_brier": 0.1994554933212087,
+              "class_brier": {
+                "failed": 0.1994554933212087,
+                "converted_non_touchdown": 0.19006890834451484,
+                "touchdown": 0.05779606404830529
+              },
+              "class_rows": {
+                "failed": 66,
+                "converted_non_touchdown": 88,
+                "touchdown": 16
+              }
+            },
+            "q4_and_overtime": {
+              "rows": 429,
+              "multiclass_log_loss": 0.7922573311672578,
+              "multiclass_brier": 0.5166023632031516,
+              "conversion_log_loss": 0.6700352048259655,
+              "conversion_brier": 0.23848286079727674,
+              "class_brier": {
+                "failed": 0.23848286079727674,
+                "converted_non_touchdown": 0.2032811833221469,
+                "touchdown": 0.07483831908372783
+              },
+              "class_rows": {
+                "failed": 217,
+                "converted_non_touchdown": 166,
+                "touchdown": 46
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "created_at": "2026-08-07T01:07:24.472211+00:00",
+  "status": "development_non_touchdown_conversion_runoff",
+  "target_definition": "Game-clock reduction from whistle to next scrimmage snap after a non-touchdown fourth-down conversion, excluding intervals with a timeout. Failed attempts have zero runoff by rule.",
+  "features": [
+    "ydstogo",
+    "yardline_100",
+    "goal_to_go",
+    "score_differential",
+    "game_seconds_remaining",
+    "half_seconds_remaining",
+    "qtr",
+    "posteam_timeouts_remaining",
+    "defteam_timeouts_remaining",
+    "home_possession",
+    "possession_spread",
+    "pregame_total",
+    "yardage_chunk_loss_5plus",
+    "yardage_chunk_loss_1_4",
+    "yardage_chunk_zero_gain",
+    "yardage_chunk_positive_one_yard_short",
+    "yardage_chunk_positive_2_3_yards_short",
+    "yardage_chunk_positive_4plus_yards_short",
+    "yardage_chunk_beyond_0_3",
+    "yardage_chunk_beyond_4_7",
+    "yardage_chunk_beyond_8_14",
+    "yardage_chunk_beyond_15plus",
+    "yardage_chunk_touchdown",
+    "duration_chunk_seconds_1_3",
+    "duration_chunk_seconds_4_5",
+    "duration_chunk_seconds_6_7",
+    "duration_chunk_seconds_8_plus"
+  ],
+  "runoff_classes": [
+    "runoff_0_3",
+    "runoff_4_15",
+    "runoff_16_30",
+    "runoff_31_plus"
+  ],
+  "partition_rows": {
+    "train": 559,
+    "validation": 316,
+    "test": 318
+  },
+  "models": {
+    "logistic": {
+      "validation": {
+        "rows": 316,
+        "multiclass_log_loss": 0.7500117428432824,
+        "multiclass_brier": 0.4441570946214585,
+        "class_rows": {
+          "runoff_0_3": 22,
+          "runoff_4_15": 15,
+          "runoff_16_30": 86,
+          "runoff_31_plus": 193
+        }
+      },
+      "test": {
+        "rows": 318,
+        "multiclass_log_loss": 0.8907349862903008,
+        "multiclass_brier": 0.47191218448549827,
+        "class_rows": {
+          "runoff_0_3": 25,
+          "runoff_4_15": 26,
+          "runoff_16_30": 72,
+          "runoff_31_plus": 195
+        }
+      }
+    },
+    "xgboost": {
+      "validation": {
+        "rows": 316,
+        "multiclass_log_loss": 0.7597142146813659,
+        "multiclass_brier": 0.44193454563778145,
+        "class_rows": {
+          "runoff_0_3": 22,
+          "runoff_4_15": 15,
+          "runoff_16_30": 86,
+          "runoff_31_plus": 193
+        }
+      },
+      "test": {
+        "rows": 318,
+        "multiclass_log_loss": 0.8354081823764118,
+        "multiclass_brier": 0.455554453109402,
+        "class_rows": {
+          "runoff_0_3": 25,
+          "runoff_4_15": 26,
+          "runoff_16_30": 72,
+          "runoff_31_plus": 195
+        }
+      }
+    },
+    "catboost": {
+      "validation": {
+        "rows": 316,
+        "multiclass_log_loss": 0.7074040254712076,
+        "multiclass_brier": 0.41479321726504814,
+        "class_rows": {
+          "runoff_0_3": 22,
+          "runoff_4_15": 15,
+          "runoff_16_30": 86,
+          "runoff_31_plus": 193
+        }
+      },
+      "test": {
+        "rows": 318,
+        "multiclass_log_loss": 0.8112894122703326,
+        "multiclass_brier": 0.44448259681619096,
+        "class_rows": {
+          "runoff_0_3": 25,
+          "runoff_4_15": 26,
+          "runoff_16_30": 72,
+          "runoff_31_plus": 195
+        }
+      }
+    }
+  }
+}

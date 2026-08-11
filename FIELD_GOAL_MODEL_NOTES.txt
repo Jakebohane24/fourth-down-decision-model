@@ -1,0 +1,359 @@
+FIELD-GOAL OUTCOME MODEL — DESIGN NOTES
+=======================================
+
+Status: Planning document; not executable
+Primary raw-data window: 2016–2025
+
+
+PURPOSE
+-------
+
+Estimate the probability distribution of the immediate outcomes from attempting
+a field goal. The decision engine will convert those outcomes into resulting
+game states and ask the win-probability model to value them.
+
+Version 1 should answer:
+
+    Given the kick distance and everything known about the kicker before this
+    attempt, what is the probability that the field goal is made?
+
+
+CORE MODELING PRINCIPLE
+-----------------------
+
+A kicker does not have one universal field-goal percentage. The foundation is
+a league-average make-probability function with kick distance as its primary
+input:
+
+    P(make) = f(kick distance)
+
+The curve should be smooth. Fixed distance brackets can be reported for human
+interpretation, but they should not be the primary model because they create
+artificial jumps between, for example, 49 and 50 yards.
+
+A logistic generalized additive model (GAM) is the leading Version 1 candidate:
+
+    logit(P(make)) = f(distance)
+
+
+KICKER-SPECIFIC ADJUSTMENT
+--------------------------
+
+Each kicker should be evaluated relative to the difficulty of his historical
+attempts, not by raw career percentage.
+
+For every earlier kick:
+
+    expected make probability = league distance curve at that distance
+    actual outcome             = 1 for make, 0 for miss
+
+A descriptive field-goals-over-expected total is:
+
+    FGOE = sum(actual outcome - expected probability)
+
+Example:
+
+    Expected makes based on attempt distances: 18.2
+    Actual makes:                            21.0
+    Field goals over expected:               +2.8
+
+The player adjustment should shift the league curve on the log-odds scale:
+
+    logit(P_kicker(make at distance d))
+        = f(d) + kicker_adjustment
+
+This preserves probabilities between zero and one and avoids adding the same
+percentage-point adjustment at every distance.
+
+
+CURRENT-ERA PRIOR CENTER
+------------------------
+
+Use the 2025 league-wide log-odds adjustment as the prior mean for current
+kicker ability. The underlying distance shape can use the larger historical
+sample, but its intercept is shifted to match 2025 league kicking:
+
+    current league probability(d)
+        = sigmoid(logit(historical league probability(d))
+                  + weight(d) * alpha_2025)
+
+Use the full era adjustment through 50 yards. From 51 through 57 yards, use:
+
+    weight(d) = (60 - d) / 10
+
+Thus the adjustment retains 50 percent of its effect at 55 yards and 30
+percent at 57 yards. Kicks beyond 57 use the separately specified tail.
+
+For a new kicker, the kicker-specific deviation from alpha_2025 is zero. A
+kicker with history receives a partially pooled deviation above or below that
+current league center. This retains a stable distance curve without treating
+older league accuracy as the present-day prior.
+
+The working kicker model uses two ability adjustments: a general adjustment
+and a long-distance extra adjustment. The long adjustment blends smoothly from
+zero at 45 yards to full strength at 50 yards and remains active through the
+57-70 tail. Attempts of 57+ inform the long adjustment. A tested third 60+
+adjustment improved holdout scores only marginally and produced unstable,
+occasionally non-monotone curves, so it is not part of the working model.
+
+
+PARTIAL POOLING
+---------------
+
+Kicker adjustments must be shrunk toward the league-average adjustment of zero.
+The amount of shrinkage depends on the amount and quality of prior evidence.
+
+Conceptually:
+
+    No attempts       -> league curve with high uncertainty
+    Small sample      -> mostly league curve
+    Moderate sample   -> meaningful player adjustment
+    Large sample      -> mostly player-specific evidence
+
+A hierarchical Bayesian logistic model is the preferred eventual formulation:
+
+    kicker_adjustment_k ~ Normal(0, kicker_population_variance)
+
+The model should estimate or chronologically validate prior strength rather
+than selecting an arbitrarily overwhelming prior.
+
+Every kicker estimate should retain:
+
+- Posterior/shrunk adjustment
+- Relevant attempt count
+- Effective sample size
+- Uncertainty interval
+- Timestamp or week through which the estimate is valid
+
+
+POINT-IN-TIME REQUIREMENT
+-------------------------
+
+Only data available before the current attempt may be used.
+
+For a historical Week 10 attempt:
+
+- The kicker adjustment may use attempts through Week 9.
+- It must not use the current attempt.
+- It must not use later attempts from the game, season, or career.
+- The league curve used during honest evaluation must not learn from the
+  evaluated attempt or future seasons.
+
+Historical ratings should be generated sequentially:
+
+    Attempt 1 -> population prior only
+    Attempt 2 -> prior plus Attempt 1
+    Attempt 3 -> prior plus Attempts 1–2
+
+Cross-fitting or earlier-season fitting will be needed when producing expected
+probabilities used to measure performance over expected.
+
+
+VERSION 1 FEATURES
+------------------
+
+Approved core feature:
+
+- Continuous kick distance
+
+Approved player information:
+
+- Kicker identity
+- Point-in-time, partially pooled kicker adjustment
+- Kicker effective sample size
+- Kicker uncertainty
+
+Available contextual candidates, initially used only if a simple experiment is
+needed:
+
+- Stadium
+- Roof
+- Surface
+- Season/rules era
+
+Do not include initially:
+
+- Weather
+- Pressure/clutch indicators
+- Kicker-by-distance interaction curves
+- Injury adjustments
+- Complex stadium-specific kicker effects
+- Raw career field-goal percentage as the principal ability feature
+- Score or clock in the physical make model
+
+Score and clock belong in the resulting-state and win-probability calculation.
+A clutch/pressure effect may be tested later as a separate hypothesis.
+
+
+NFLVERSE AVAILABILITY
+---------------------
+
+The local nflverse data has complete coverage from 2015 onward for:
+
+- Field-goal attempt indicator
+- Kick distance
+- Field-goal result
+- Kicker identity
+- Stadium
+- Roof
+- Surface
+
+The project currently plans to use 2016–2025 as its primary raw-data window.
+
+Temperature and wind are not consistently complete. Even among outdoor games,
+coverage drops substantially in 2022 and 2023. Weather is not approved until a
+separate, historically complete, timestamped source is created.
+
+
+OUTCOME CLASSES
+---------------
+
+Version 1:
+
+- Made
+- Not made
+
+The field-goal result should eventually distinguish:
+
+- Made
+- Missed
+- Blocked
+- Rare return/other terminal outcome
+
+Blocks are sparse. Version 1 can use a simple league-average block probability
+or include blocks with misses, provided the state-transition consequences are
+handled and the limitation is documented.
+
+Blocked-field-goal V1 uses a fixed 1.8 percent block probability and deliberately
+models every block as a defensive recovery. Defensive return touchdowns and
+kicking-team recoveries were observed historically but are excluded as separate
+branches in this simplified version.
+
+Defensive recovery is split by field-position gain from the original line of
+scrimmage. Conditional probabilities and representative gains are:
+nonpositive 7/147 (-3 yards), 1-10 95/147 (8), 11-20 19/147 (15), 21-40
+19/147 (29), and 41+ 7/147 (58). Resulting yard lines are clipped to the field.
+End-of-period outcomes are resolved by the clock transition rather than treated
+as a separate physical block class.
+
+FIELD-GOAL PLAY DURATION
+------------------------
+
+Game-clock duration is reconstructed as the snap clock minus the next valid
+football event's clock. For made kicks the next event must include the kickoff;
+otherwise kickoff duration is accidentally included. The 2016-2025 audit has
+10,621 usable field goals.
+
+V1 representative snap-to-dead-ball durations are:
+
+- Made below 50 yards: 4 seconds
+- Made from 50+ yards: 5 seconds
+- Missed: 5 seconds
+- Block, nonpositive defensive gain: 5 seconds
+- Block, defensive gain 1-10: 6 seconds
+- Block, defensive gain 11-20: 7 seconds
+- Block, defensive gain 21-40: 10 seconds
+- Block, defensive gain 41+: 11 seconds
+
+At a period boundary, consumed time is capped at the available seconds and the
+shared period-transition logic determines the following state.
+
+
+CONNECTION TO THE DECISION ENGINE
+---------------------------------
+
+The field-goal model supplies outcome probabilities. The state-transition and
+WP layers supply their value:
+
+    Expected WP(FG)
+        = P(make)   * WP(state after make and kickoff)
+        + P(miss)  * WP(state after miss)
+        + P(block) * expected WP distribution after block
+
+The state-transition engine must account for:
+
+- Three points after a make
+- Kickoff and expected opponent starting field position after a make
+- Possession and spot rules after a miss
+- Clock runoff
+- Blocks and returns when modeled
+- Rule changes by season where applicable
+
+
+ANALYST OVERRIDES
+-----------------
+
+The website should distinguish public estimates from analyst assumptions.
+
+Possible simple input:
+
+- Maximum comfortable distance
+
+Preferred advanced input:
+
+- Analyst-estimated make probability at the current distance
+
+Example display:
+
+    Public model estimate:             64%
+    Public estimate uncertainty:       56%–71%
+    Analyst scenario estimate:         72%
+    Break-even make probability:       68%
+
+The public and analyst scenarios should be shown separately. An analyst value
+should not be silently blended with the public model unless the interface also
+defines an explicit confidence weight.
+
+
+EVALUATION
+----------
+
+Evaluate on complete games and future seasons excluded from training.
+
+Primary metrics:
+
+- Binary log loss
+- Brier score
+- Calibration intercept and slope
+- Reliability plots
+- Calibration by kick distance
+- Calibration by kicker sample-size tier
+- Calibration by season
+
+Important comparisons:
+
+1. League distance curve only
+2. League curve plus partially pooled kicker adjustment
+3. Fixed range brackets as a simple benchmark
+4. 2016–2025 training window versus later-era sensitivity tests
+
+The kicker-specific model should be retained only if it improves future-season
+probability quality over the league distance curve.
+
+
+DEVELOPMENT ORDER
+-----------------
+
+1. Clean and validate field-goal attempt records.
+2. Fit the league-average distance curve.
+3. Evaluate its future-season calibration.
+4. Generate point-in-time kicker performance-over-expected histories.
+5. Add Bayesian/hierarchical kicker adjustments.
+6. Evaluate whether player effects improve future seasons.
+7. Connect make/miss outcomes to the state-transition and WP models.
+8. Add uncertainty propagation.
+9. Only then test venue, weather, pressure, or distance-varying player effects.
+
+
+OPEN DECISIONS
+--------------
+
+- Exact smooth curve family and spline complexity
+- Prior distribution and strength for kicker adjustments
+- Whether prior seasons receive time-decay weights
+- Handling kickers with college data but no NFL attempts
+- Whether blocks are separate in Version 1
+- Exact post-make kickoff state distribution
+- How to handle end-of-half attempts where kickoff is impossible
+- Whether stadium, roof, and surface improve future-season calibration
+- How the simple comfortable-range input changes the probability curve
