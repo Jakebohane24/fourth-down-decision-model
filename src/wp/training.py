@@ -11,7 +11,6 @@ from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from xgboost import XGBClassifier
 
 from src.wp.data import WP_FEATURES
 
@@ -71,7 +70,9 @@ def make_logistic_baseline(
     )
 
 
-def make_xgboost_baseline(*, random_state: int = 24) -> XGBClassifier:
+def make_xgboost_baseline(*, random_state: int = 24):
+    from xgboost import XGBClassifier
+
     return XGBClassifier(
         objective="binary:logistic",
         eval_metric="logloss",

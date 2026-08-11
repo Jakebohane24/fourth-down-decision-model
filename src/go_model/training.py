@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from catboost import CatBoostClassifier
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from xgboost import XGBClassifier
 
 from src.go_model.data import CONVERTED_CLASSES, GO_FEATURES, OUTCOME_CLASSES
 from src.wp.training import SeasonSplit, split_frame
@@ -173,6 +171,8 @@ class EncodedBoostedClassifier:
         encoded = pd.Series(target).map(positions).to_numpy()
         class_count = len(self.classes_)
         if self.family == "xgboost":
+            from xgboost import XGBClassifier
+
             objective = "binary:logistic" if class_count == 2 else "multi:softprob"
             self.model = XGBClassifier(
                 objective=objective,
@@ -190,6 +190,8 @@ class EncodedBoostedClassifier:
                 n_jobs=-1,
             )
         elif self.family == "catboost":
+            from catboost import CatBoostClassifier
+
             self.model = CatBoostClassifier(
                 loss_function="Logloss" if class_count == 2 else "MultiClass",
                 iterations=500,
