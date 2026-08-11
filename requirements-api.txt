@@ -1,6 +1,9 @@
 -r requirements.txt
-joblib>=1.4,<2
-numpy>=2.0,<3
-pandas>=2.2,<3
-scikit-learn>=1.6,<2
-catboost>=1.2,<2
+# Production artifacts are Python pickles and must be loaded with the same
+# numerical-library versions used during training.
+joblib==1.4.2
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.15.3
+catboost==1.2.10
