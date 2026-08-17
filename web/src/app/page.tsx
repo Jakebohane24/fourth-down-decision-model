@@ -102,6 +102,36 @@ async function evaluate(s: Scenario, runoffMode: RunoffMode = "long"): Promise<D
   return response.json();
 }
 
+const calculationMessages = [
+  "Building go-for-it outcome probabilities",
+  "Adjusting field-goal odds for kicker history",
+  "Estimating punt landing outcomes",
+  "Applying clock, score, and possession rules",
+  "Evaluating the resulting game states",
+  "Comparing the expected value of each decision",
+];
+
+function CalculationLoader() {
+  const [messageIndex, setMessageIndex] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(
+      () => setMessageIndex(index => (index+1)%calculationMessages.length),
+      1900,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+  return <div className="calculation-loading-screen" role="status" aria-live="polite" aria-label="Calculating fourth-down decision">
+    <div className="calculation-loader">
+      <div className="calculation-spinner"><i /><i /><i /></div>
+      <span className="kicker">Running the model</span>
+      <h2>Calculating the decision</h2>
+      <p key={messageIndex}>{calculationMessages[messageIndex]}</p>
+      <div className="calculation-progress" aria-hidden="true"><i /></div>
+      <small>The first calculation may take longer while the server starts.</small>
+    </div>
+  </div>;
+}
+
 function RunoffSelector({ value, onChange, disabled = false, hasTimeout = true }: { value: RunoffMode; onChange: (mode: RunoffMode) => void; disabled?: boolean; hasTimeout?: boolean }) {
   return <div className="runoff-selector"><span>After a conversion</span>{([
     ["long", "Long runoff · 35s"], ["short", "Short runoff · 15s"], ["stopped", "Clock stopped · 0s"], ["timeout", "Timeout · 1s"],
@@ -263,6 +293,7 @@ function GuessGame() {
         </div>}
       </>}
       {error && <p className="error">{error}</p>}
+      {loading && guess && scenario && <CalculationLoader />}
     </div>
     <div className="game-sidebar">
       <aside className="panel explainer"><span className="kicker">How to play</span><h3>Choose before you reveal</h3><p>You are guessing the model’s best option. Q2 maximizes expected halftime margin; every other quarter maximizes win probability—not what the historical coach selected and not what happened afterward.</p><p>Every situation comes from a real NFL fourth down between 2018 and 2025.</p></aside>
@@ -350,7 +381,7 @@ function Explorer() {
         </div>
         {error && <p className="error">{error}</p>}
       </form>
-    {selected && <div id="selected-play" className="panel inspection"><GameField scenario={selected} /><p className="description">{selected.desc}</p>{!isGoalToGo(selected) && <RunoffSelector value={runoffMode} onChange={changeRunoffMode} disabled={loading} hasTimeout={selected.possession_timeouts > 0} />}{decision ? <><div className="model-call">Model recommendation <strong>{labels[decision.recommendation]}</strong></div><p className="hover-hint">Hover or focus on an option to inspect its outcome branches.</p><ResultBars decision={decision} detailed /></> : <div className="empty-state small">Evaluating…</div>}</div>}
+    {selected && <div id="selected-play" className="panel inspection"><GameField scenario={selected} /><p className="description">{selected.desc}</p>{!isGoalToGo(selected) && <RunoffSelector value={runoffMode} onChange={changeRunoffMode} disabled={loading} hasTimeout={selected.possession_timeouts > 0} />}{decision ? <><div className="model-call">Model recommendation <strong>{labels[decision.recommendation]}</strong></div><p className="hover-hint">Hover or focus on an option to inspect its outcome branches.</p><ResultBars decision={decision} detailed /></> : <div className="empty-state small">Evaluating…</div>}{loading && <CalculationLoader />}</div>}
     <div className="panel plays">
       <div className="panel-head"><div><span className="kicker">Results</span><h2>{page ? `${page.total.toLocaleString()}${page.total_is_exact ? "" : "+"} matching plays` : "Build a search"}</h2></div></div>
       {!page ? <div className="empty-state">Choose filters to explore matching historical decisions.</div> : <>
@@ -449,6 +480,7 @@ function ScenarioBuilder() {
         <GameField scenario={scenario} />
         {decision ? <><div className="model-call">Model recommendation <strong>{labels[decision.recommendation]}</strong></div><p className="hover-hint">Hover or focus on an option to inspect its outcome branches.</p><ResultBars decision={decision} detailed /></> : <div className="empty-state small">Evaluating…</div>}
       </>}
+      {loading && scenario && <CalculationLoader />}
     </div>
   </section>;
 }
