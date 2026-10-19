@@ -123,8 +123,8 @@ function CalculationLoader() {
   return <div className="calculation-loading-screen" role="status" aria-live="polite" aria-label="Calculating fourth-down decision">
     <div className="calculation-loader">
       <div className="calculation-spinner" aria-hidden="true" />
-      <span className="kicker">Running the model</span>
-      <h2>Calculating the decision</h2>
+      <span className="kicker">Model evaluation</span>
+      <h2>Evaluating the decision</h2>
       <p key={messageIndex}>{calculationMessages[messageIndex]}</p>
       <div className="calculation-progress" aria-hidden="true"><i /></div>
       <small>The first calculation may take longer while the server starts.</small>
@@ -267,35 +267,26 @@ function GuessGame() {
     } catch (e) { setError(e instanceof Error ? e.message : "Evaluation failed."); }
     finally { setLoading(false); }
   }
-  async function changeGameRunoffMode(mode: RunoffMode) {
-    setRunoffMode(mode);
-    if (!scenario || !guess) return;
-    setLoading(true); setError("");
-    try { setDecision(await evaluate(scenario, mode)); }
-    catch { setError("Could not reevaluate this situation."); }
-    finally { setLoading(false); }
-  }
+  const scorePercent = score.total ? Math.round((score.right / score.total) * 100) : 0;
   return <section className="mode-layout">
     <div className="panel game-panel">
-      <div className="panel-head"><div><span className="kicker">Decision game</span><h2>What should they do?</h2></div><div className="score">{score.right}<small> / {score.total}</small></div></div>
+      <div className="panel-head"><div><span className="kicker">Decision game</span><h2>What would you do?</h2></div><div className="score">{scorePercent}<small>% · {score.right}/{score.total}</small></div></div>
       {loading && !scenario ? <div className="empty-state">Drawing a situation…</div> : scenario && <>
         <GameField scenario={scenario} />
-        {!isGoalToGo(scenario) && <RunoffSelector value={runoffMode} onChange={changeGameRunoffMode} disabled={loading} hasTimeout={scenario.possession_timeouts > 0} />}
         <div className="choice-grid">{(["go", "field_goal", "punt"] as ActionName[]).map(action =>
           <button type="button" key={action} disabled={!!guess || loading} onClick={() => choose(action)} className={guess === action ? "selected" : ""}>{labels[action]}</button>)}</div>
         {loading && guess ? <CalculationLoader /> : decision && <div className={`reveal ${lockedCorrect ? "correct" : "incorrect"}`}>
-          <span>{lockedCorrect ? "Correct" : "Not this time"}</span>
-          <h3>The model says {labels[decision.recommendation]}</h3>
+          <span>{lockedCorrect ? "Correct" : "Incorrect"}</span>
+          <h3>Recommendation: {labels[decision.recommendation]}</h3>
           <p className="hover-hint game-hint">Hover or focus on an option to inspect its outcome branches.</p>
           <ResultBars decision={decision} detailed />
-          <div className="historical-call">The team actually chose <b>{labels[scenario.actual_decision]}</b>.</div>
           <button type="button" className="next" onClick={() => void next()}>Next situation →</button>
         </div>}
       </>}
       {error && <p className="error">{error}</p>}
     </div>
     <div className="game-sidebar">
-      <aside className="panel explainer"><span className="kicker">How to play</span><h3>Choose before you reveal</h3><p>You are guessing the model’s best option. Q2 maximizes expected halftime margin; every other quarter maximizes win probability—not what the historical coach selected and not what happened afterward.</p><p>Every situation comes from a real NFL fourth down between 2018 and 2025.</p></aside>
+      <aside className="panel explainer"><span className="kicker">Rules</span><h3>Match the model</h3><p>Each round shows a real NFL fourth down. Choose what you would do before the model recommendation is revealed.</p><p>Your score is the percentage of rounds in which your choice matches the model. The score does not depend on what the team actually did or what happened afterward.</p><p>The model uses win probability in Q1, Q3, and Q4, and expected halftime margin in Q2.</p></aside>
       <form className="panel game-filters filter-dropdown" onSubmit={applyGameFilters}>
         <div className="game-filter-heading"><span className="kicker">Game filters</span><strong>Choose situations</strong></div>
         <div className="filter-categories game-filter-categories">
@@ -486,90 +477,86 @@ function ScenarioBuilder() {
 function ModelGuide() {
   return <section className="model-guide">
     <div className="panel guide-hero">
-      <span className="kicker">Technical architecture</span>
-      <h2>How the fourth-down decision model works</h2>
-      <p>This system combines separate models for going for it, kicking a field goal, punting, win probability, and halftime score margin. Each action expands into a tree of possible outcomes. The code turns every outcome into a valid football situation, evaluates it, and combines the results from the original offense’s perspective.</p>
-      <div className="guide-equation"><span>Action value</span><strong>Σ probability of outcome × value of resulting state</strong></div>
-    </div>
-
-    <div className="guide-grid objective-grid">
-      <article className="panel guide-card"><span className="guide-number">Q1</span><h3>Win probability</h3><p>First-quarter decisions maximize the possession team’s expected chance of winning the game.</p></article>
-      <article className="panel guide-card featured"><span className="guide-number">Q2</span><h3>Halftime score margin</h3><p>Second-quarter decisions maximize expected possession-team score differential at halftime. WP remains visible as context.</p></article>
-      <article className="panel guide-card"><span className="guide-number">Q3–Q4</span><h3>Win probability</h3><p>Second-half decisions return to maximizing expected game win probability, when score and clock leverage are strongest.</p></article>
+      <span className="kicker">Model guide</span>
+      <h2>The fourth down decision model</h2>
+      <p>Going for it, kicking a field goal, and punting can each lead to several results. This project estimates how likely those results are, what the game would look like afterward, and which choice has the highest expected value.</p>
+      <p>Try a situation in the decision game, examine a historical play, or build your own. This guide explains the calculation behind the recommendation.</p>
     </div>
 
     <div className="panel guide-section">
-      <div className="guide-section-head"><span className="kicker">Decision pipeline</span><h2>How an action becomes a recommendation</h2></div>
-      <div className="pipeline">
-        <div><b>1</b><strong>Read the situation</strong><p>Quarter, clock, score margin, field position, distance, timeouts, pregame spread, and total.</p></div>
+      <div className="guide-section-head"><span className="kicker">01 / The calculation</span><h2>Calculating a recommendation</h2></div>
+      <p className="guide-lead">All three actions start from the same fourth down. Each action model assigns probabilities to its possible results. The transition code turns each result into a new game situation. A value model scores that situation, and the result with the highest probability weighted total becomes the recommendation.</p>
+      <div className="pipeline" aria-label="How a fourth down recommendation is calculated">
+        <div><b>1</b><strong>Choose an action</strong><p>Go for it, kick a field goal, or punt.</p></div>
         <i>→</i>
-        <div><b>2</b><strong>Predict outcomes</strong><p>Each action model assigns probabilities to its possible physical results.</p></div>
+        <div><b>2</b><strong>Estimate outcomes</strong><p>The action model assigns a probability to each possible result.</p></div>
         <i>→</i>
-        <div><b>3</b><strong>Build resulting states</strong><p>Possession, score, ball position, elapsed time, runoff, extra points, kickoffs, and period boundaries are applied.</p></div>
+        <div><b>3</b><strong>Update the game</strong><p>Each result produces a new score, clock, possession, and field position.</p></div>
         <i>→</i>
-        <div><b>4</b><strong>Combine the branches</strong><p>Each result is multiplied by its probability. Those weighted values are added to get the action’s final value.</p></div>
+        <div><b>4</b><strong>Compare values</strong><p>The value model scores each new situation. Probabilities weight those values.</p></div>
       </div>
+      <div className="guide-equation"><span>For each action</span><strong>Expected value = sum of (outcome probability × value of the resulting situation)</strong></div>
+      <p className="guide-note">The value is win probability in quarters 1, 3, and 4. In quarter 2, it is expected point margin at halftime. The team facing fourth down stays the reference point even when possession changes.</p>
     </div>
 
-    <div className="panel guide-section technical-spec">
-      <div className="guide-section-head"><span className="kicker">Model stack</span><h2>A separate model for each part of the decision</h2><p>These tasks have different targets, sample sizes, rare outcomes, and testing needs. Keeping them separate makes each model easier to understand, test, replace, and improve.</p></div>
-      <div className="model-table">
-        <div className="model-table-head"><span>Component</span><span>Estimator</span><span>Target and routing</span><span>Why this design</span></div>
-        <div><strong>Win probability</strong><span>Four quarter-specific logistic models</span><span>Probability the possession team wins</span><span>Each quarter gets its own model so early-game patterns do not dilute late-game clock effects. Q4 adds score differential × seconds remaining.</span></div>
-        <div><strong>Q2 value</strong><span>Regularized Ridge regression</span><span>Possession-team score differential at halftime</span><span>Directly predicts the result Q2 decisions are trying to improve. It includes score × time-to-half and field-position × time-to-half features.</span></div>
-        <div><strong>Go outcome</strong><span>Hybrid multinomial logistic model</span><span>Fail / convert without TD / touchdown</span><span>A dedicated short-yardage model handles ≤2 yards; the global model handles longer distances. Yardline is capped at 50 and distance bands add nonlinear structure.</span></div>
-        <div><strong>Field goal</strong><span>League distance curve + Bayesian kicker effects</span><span>Make / miss, followed by blocked-kick outcomes</span><span>Kickers with little history stay close to the league average. More evidence moves their estimate based on how they performed relative to the difficulty of their attempts.</span></div>
-        <div><strong>Punt outcome</strong><span>Multiclass CatBoost</span><span>Destination ranges and special outcomes</span><span>Predicts a full range of possible field positions instead of representing every punt with one average net distance.</span></div>
-      </div>
-    </div>
-
-    <div className="guide-grid detail-grid">
-      <article className="panel guide-card"><span className="kicker">Model inputs</span><h3>Every input is known before the snap</h3><p>The shared situation includes score difference, game and half time remaining, quarter, field position, down, yards to go, goal-to-go, both teams’ timeouts, whether the offense is home, the possession-team spread, and the pregame total. The model never uses the result of the play, final score, or information from the future.</p><div className="code-list"><code>score_differential</code><code>yardline_100</code><code>ydstogo</code><code>possession_spread</code><code>pregame_total</code><code>timeouts</code></div></article>
-      <article className="panel guide-card"><span className="kicker">Team perspective</span><h3>Possession changes do not flip the meaning</h3><p>Each model predicts from the team-with-the-ball’s perspective. The decision engine remembers which team originally faced fourth down. When possession changes, it converts the result back to that original team before combining the branches. Spread and timeout ownership change with possession too.</p><div className="orientation-rule"><span>Opponent has ball</span><strong>Original-team WP = 1 − possession-team WP</strong></div></article>
-    </div>
-
+    <div className="guide-section-head guide-standalone"><span className="kicker">02 / Action models</span><h2>Action outcome models</h2><p>Each model predicts a distribution of results. The three tasks have different outcomes, so they use different methods.</p></div>
     <div className="guide-grid action-grid">
-      <article className="panel guide-card"><span className="action-chip go">Go for it</span><h3>Three primary outcomes</h3><ul><li>Failed conversion</li><li>Converted without a touchdown</li><li>Touchdown</li></ul><p>On true fourth-and-goal, the non-touchdown conversion probability is forced to zero and transferred to touchdown.</p></article>
-      <article className="panel guide-card"><span className="action-chip field_goal">Field goal</span><h3>Distance and kicker adjustment</h3><ul><li>Made kick</li><li>Missed kick</li><li>Blocked-kick recovery states</li></ul><p>A league distance curve is adjusted with prior kicker performance using separate short/medium and long-range effects.</p></article>
-      <article className="panel guide-card"><span className="action-chip punt">Punt</span><h3>League-average destination model</h3><ul><li>Receiving-team field-position ranges</li><li>Touchback or return touchdown</li><li>Kicking-team recovery</li></ul><p>The current version intentionally does not personalize results to the punter.</p></article>
+      <div className="guide-action-stack">
+        <article className="panel guide-card"><span className="action-chip go">Go for it</span><h3>Multinomial logistic regression</h3><p>To evaluate going for it, the engine needs a resulting game state for each possible outcome. The live model assigns probabilities to three outcomes: a failed conversion, a conversion without a touchdown, and a touchdown. It calculates a score for each outcome from yards to go, field position, score, clock, and other information available before the snap. A softmax function turns those scores into probabilities that sum to 100 percent. A separately fitted model handles attempts of two yards or less.</p><p>After assigning those probabilities, the engine builds a game state for each outcome so the win probability or halftime margin model can use it. A touchdown has a defined scoring result, so no yard gain needs to be assumed. For a conversion without a touchdown, the engine assumes a gain of three yards, or enough to pass the first-down marker by half a yard, whichever is greater. For a failed conversion, it assumes no gain and gives the opponent possession at the original line of scrimmage.</p></article>
+        <article className="panel guide-card"><span className="action-chip punt">Punt</span><h3>Multiclass CatBoost</h3><p>The model assigns probabilities to 11 results. Eight describe where the receiving team starts: its own 1–5, 6–10, 11–15, 16–20, 21–30, 31–40, or 41–50 yard line, or in the opponent&apos;s half. The other three are a touchback, a return touchdown, and a kicking team recovery. Blocked punts are handled separately.</p><p>To build a game state for each bounded range, the engine uses its middle yard line. When a range has two middle yards, it uses the lower one: 21–30 becomes the receiving team&apos;s 25-yard line. The open-ended opponent-half range uses its 56-yard line. Touchbacks and the other special outcomes follow their own transition rules.</p><p>I compared logistic regression, XGBoost, and CatBoost for this task. CatBoost had the lowest log loss on the recorded test split, although the scores were close. That comparison is why I retained it; the model does not rely on CatBoost&apos;s special handling of categorical inputs.</p></article>
+      </div>
+      <article className="panel guide-card">
+        <span className="action-chip field_goal">Field goal</span>
+        <h3>Distance curve and kicker adjustment</h3>
+        <p>The model starts with a league make probability based on kick distance. Logistic regression fits a cubic spline: one smooth curve with pieces spanning 18–27, 27–33, 33–38, 38–44, 44–49, and 49–57 yards. The boundaries come from the training distances. Above 57 yards, a separate rule reduces the 57-yard probability in a straight line to zero at 70 yards.</p>
+        <p>The distance-based baseline gives the model&apos;s current make probability before accounting for the kicker. If the kicker is known, the model adjusts that probability for general ability and long-kick ability:</p>
+        <div className="guide-formula" role="math" aria-label="Kicker make probability equals sigmoid of baseline probability log odds plus the general kicker adjustment plus the distance weighted long kick adjustment.">
+          <span>p<sub>make</sub>(d, k) = σ(logit(p<sub>base</sub>(d)) + α<sub>k</sub> + w<sub>long</sub>(d)β<sub>k</sub>)</span>
+        </div>
+        <div className="guide-piecewise" aria-label="Long kick weight: zero through 45 yards; distance minus 45 divided by five between 45 and 50 yards; one from 50 yards onward.">
+          <span>w<sub>long</sub>(d) =</span><span className="guide-piecewise-brace" aria-hidden="true">&#123;</span>
+          <span className="guide-piecewise-cases"><span>0 <small>for d ≤ 45</small></span><span>(d − 45) / 5 <small>for 45 &lt; d &lt; 50</small></span><span>1 <small>for d ≥ 50</small></span></span>
+        </div>
+        <p>Here, d is kick distance, k is the kicker, and p<sub>base</sub>(d) is the current distance-based baseline. α<sub>k</sub> is the kicker&apos;s general ability adjustment at every distance. β<sub>k</sub> is an additional long-kick adjustment, multiplied by w<sub>long</sub>(d) so it only takes effect above 45 yards.</p>
+        <div className="guide-formula" role="math" aria-label="Sigmoid of logit of a probability equals the original probability. Logit of sigmoid of a log odds value equals the original log odds value.">
+          <span>σ(logit(p)) = p</span>
+          <span>logit(σ(z)) = z</span>
+        </div>
+        <p>Logit converts a probability p to log odds z. The model adds the kicker adjustments to those log odds, then σ converts them back to a probability. Above 57 yards, p<sub>base</sub>(d) follows the separate rule that reduces the 57-yard probability to zero at 70 yards.</p>
+        <p>The kicker&apos;s makes and misses are compared with the difficulty of those attempts. Bayesian prior estimates centered on league average limit how far the kicker adjustments move with little data. For an unknown kicker, both kicker adjustments are zero.</p>
+        <p>The final calculation has seven outcome branches: made, missed, and five blocked-kick results. A made kick adds three points and leads to a kickoff. A miss gives the defense possession at the spot of the kick, or its own 20-yard line if that is farther forward. For blocked kicks, the defense&apos;s resulting position is grouped by gain relative to the original line of scrimmage: zero or fewer yards, 1–10, 11–20, 21–40, or 41 or more. Each range uses a representative gain to build its resulting game state. The overall block probability is fixed at 1.8 percent.</p>
+      </article>
     </div>
 
     <div className="panel guide-section">
-      <div className="guide-section-head"><span className="kicker">Branching game engine</span><h2>The football rules are enforced in code</h2><p>The models predict probabilities. Separate transition code makes sure every resulting situation follows the rules of football.</p></div>
-      <div className="invariant-grid">
-        <div><strong>Probability conservation</strong><p>At every split, the new branch probability includes everything that happened earlier in the path. All final branches must add to 100%.</p></div>
-        <div><strong>Scoring sequence</strong><p>Touchdowns always resolve a made/missed extra point before period-end logic, followed by the dynamic-kickoff distribution.</p></div>
-        <div><strong>Clock boundaries</strong><p>Play time and between-play runoff independently check the two-minute warning, quarter end, halftime, and regulation end.</p></div>
-        <div><strong>Halftime routing</strong><p>The opening kickoff identifies the scheduled second-half receiver. The Q2 margin objective stops before that kickoff; WP resolution continues through it.</p></div>
-        <div><strong>Goal-to-go override</strong><p>A successful fourth-and-goal cannot be a non-touchdown conversion, so learned mass for that impossible class is transferred to touchdown.</p></div>
-        <div><strong>Branch control</strong><p>Extra points and kickoffs keep branching until the code reaches a normal play situation. Back-to-back kickoff-return touchdowns are not allowed.</p></div>
+      <div className="guide-section-head"><span className="kicker">03 / Game state transitions</span><h2>Updating the game state</h2></div>
+      <p className="guide-lead">The three action models assign probabilities to possible results, but those results still need to become valid game states before the win probability or halftime margin model can evaluate them. The transition code accounts for time used by the play and possible clock runoff afterward, including timeouts and the two minute warning. It also handles scoring plays, extra points, kickoffs, and the end of a quarter or half.</p>
+      <p className="guide-note">Each resulting state has the correct score, clock, possession, field position, down and distance, and timeouts. When possession changes, the engine converts the value model&apos;s result back to the perspective of the team that originally faced fourth down before comparing the three actions.</p>
+    </div>
+
+    <div className="panel guide-section">
+      <div className="guide-section-head"><span className="kicker">04 / State value models</span><h2>Win probability and halftime margin</h2></div>
+      <div className="guide-grid detail-grid">
+        <article className="guide-value-card"><span>Quarters 1, 3, and 4</span><h3>Win probability</h3><p>A separate logistic regression is fitted for each quarter. It combines game state inputs, then uses a sigmoid function to estimate a chance of winning between zero and 100 percent. Separate fits allow the effects of score and time to vary by quarter. The fourth quarter model also includes score difference multiplied by time remaining.</p><p>For each action, the engine multiplies each outcome&apos;s probability by the resulting win probability and adds the products. The largest expected win probability wins.</p></article>
+        <article className="guide-value-card"><span>Quarter 2</span><h3>Expected halftime margin</h3><p>A Ridge regression estimates the team&apos;s point margin at halftime from the resulting game state. Ridge regression fits weighted inputs while limiting large coefficients. The model includes interactions between time to halftime and both score and field position.</p><p>The same probability weighted calculation is used here, but its values are expected halftime margins in points. The action with the highest expected halftime margin is recommended.</p></article>
       </div>
     </div>
 
-    <div className="panel guide-section evaluation-section">
-      <div className="guide-section-head"><span className="kicker">Testing the model</span><h2>Each model is tested alone and as part of the final decision</h2></div>
-      <div className="evaluation-grid">
-        <div><h3>Classification</h3><p>Multiclass log loss, classwise Brier scores, conversion calibration, individual outcome calibration, and rare-class behavior.</p></div>
-        <div><h3>WP and halftime margin</h3><p>Log loss and Brier score test WP. MAE and RMSE test halftime margin. Results are also separated into important late-half situations.</p></div>
-        <div><h3>Final decisions</h3><p>The project compares recommendations, action rates, and how much value is lost when two approaches choose different actions.</p></div>
-      </div>
-      <div className="metric-strip"><div><strong>3,936</strong><span>2024–25 first-half decisions compared</span></div><div><strong>78.1%</strong><span>Q2 final-2:00 historical-call agreement using halftime margin</span></div><div><strong>71 tests</strong><span>Transition, model, API, and regression checks</span></div><div><strong>3,992</strong><span>2025 decisions precomputed for explorer filtering</span></div></div>
-      <p className="evaluation-caveat">Historical-call agreement is descriptive, not causal validation: only the chosen action is observed. The project therefore reports it as behavioral context rather than labeling the coach’s call as ground truth.</p>
+    <div className="panel guide-section">
+      <div className="guide-section-head"><span className="kicker">05 / Model objective</span><h2>The second quarter objective</h2></div>
+      <p className="guide-lead">A team&apos;s objective changes as the clock runs down. Early in a game, improving the expected score margin is a useful way to value a decision because many possessions remain. Near the end, a team trailing by four needs a touchdown. It may choose a play with a better chance of scoring even if that play also carries a greater risk of a turnover or an opposing touchdown. The play could have a lower expected point margin than a safer option while still giving the team a better chance to win. At that stage, the size of a loss matters less than the chance of avoiding one.</p>
+      <p className="guide-lead">The historical analysis found that second quarter choices, especially near halftime, were more closely associated with halftime margin than with game win probability. That motivated using expected halftime margin for Q2 recommendations. The other quarters use win probability.</p>
     </div>
 
-    <div className="guide-grid detail-grid">
-      <article className="panel guide-card"><span className="kicker">Preventing data leakage</span><h3>Games stay together and time moves forward</h3><p>Plays from the same game are never split across training and testing groups. Later seasons are held out to test performance on the future. Rolling team experiments use only completed earlier games. Every production input is built from information available when the fourth-down decision was made.</p></article>
-      <article className="panel guide-card"><span className="kicker">Application architecture</span><h3>Connecting the models to the website</h3><p>Serializable scikit-learn and CatBoost artifacts, plus the Bayesian kicking layer, feed a FastAPI decision service with Pydantic contracts. A Next.js interface supports live construction, historical exploration, and precomputed SQLite recommendation indexes. Versioned artifacts prevent stale explorer filters from silently mixing model generations.</p></article>
-    </div>
-
-    <div className="guide-grid detail-grid">
-      <article className="panel guide-card"><span className="kicker">Game transitions</span><h3>The clock and scoring are part of every branch</h3><p>The resolver accounts for play duration, selected post-conversion runoff, two-minute warnings, quarter endings, halftime, guaranteed extra points, and kickoff outcomes. A kickoff-return touchdown cannot be followed by another kickoff-return touchdown in the same branch.</p></article>
-      <article className="panel guide-card"><span className="kicker">Interpreting results</span><h3>Probability is not certainty</h3><p>The displayed action value is an average over uncertain outcomes. Small differences are genuine toss-ups. Hovering an action shows its outcome probability, resulting WP, and contribution to the total.</p></article>
-    </div>
-
-    <div className="panel guide-section limitations">
-      <div className="guide-section-head"><span className="kicker">Current boundaries</span><h2>What this version does not know</h2></div>
-      <div className="limits-grid"><p><strong>No play-call knowledge.</strong> It does not know the exact run, route combination, protection, personnel, or defensive call available to the team.</p><p><strong>Limited personalization.</strong> Kicker history is included, but the current go and punt models mostly learn from league-wide situations rather than complete player-specific histories.</p><p><strong>Only one action actually happened.</strong> Matching a coach’s historical choice does not prove the model was right. We cannot observe what the two unchosen actions would have produced.</p><p><strong>Model, then judgment.</strong> Weather, injuries, confidence in a specific play, and information unavailable in nflverse should be added to the model’s numerical baseline.</p></div>
+    <div className="panel guide-section">
+      <div className="guide-section-head"><span className="kicker">06 / Model inputs</span><h2>Features used by the models</h2></div>
+      <ul className="feature-list">
+        <li><strong>Pregame spread and point total.</strong> The spread is expressed from the team with the ball&apos;s perspective. Both inputs are used by the go, win probability, and halftime margin models.</li>
+        <li><strong>Yards-to-go category.</strong> The go model uses exact yards to go and a category of 1–5, 6–9, or 10+ yards. A separate go model handles attempts needing two yards or less.</li>
+        <li><strong>Scoring-state index.</strong> A tie is 0. Margins of 1–3, 4–8, 9–11, and 12–15 points become 1, 2, 3, and 4; larger margins are divided by 3.5. Leads are positive and deficits negative. The win probability models use this value.</li>
+        <li><strong>Score × game time.</strong> The fourth-quarter win probability model uses score difference multiplied by game seconds remaining.</li>
+        <li><strong>Score and field position × time to halftime.</strong> The halftime margin model uses both interactions with seconds remaining in the half.</li>
+      </ul>
     </div>
   </section>;
 }
@@ -577,7 +564,7 @@ function ModelGuide() {
 export default function Home() {
   const [mode, setMode] = useState<"game" | "explorer" | "builder" | "guide">("game");
   return <main>
-    <header className="hero"><div><div className="eyebrow">Fourth Down Decision Lab</div><h1>Make the call.</h1><p>Test your instincts against the model, then investigate the situations NFL teams actually faced.</p></div>
+    <header className="hero"><div><div className="eyebrow">Fourth Down Decision Lab</div><h1>Fourth down decisions</h1><p>Compare your decision with the model and investigate fourth downs from NFL games.</p></div>
       <nav><button className={mode === "game" ? "active" : ""} onClick={() => setMode("game")}>Decision game</button><button className={mode === "explorer" ? "active" : ""} onClick={() => setMode("explorer")}>Scenario explorer</button><button className={mode === "builder" ? "active" : ""} onClick={() => setMode("builder")}>Scenario builder</button><button className={mode === "guide" ? "active" : ""} onClick={() => setMode("guide")}>How it works</button></nav>
     </header>
     {mode === "game" ? <GuessGame /> : mode === "explorer" ? <Explorer /> : mode === "builder" ? <ScenarioBuilder /> : <ModelGuide />}
