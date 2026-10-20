@@ -1,8 +1,21 @@
 # Fourth Down Decision Lab
 
-An interactive NFL decision-support project that compares **go for it**,
-**field goal**, and **punt** by integrating action-specific outcome
-probabilities with the win probability of each resulting game state.
+An interactive NFL decision-support system that compares **go for it**,
+**field goal**, and **punt**. Each action has its own outcome model. Those
+outcomes are converted into valid post-play game states and scored with the
+appropriate win probability or halftime-margin model.
+
+This project focuses on the decision process rather than only predicting what
+actually happened. It exposes the action probabilities, state transitions, and
+expected values behind every recommendation.
+
+## Start here
+
+- Run the API and web interface with the commands in [Local development](#local-development).
+- Open **How it works** in the site for the model explanation.
+- Read [Modeling policy](#modeling-policy) for the leakage controls and
+  evaluation principles.
+- See `reports/` for the model comparisons and architecture experiments.
 
 The application is intentionally split into two systems:
 
