@@ -63,7 +63,7 @@ def _state(request: DecisionRequest) -> ScrimmageState:
 
 
 class IntegratedModelBundle:
-    version = "production-models-1.0-goal-to-go-touchdown-override"
+    version = "production-models-1.1-first-half-margin"
 
     def __init__(self, artifact_path: Path | None = None) -> None:
         path = artifact_path or Path(__file__).parents[1]/"artifacts"/"field_goal_model.joblib"
@@ -78,7 +78,7 @@ class IntegratedModelBundle:
         )
         self.validated = all(
             value is not None
-            for value in [self.field_goal_model, self.wp_model, self.go_model, self.punt_model]
+            for value in [self.field_goal_model, self.wp_model, self.go_model, self.punt_model, self.halftime_margin_model]
         )
 
     def wp(self, state: ScrimmageState, request: DecisionRequest) -> float:
@@ -229,9 +229,19 @@ class DecisionEngine:
                 leaves, original_team=state.possession_team,
                 wp_predictor=lambda leaf_state: self.models.wp(leaf_state, request),
             )
+            margin = None
+            if state.qtr <= 2:
+                half_leaves = resolve_outcomes(
+                    state, [conditional], opening_kicking_team=opening_kicking_team,
+                    stop_at_halftime=True,
+                )
+                margin = expected_halftime_margin(
+                    half_leaves, original_team=state.possession_team,
+                    margin_predictor=lambda leaf: self.models.halftime_margin(leaf, request),
+                )
             displayed.append(OutcomeProbability(
                 outcome=outcome.name, probability=outcome.probability,
-                resulting_win_probability=wp,
+                resulting_win_probability=wp, resulting_halftime_margin=margin,
             ))
         expected = sum(x.probability*x.resulting_win_probability for x in displayed)
         return ActionEvaluation(action=action, expected_win_probability=expected, edge_from_best=0, outcomes=displayed)
@@ -292,11 +302,12 @@ class DecisionEngine:
             self._evaluate("field_goal", state, self.models.field_goal_outcomes(request), opening_kicking_team, request),
             self._evaluate("punt", state, self.models.punt_outcomes(request), opening_kicking_team, request),
         ]
-        decision_objective = "halftime_margin" if state.qtr == 2 else "win_probability"
+        decision_objective = "halftime_margin" if state.qtr <= 2 else "win_probability"
         if decision_objective == "halftime_margin":
-            margin_values = self.evaluate_halftime_margin(request)
             for action in actions:
-                action.expected_halftime_margin = margin_values[action.action]
+                action.expected_halftime_margin = sum(
+                    item.probability * item.resulting_halftime_margin for item in action.outcomes
+                )
             actions.sort(key=lambda x: x.expected_halftime_margin, reverse=True)
             best = actions[0].expected_halftime_margin
             for action in actions:
@@ -324,7 +335,8 @@ class DecisionEngine:
         timeout_gain = None
         timeout_recommended = False
         if (
-            request.possession_timeouts > 0
+            decision_objective == "win_probability"
+            and request.possession_timeouts > 0
             and request.yards_to_go < request.yardline_100
         ):
             evaluations = {request.go_runoff_mode: selected_go}
@@ -353,7 +365,7 @@ class DecisionEngine:
             timeout_after_conversion_recommended=timeout_recommended,
             timeout_after_conversion_wp_gain=timeout_gain,
             disclaimer=(
-                "Q2 decisions maximize expected halftime margin; all other quarters maximize WP. "
+                "First-half decisions maximize expected halftime margin. Second-half decisions maximize win probability. "
                 "Every fitted artifact is active and production refits include data through 2025."
             ),
         )

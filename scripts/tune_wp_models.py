@@ -163,7 +163,9 @@ def boosted_model(family, config, iterations, early_stopping=False):
 
 
 def write_checkpoint(path, family, results):
-    checkpoint = path.with_name(f"{path.stem}.{family}.checkpoint.json")
+    archive = path.parent / "archive"
+    archive.mkdir(parents=True, exist_ok=True)
+    checkpoint = (archive / path.name).with_name(f"{path.stem}.{family}.checkpoint.json")
     checkpoint.write_text(json.dumps({"family": family, "results": results}, indent=2))
 
 

@@ -50,6 +50,7 @@ class DecisionRequest(BaseModel):
 class OutcomeProbability(BaseModel):
     outcome: str
     probability: float = Field(ge=0, le=1)
+    resulting_halftime_margin: float | None = None
     resulting_win_probability: float = Field(ge=0, le=1)
 
 

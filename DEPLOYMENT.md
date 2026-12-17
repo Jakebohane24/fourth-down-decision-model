@@ -1,17 +1,17 @@
 # Website deployment
 
-This project follows the same deployment pattern as the previous NFL project:
+Hosting configuration
 
 - Vercel hosts the Next.js site from `web/`.
 - Render builds the root `Dockerfile` and hosts FastAPI.
 - Compact read-only SQLite files and trained model artifacts ship inside the
-  API image. The 1.3 GB research database is never deployed.
+  API image. The full research database is never deployed.
 
 ## Build the public databases
 
 ```bash
 python -m scripts.build_deployment_databases \
-  /Users/jakebohane/anaconda_projects/MLProjects/NFL_Project2_clean/data/nfl.db
+  /path/to/nfl.db
 ```
 
 Run the test suite and web build before publishing:

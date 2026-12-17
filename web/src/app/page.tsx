@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
 
 type ActionName = "go" | "field_goal" | "punt";
@@ -19,7 +20,7 @@ type Decision = {
   decision_objective: "win_probability" | "halftime_margin";
   advantage_over_next_best: number; break_even_conversion_probability: number | null;
   actions: Array<{ action: ActionName; expected_win_probability: number; expected_halftime_margin: number | null; edge_from_best: number;
-    outcomes: Array<{ outcome: string; probability: number; resulting_win_probability: number }> }>;
+    outcomes: Array<{ outcome: string; probability: number; resulting_halftime_margin: number | null; resulting_win_probability: number }> }>;
   timeout_after_conversion_recommended: boolean;
   timeout_after_conversion_wp_gain: number | null;
 };
@@ -70,11 +71,6 @@ function fieldPosition(s: Scenario) {
     ? `${s.defensive_team} ${Math.round(s.yardline_100)}`
     : `${s.possession_team} ${Math.round(100 - s.yardline_100)}`;
 }
-function conventionalSpread(s: Scenario) {
-  const spread = -s.possession_spread;
-  if (Math.abs(spread) < 0.05) return "pick’em";
-  return `${s.possession_team} ${spread > 0 ? "+" : ""}${spread.toFixed(1)}`;
-}
 function describeMargin(value: string) {
   if (value === "") return "";
   const margin = Number(value);
@@ -102,53 +98,14 @@ async function evaluate(s: Scenario, runoffMode: RunoffMode = "long"): Promise<D
   return response.json();
 }
 
-const calculationMessages = [
-  "Building go-for-it outcome probabilities",
-  "Adjusting field-goal odds for kicker history",
-  "Estimating punt landing outcomes",
-  "Applying clock, score, and possession rules",
-  "Evaluating the resulting game states",
-  "Comparing the expected value of each decision",
-];
-
 function CalculationLoader() {
-  const [messageIndex, setMessageIndex] = useState(0);
-  useEffect(() => {
-    const timer = window.setInterval(
-      () => setMessageIndex(index => (index+1)%calculationMessages.length),
-      1900,
-    );
-    return () => window.clearInterval(timer);
-  }, []);
-  return <div className="calculation-loading-screen" role="status" aria-live="polite" aria-label="Calculating fourth-down decision">
-    <div className="calculation-loader">
-      <div className="calculation-spinner" aria-hidden="true" />
-      <span className="kicker">Model evaluation</span>
-      <h2>Evaluating the decision</h2>
-      <p key={messageIndex}>{calculationMessages[messageIndex]}</p>
-      <div className="calculation-progress" aria-hidden="true"><i /></div>
-      <small>The first calculation may take longer while the server starts.</small>
-    </div>
-  </div>;
+  return <div className="empty-state" role="status">Calculating expected values…</div>;
 }
 
 function RunoffSelector({ value, onChange, disabled = false, hasTimeout = true }: { value: RunoffMode; onChange: (mode: RunoffMode) => void; disabled?: boolean; hasTimeout?: boolean }) {
   return <div className="runoff-selector"><span>After a conversion</span>{([
     ["long", "Long runoff · 35s"], ["short", "Short runoff · 15s"], ["stopped", "Clock stopped · 0s"], ["timeout", "Timeout · 1s"],
   ] as Array<[RunoffMode,string]>).filter(([mode]) => mode !== "timeout" || hasTimeout).map(([mode,label]) => <button type="button" key={mode} className={value === mode ? "active" : ""} disabled={disabled} onClick={() => onChange(mode)}>{label}</button>)}</div>;
-}
-
-function Situation({ scenario }: { scenario: Scenario }) {
-  return <div className="situation">
-    <div className="matchup"><span>{scenario.season} · Week {scenario.week}</span><strong>{scenario.away_team} @ {scenario.home_team}</strong></div>
-    <div className="situation-grid">
-      <div><small>Decision</small><strong>4th & {scenario.ydstogo}</strong></div>
-      <div><small>Field position</small><strong>{fieldPosition(scenario)}</strong></div>
-      <div><small>Clock</small><strong>Q{scenario.qtr} · {clock(scenario.game_seconds_remaining)}</strong></div>
-      <div className="score-pair"><small>Score</small><strong><span>{scenario.possession_team} {scenario.possession_score}</span><span>{scenario.defensive_team} {scenario.defense_score}</span></strong></div>
-    </div>
-    <div className="context-line"><b>{scenario.possession_team}</b> has possession · {scenario.possession_timeouts} timeouts · pregame line <b>{conventionalSpread(scenario)}</b></div>
-  </div>;
 }
 
 function GameField({ scenario }: { scenario: Scenario }) {
@@ -168,13 +125,13 @@ function GameField({ scenario }: { scenario: Scenario }) {
   const yardNumbers = [10,20,30,40,50,60,70,80,90];
   return <div className="game-visual">
     <div className="visual-scoreboard">
-      {[away,home].map((team,index) => <div className={`score-team team-${team.toLowerCase()} ${index === 0 ? "away" : "home"} ${team === scenario.possession_team ? "has-ball" : ""}`} style={{"--team-primary":teamColors[team]?.[0] ?? "#607080","--team-secondary":teamColors[team]?.[1] ?? "#fff","--logo-background":team === "NYG" ? "#a71930" : team === "NYJ" ? "#fff" : "transparent","--logo-border":team === "NYG" || team === "NYJ" ? "#111" : "transparent"} as Record<string,string>} key={team}><div className="score-logo"><img src={logoUrl(team)} alt={`${team} logo`} /></div><div className="score-team-id"><span>{team}</span><div className="timeout-marks" aria-label={`${timeoutsFor(team)} timeouts remaining`}>{[0,1,2].map(i => <i className={i < timeoutsFor(team) ? "active" : ""} key={i} />)}</div></div><strong>{scoreFor(team)}</strong></div>)}
+      {[away,home].map((team,index) => <div className={`score-team team-${team.toLowerCase()} ${index === 0 ? "away" : "home"} ${team === scenario.possession_team ? "has-ball" : ""}`} style={{"--team-primary":teamColors[team]?.[0] ?? "#607080","--team-secondary":teamColors[team]?.[1] ?? "#fff","--logo-background":team === "NYG" ? "#a71930" : team === "NYJ" ? "#fff" : "transparent","--logo-border":team === "NYG" || team === "NYJ" ? "#111" : "transparent"} as Record<string,string>} key={team}><div className="score-logo"><Image unoptimized width={64} height={64} src={logoUrl(team)} alt={`${team} logo`} /></div><div className="score-team-id"><span>{team}</span><div className="timeout-marks" aria-label={`${timeoutsFor(team)} timeouts remaining`}>{[0,1,2].map(i => <i className={i < timeoutsFor(team) ? "active" : ""} key={i} />)}</div></div><strong>{scoreFor(team)}</strong></div>)}
       <div className="score-clock"><strong>{scenario.qtr === 5 ? "OT" : `${scenario.qtr}${scenario.qtr === 1 ? "st" : scenario.qtr === 2 ? "nd" : scenario.qtr === 3 ? "rd" : "th"}`}</strong><span>{clock(scenario.game_seconds_remaining)}</span></div>
       <div className="down-distance" style={{"--possession-color":teamColors[scenario.possession_team]?.[0] ?? "#607080"} as Record<string,string>}><small>{scenario.possession_team} BALL</small><strong>4TH &amp; {scenario.ydstogo}</strong></div>
       <div className="score-field-position"><small>BALL ON</small><strong>{ballLocation}</strong></div>
     </div>
     <div className={`football-field team-${home.toLowerCase()}`} style={{ "--home-primary": primary, "--home-secondary": secondary } as Record<string,string>}>
-      <div className="end-zone left"><img src={logoUrl(home)} alt="" /></div>
+      <div className="end-zone left"><Image unoptimized width={64} height={64} src={logoUrl(home)} alt="" /></div>
       <div className="playing-surface">
         {Array.from({length:21},(_,i) => <i key={i} className={`yard-stripe ${i % 2 === 0 ? "major" : "minor"}`} style={{left:`${i*5}%`}} />)}
         <div className="hash-row top">{Array.from({length:101},(_,i)=><i key={i} style={{left:`${i}%`}} />)}</div>
@@ -182,8 +139,8 @@ function GameField({ scenario }: { scenario: Scenario }) {
         {yardNumbers.map(yard => { const shown = yard <= 50 ? yard : 100-yard; return <span className="yard-number top" key={`t${yard}`} style={{left:`${yard}%`}}>{shown}</span>; })}
         {yardNumbers.map(yard => { const shown = yard <= 50 ? yard : 100-yard; return <span className="yard-number bottom" key={`b${yard}`} style={{left:`${yard}%`}}>{shown}</span>; })}
       </div>
-      <div className="end-zone right"><img src={logoUrl(home)} alt="" /></div>
-      <div className="scrimmage-line" style={{left:position(ownYard)}}><div className={`on-field-possession team-${scenario.possession_team.toLowerCase()}`}><img src={logoUrl(scenario.possession_team)} alt={`${scenario.possession_team} possession`} /></div></div>
+      <div className="end-zone right"><Image unoptimized width={64} height={64} src={logoUrl(home)} alt="" /></div>
+      <div className="scrimmage-line" style={{left:position(ownYard)}}><div className={`on-field-possession team-${scenario.possession_team.toLowerCase()}`}><Image unoptimized width={64} height={64} src={logoUrl(scenario.possession_team)} alt={`${scenario.possession_team} possession`} /></div></div>
       <div className="first-down-line" style={{left:position(firstDownYard)}} />
     </div>
     <div className="field-legend"><span><i className="blue" />Line of scrimmage</span><span><i className="red" />Line to gain</span><small>{scenario.possession_team} moving left to right</small></div>
@@ -192,23 +149,30 @@ function GameField({ scenario }: { scenario: Scenario }) {
 
 function ResultBars({ decision, detailed = false }: { decision: Decision; detailed?: boolean }) {
   const usesMargin = decision.decision_objective === "halftime_margin";
-  return <div className="result-block"><div className="metric-label">{usesMargin ? "Q2 recommendation · expected halftime margin" : "Expected win probability"}</div><div className="result-bars">{decision.actions.map(a =>
+  return <div className="result-block"><div className="metric-label">{usesMargin ? "Expected halftime margin" : "Expected win probability"}</div><div className="result-bars">{decision.actions.map(a =>
     <div className={`result-row ${a.action === decision.recommendation ? "winner" : ""} ${detailed ? "has-details" : ""}`} key={a.action} tabIndex={detailed ? 0 : undefined}>
       <div><span>{labels[a.action]}</span><strong>{usesMargin && a.expected_halftime_margin !== null ? `${a.expected_halftime_margin >= 0 ? "+" : ""}${a.expected_halftime_margin.toFixed(2)} pts` : `${(a.expected_win_probability * 100).toFixed(1)}%`} <small>{usesMargin ? `· ${(a.expected_win_probability * 100).toFixed(1)}% WP` : "WP"}</small></strong></div>
-      <div className="bar"><i style={{ width: `${a.expected_win_probability * 100}%` }} /></div>
+      {!usesMargin && <div className="bar"><i style={{ width: `${a.expected_win_probability * 100}%` }} /></div>}
       {a.action === "go" && decision.timeout_after_conversion_recommended && decision.timeout_after_conversion_wp_gain !== null && <div className="timeout-flag">Call timeout after a conversion <strong>+{(decision.timeout_after_conversion_wp_gain * 100).toFixed(1)}% WP</strong></div>}
       {detailed && <div className="outcome-popover" role="tooltip">
-        <div className="popover-head"><strong>{labels[a.action]}</strong><span>Why {(a.expected_win_probability * 100).toFixed(1)}% WP?</span></div>
-      <div className="outcome-columns"><span>Possibility</span><span>Probability</span><span>Resulting WP</span><span>Contribution</span></div>
+        <div className="popover-head"><strong>{labels[a.action]}</strong><span>{usesMargin ? "Halftime margin in points" : "Win probability"}</span></div>
+      <div className="outcome-columns"><span>Possibility</span><span>Probability</span><span>{usesMargin ? "Margin" : "Resulting WP"}</span><span>Contribution</span></div>
         {a.outcomes.map(outcome => <div className="outcome-detail" key={outcome.outcome}>
           <span>{outcomeLabel(outcome.outcome)}</span>
           <span>{(outcome.probability * 100).toFixed(1)}%</span>
-          <span>{(outcome.resulting_win_probability * 100).toFixed(1)}%</span>
-          <span>{(outcome.probability * outcome.resulting_win_probability * 100).toFixed(1)}</span>
+          <span>{usesMargin ? outcome.resulting_halftime_margin?.toFixed(2) ?? "—" : `${(outcome.resulting_win_probability * 100).toFixed(1)}%`}</span>
+          <span>{usesMargin ? (outcome.resulting_halftime_margin == null ? "—" : (outcome.probability * outcome.resulting_halftime_margin).toFixed(2)) : (outcome.probability * outcome.resulting_win_probability * 100).toFixed(1)}</span>
         </div>)}
-        <div className="popover-total"><span>Expected win probability</span><strong>{(a.expected_win_probability * 100).toFixed(1)}%</strong></div>
+        <div className="popover-total"><span>{usesMargin ? "Expected halftime margin" : "Expected win probability"}</span><strong>{usesMargin ? `${a.expected_halftime_margin?.toFixed(2)} pts` : `${(a.expected_win_probability * 100).toFixed(1)}%`}</strong></div>
       </div>}
     </div>)}</div></div>;
+}
+
+async function drawScenario(query: string, signal?: AbortSignal): Promise<Scenario> {
+  const suffix = query ? `&${query}` : "";
+  const r = await fetch(`${API}/scenarios/random?season_from=2018&season_to=2025${suffix}`, { signal });
+  if (!r.ok) throw new Error("Could not load a historical situation.");
+  return r.json();
 }
 
 function GuessGame() {
@@ -227,16 +191,21 @@ function GuessGame() {
   async function next(query = filterQuery) {
     setLoading(true); setGuess(null); setLockedCorrect(null); setDecision(null); setError("");
     try {
-      const suffix = query ? `&${query}` : "";
-      const r = await fetch(`${API}/scenarios/random?season_from=2018&season_to=2025${suffix}`);
-      if (!r.ok) throw new Error("Could not load a historical situation.");
-      const drawn: Scenario = await r.json();
+      const drawn = await drawScenario(query);
       setScenario(drawn);
       if (drawn.possession_timeouts === 0 && runoffMode === "timeout") setRunoffMode("long");
-    } catch { setError("The model API is offline. Start the backend on port 8000, then try again."); }
+    } catch { setError("No situation loaded. Try again or broaden the filters."); }
     finally { setLoading(false); }
   }
-  useEffect(() => { void next(""); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    drawScenario("", signal)
+      .then(drawn => { if (!signal.aborted) setScenario(drawn); })
+      .catch(() => { if (!signal.aborted) setError("Could not load a historical situation."); })
+      .finally(() => { if (!signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, []);
   function applyGameFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
@@ -264,19 +233,19 @@ function GuessGame() {
       const correct = result.recommendation === action;
       setLockedCorrect(correct);
       setScore(v => ({ right: v.right + Number(correct), total: v.total + 1 }));
-    } catch (e) { setError(e instanceof Error ? e.message : "Evaluation failed."); }
+    } catch (e) { setGuess(null); setError(e instanceof Error ? e.message : "Evaluation failed."); }
     finally { setLoading(false); }
   }
   const scorePercent = score.total ? Math.round((score.right / score.total) * 100) : 0;
   return <section className="mode-layout">
     <div className="panel game-panel">
-      <div className="panel-head"><div><span className="kicker">Decision game</span><h2>What would you do?</h2></div><div className="score">{scorePercent}<small>% · {score.right}/{score.total}</small></div></div>
+      <div className="panel-head"><div><h2>Your call</h2></div><div className="score">{scorePercent}<small>% · {score.right}/{score.total}</small></div></div>
       {loading && !scenario ? <div className="empty-state">Drawing a situation…</div> : scenario && <>
         <GameField scenario={scenario} />
         <div className="choice-grid">{(["go", "field_goal", "punt"] as ActionName[]).map(action =>
           <button type="button" key={action} disabled={!!guess || loading} onClick={() => choose(action)} className={guess === action ? "selected" : ""}>{labels[action]}</button>)}</div>
         {loading && guess ? <CalculationLoader /> : decision && <div className={`reveal ${lockedCorrect ? "correct" : "incorrect"}`}>
-          <span>{lockedCorrect ? "Correct" : "Incorrect"}</span>
+          <span>{lockedCorrect ? "Matched the model" : "Different call"}</span>
           <h3>Recommendation: {labels[decision.recommendation]}</h3>
           <p className="hover-hint game-hint">Hover or focus on an option to inspect its outcome branches.</p>
           <ResultBars decision={decision} detailed />
@@ -286,7 +255,13 @@ function GuessGame() {
       {error && <p className="error">{error}</p>}
     </div>
     <div className="game-sidebar">
-      <aside className="panel explainer"><span className="kicker">Rules</span><h3>Match the model</h3><p>Each round shows a real NFL fourth down. Choose what you would do before the model recommendation is revealed.</p><p>Your score is the percentage of rounds in which your choice matches the model. The score does not depend on what the team actually did or what happened afterward.</p><p>The model uses win probability in Q1, Q3, and Q4, and expected halftime margin in Q2.</p></aside>
+      <aside className="panel explainer">
+        <h3>Rules</h3>
+        <p>Each round presents a real NFL fourth down. Choose whether to go for it, kick a field goal, or punt.</p>
+        <p>Your score is the percentage of your calls that match the model’s recommendation.</p>
+        <p><strong>Q1 and Q2</strong> · The model picks the call with the highest expected point differential at halftime.</p>
+        <p><strong>Q3 and Q4</strong> · The model picks the call with the highest chance of winning.</p>
+      </aside>
       <form className="panel game-filters filter-dropdown" onSubmit={applyGameFilters}>
         <div className="game-filter-heading"><span className="kicker">Game filters</span><strong>Choose situations</strong></div>
         <div className="filter-categories game-filter-categories">
@@ -321,6 +296,13 @@ function Explorer() {
         else params.set(key, String(value));
       }
     });
+    if (params.has("model_recommendation")) {
+      if (Number(values.get("season_to")) < 2025) {
+        setPage(null); setError("Recommendation filters cover 2025 only. Include 2025 or clear the recommendation filter.");
+        setLoading(false); return;
+      }
+      params.set("season_from", "2025");
+    }
     const minMinutes = String(values.get("min_time_minutes") ?? "");
     const minSeconds = String(values.get("min_time_seconds") ?? "");
     if (minMinutes !== "" || minSeconds !== "") {
@@ -362,7 +344,7 @@ function Explorer() {
           <div className="filter-group"><button type="button">Team <span>⌄</span></button><div className="group-options"><label>Team<select name="team"><option value="">Any team</option>{teams.map(team => <option key={team}>{team}</option>)}</select></label></div></div>
           <div className="filter-group"><button type="button">Quarter <span>⌄</span></button><div className="group-options check-options"><span>Select quarters</span>{[1,2,3,4].map(q => <label className="check" key={q}><input name="quarter" type="checkbox" value={q} />Q{q}</label>)}</div></div>
           <div className="filter-group"><button type="button">Actual call <span>⌄</span></button><div className="group-options"><label>Decision<select name="actual_decision"><option value="">Any call</option><option value="go">Go</option><option value="field_goal">Field goal</option><option value="punt">Punt</option></select></label></div></div>
-          <div className="filter-group"><button type="button">Model recommendation <span>⌄</span></button><div className="group-options check-options model-options"><span>Select recommendations</span>{(["go","field_goal","punt"] as ActionName[]).map(action => <label className="check" key={action}><input name="model_recommendation" type="checkbox" value={action} />{labels[action]}</label>)}</div></div>
+          <div className="filter-group"><button type="button">2025 model picks <span>⌄</span></button><div className="group-options check-options model-options"><span>2025 only · default clock runoff</span>{(["go","field_goal","punt"] as ActionName[]).map(action => <label className="check" key={action}><input name="model_recommendation" type="checkbox" value={action} />{labels[action]}</label>)}</div></div>
           <div className="filter-group"><button type="button">Yards to go <span>⌄</span></button><div className="group-options two"><label>Minimum<input name="ydstogo_min" type="number" min="0" step="0.5" placeholder="Any" /></label><label>Maximum<input name="ydstogo_max" type="number" min="0" step="0.5" placeholder="Any" /></label></div></div>
           <div className="filter-group"><button type="button">Field position <span>⌄</span></button><div className="group-options two"><label>Min yards from end zone<input name="yardline_100_min" type="number" min="1" max="99" placeholder="1" /></label><label>Max yards from end zone<input name="yardline_100_max" type="number" min="1" max="99" placeholder="99" /></label></div></div>
           <div className="filter-group"><button type="button">Score margin <span>⌄</span></button><div className="group-options two"><label>Minimum<input name="score_diff_min" type="number" min="-60" max="60" placeholder="-60" onChange={event => setScoreMin(event.target.value)} />{scoreMin && <small className="margin-meaning">{describeMargin(scoreMin)}</small>}</label><label>Maximum<input name="score_diff_max" type="number" min="-60" max="60" placeholder="60" onChange={event => setScoreMax(event.target.value)} />{scoreMax && <small className="margin-meaning">{describeMargin(scoreMax)}</small>}</label></div></div>
@@ -405,6 +387,15 @@ function ScenarioBuilder() {
     const quarterSeconds = Number(values.get("minutes")) * 60 + Number(values.get("seconds"));
     const offenseScore = Number(values.get("offense_score"));
     const defenseScore = Number(values.get("defense_score"));
+    if (quarterSeconds < 1 || quarterSeconds > 900) {
+      setError("Enter a quarter clock between 0:01 and 15:00."); setLoading(false); return;
+    }
+    if (Math.abs(offenseScore - defenseScore) > 50) {
+      setError("The model supports score differences up to 50 points."); setLoading(false); return;
+    }
+    if (Number(values.get("ydstogo")) > 100 - Number(values.get("own_yard"))) {
+      setError("Yards to go cannot exceed the distance to the goal line."); setLoading(false); return;
+    }
     const homeHasBall = values.get("home_has_ball") === "on";
     const effectiveRunoff = builderTimeouts === 0 && runoffMode === "timeout" ? "long" : runoffMode;
     if (effectiveRunoff !== runoffMode) setRunoffMode(effectiveRunoff);
@@ -453,7 +444,7 @@ function ScenarioBuilder() {
         <label>Clock minutes shown<input name="minutes" type="number" min="0" max="15" defaultValue="5" required /></label>
         <label>Clock seconds shown<input name="seconds" type="number" min="0" max="59" defaultValue="0" required /></label>
         <label>Yards to go<input name="ydstogo" type="number" min="0.5" max="40" step="0.5" defaultValue="2" required onChange={event => setBuilderYardsToGo(Number(event.target.value))} /></label>
-        <label>Ball at possession own yard<input name="own_yard" type="number" min="1" max="99" step="0.5" defaultValue="45" required onChange={event => setBuilderOwnYard(Number(event.target.value))} /></label>
+        <label>Yards from own goal line<input name="own_yard" type="number" min="1" max="99" step="0.5" defaultValue="45" required onChange={event => setBuilderOwnYard(Number(event.target.value))} /></label>
         <label>Possession timeouts<select name="offense_timeouts" defaultValue="2" onChange={event => { const value = Number(event.target.value); setBuilderTimeouts(value); if (value === 0 && runoffMode === "timeout") setRunoffMode("long"); }}>{[0,1,2,3].map(n => <option key={n}>{n}</option>)}</select></label>
         <label>Defense timeouts<select name="defense_timeouts" defaultValue="3">{[0,1,2,3].map(n => <option key={n}>{n}</option>)}</select></label>
         <label>Possession-team spread<input name="spread" type="number" min="-30" max="30" step="0.5" defaultValue="-2.5" required /></label>
@@ -478,40 +469,43 @@ function ModelGuide() {
   return <section className="model-guide">
     <div className="panel guide-hero">
       <span className="kicker">Model guide</span>
-      <h2>The fourth down decision model</h2>
-      <p>Going for it, kicking a field goal, and punting can each lead to several results. This project estimates how likely those results are, what the game would look like afterward, and which choice has the highest expected value.</p>
-      <p>Try a situation in the decision game, examine a historical play, or build your own. This guide explains the calculation behind the recommendation.</p>
+      <h2>Comparing fourth down decisions</h2>
+      <p>The engine compares going for it, kicking a field goal, and punting from the same game situation. In Q1 and Q2, it recommends the action with the highest expected point differential at halftime. In Q3 and Q4, it recommends the action with the highest probability of winning.</p>
     </div>
 
     <div className="panel guide-section">
       <div className="guide-section-head"><span className="kicker">01 / The calculation</span><h2>Calculating a recommendation</h2></div>
-      <p className="guide-lead">All three actions start from the same fourth down. Each action model assigns probabilities to its possible results. The transition code turns each result into a new game situation. A value model scores that situation, and the result with the highest probability weighted total becomes the recommendation.</p>
       <div className="pipeline" aria-label="How a fourth down recommendation is calculated">
-        <div><b>1</b><strong>Choose an action</strong><p>Go for it, kick a field goal, or punt.</p></div>
+        <div><b>1</b><strong>Evaluate each action</strong><p>Go for it, kick a field goal, or punt.</p></div>
         <i>→</i>
         <div><b>2</b><strong>Estimate outcomes</strong><p>The action model assigns a probability to each possible result.</p></div>
         <i>→</i>
         <div><b>3</b><strong>Update the game</strong><p>Each result produces a new score, clock, possession, and field position.</p></div>
         <i>→</i>
-        <div><b>4</b><strong>Compare values</strong><p>The value model scores each new situation. Probabilities weight those values.</p></div>
+        <div><b>4</b><strong>Compare values</strong><p>Multiply each value by its probability, then add the results for each action.</p></div>
       </div>
       <div className="guide-equation"><span>For each action</span><strong>Expected value = sum of (outcome probability × value of the resulting situation)</strong></div>
-      <p className="guide-note">The value is win probability in quarters 1, 3, and 4. In quarter 2, it is expected point margin at halftime. The team facing fourth down stays the reference point even when possession changes.</p>
+      <p className="guide-note">For example, suppose a field goal has an 80% chance of leaving the offense ahead by 3 at halftime and a 20% chance of leaving it tied. Its expected halftime margin is 0.80 × 3 + 0.20 × 0 = +2.4 points. The engine compares that value with the expected margins for going for it and punting.</p>
     </div>
 
-    <div className="guide-section-head guide-standalone"><span className="kicker">02 / Action models</span><h2>Action outcome models</h2><p>Each model predicts a distribution of results. The three tasks have different outcomes, so they use different methods.</p></div>
+    <div className="guide-section-head guide-standalone"><span className="kicker">02 / Action models</span><h2>Estimating the possible outcomes</h2></div>
     <div className="guide-grid action-grid">
       <div className="guide-action-stack">
-        <article className="panel guide-card"><span className="action-chip go">Go for it</span><h3>Multinomial logistic regression</h3><p>To evaluate going for it, the engine needs a resulting game state for each possible outcome. The live model assigns probabilities to three outcomes: a failed conversion, a conversion without a touchdown, and a touchdown. It calculates a score for each outcome from yards to go, field position, score, clock, and other information available before the snap. A softmax function turns those scores into probabilities that sum to 100 percent. A separately fitted model handles attempts of two yards or less.</p><p>After assigning those probabilities, the engine builds a game state for each outcome so the win probability or halftime margin model can use it. A touchdown has a defined scoring result, so no yard gain needs to be assumed. For a conversion without a touchdown, the engine assumes a gain of three yards, or enough to pass the first-down marker by half a yard, whichever is greater. For a failed conversion, it assumes no gain and gives the opponent possession at the original line of scrimmage.</p></article>
-        <article className="panel guide-card"><span className="action-chip punt">Punt</span><h3>Multiclass CatBoost</h3><p>The model assigns probabilities to 11 results. Eight describe where the receiving team starts: its own 1–5, 6–10, 11–15, 16–20, 21–30, 31–40, or 41–50 yard line, or in the opponent&apos;s half. The other three are a touchback, a return touchdown, and a kicking team recovery. Blocked punts are handled separately.</p><p>To build a game state for each bounded range, the engine uses its middle yard line. When a range has two middle yards, it uses the lower one: 21–30 becomes the receiving team&apos;s 25-yard line. The open-ended opponent-half range uses its 56-yard line. Touchbacks and the other special outcomes follow their own transition rules.</p><p>I compared logistic regression, XGBoost, and CatBoost for this task. CatBoost had the lowest log loss on the recorded test split, although the scores were close. That comparison is why I retained it; the model does not rely on CatBoost&apos;s special handling of categorical inputs.</p></article>
+        <article className="panel guide-card"><span className="action-chip go">Go for it</span><h3>Multinomial logistic regression</h3><p>The model estimates the probabilities of a failed conversion, a first down without a touchdown, and a touchdown. Multinomial logistic regression gives each outcome a score based on the game situation. A softmax function converts the three scores into probabilities that sum to one.</p>
+          <p>With one or two yards to go, the engine uses a separate regression trained on short attempts. On longer attempts, it uses a regression trained on all distances. This lets field position and the game clock carry different weights on short attempts.</p>
+          <p>On fourth and goal, every successful conversion counts as a touchdown. Otherwise, the engine represents a successful conversion without a touchdown as a gain of three yards or half a yard beyond the marker, whichever is farther. A failed attempt gives the opponent the ball at the original line of scrimmage.</p></article>
+        <article className="panel guide-card"><span className="action-chip punt">Punt</span><h3>Multiclass CatBoost</h3>
+          <p>A 45-yard net punt from the kicking team&apos;s own 20 leaves the opponent at its 35. From midfield, the same gain would pin the opponent at its 5. With less field to work with, a touchback becomes a bigger concern. I tested boosted decision trees because they can learn how the chances of each outcome change across different parts of the field.</p>
+          <p>For unblocked punts, the model predicts a touchback, a return touchdown, a recovery by the kicking team, or one of eight starting positions for the receiving team. Those positions cover its own 1–5, 6–10, 11–15, 16–20, 21–30, 31–40, or 41–50 yard line, plus the opponent&apos;s half.</p>
+          <p>The engine uses the middle of each range to build the next game state, rounding down when needed. For example, 21–30 becomes the 25-yard line. For punts that leave the receiving team across midfield, it uses the opponent&apos;s 44.</p></article>
       </div>
       <article className="panel guide-card">
         <span className="action-chip field_goal">Field goal</span>
         <h3>Distance curve and kicker adjustment</h3>
         <p>The model starts with a league make probability based on kick distance. Logistic regression fits a cubic spline: one smooth curve with pieces spanning 18–27, 27–33, 33–38, 38–44, 44–49, and 49–57 yards. The boundaries come from the training distances. Above 57 yards, a separate rule reduces the 57-yard probability in a straight line to zero at 70 yards.</p>
-        <p>The distance-based baseline gives the model&apos;s current make probability before accounting for the kicker. If the kicker is known, the model adjusts that probability for general ability and long-kick ability:</p>
+        <p>For an unblocked kick, the model adjusts the league estimate for the kicker&apos;s overall accuracy and long distance accuracy.</p>
         <div className="guide-formula" role="math" aria-label="Kicker make probability equals sigmoid of baseline probability log odds plus the general kicker adjustment plus the distance weighted long kick adjustment.">
-          <span>p<sub>make</sub>(d, k) = σ(logit(p<sub>base</sub>(d)) + α<sub>k</sub> + w<sub>long</sub>(d)β<sub>k</sub>)</span>
+          <span>p<sub>make | unblocked</sub>(d, k) = σ(logit(p<sub>base</sub>(d)) + α<sub>k</sub> + w<sub>long</sub>(d)β<sub>k</sub>)</span>
         </div>
         <div className="guide-piecewise" aria-label="Long kick weight: zero through 45 yards; distance minus 45 divided by five between 45 and 50 yards; one from 50 yards onward.">
           <span>w<sub>long</sub>(d) =</span><span className="guide-piecewise-brace" aria-hidden="true">&#123;</span>
@@ -522,41 +516,59 @@ function ModelGuide() {
           <span>σ(logit(p)) = p</span>
           <span>logit(σ(z)) = z</span>
         </div>
-        <p>Logit converts a probability p to log odds z. The model adds the kicker adjustments to those log odds, then σ converts them back to a probability. Above 57 yards, p<sub>base</sub>(d) follows the separate rule that reduces the 57-yard probability to zero at 70 yards.</p>
+        <p>Logit converts a probability to log odds. After the model adds the kicker adjustments, the sigmoid function σ converts the result back to a probability.</p>
         <p>The kicker&apos;s makes and misses are compared with the difficulty of those attempts. Bayesian prior estimates centered on league average limit how far the kicker adjustments move with little data. For an unknown kicker, both kicker adjustments are zero.</p>
-        <p>The final calculation has seven outcome branches: made, missed, and five blocked-kick results. A made kick adds three points and leads to a kickoff. A miss gives the defense possession at the spot of the kick, or its own 20-yard line if that is farther forward. For blocked kicks, the defense&apos;s resulting position is grouped by gain relative to the original line of scrimmage: zero or fewer yards, 1–10, 11–20, 21–40, or 41 or more. Each range uses a representative gain to build its resulting game state. The overall block probability is fixed at 1.8 percent.</p>
+        <p>The engine reserves 1.8% of the probability for blocks. It splits the remaining 98.2% between makes and misses. A make adds three points. A miss gives the defense the ball at the kick spot or its own 20, whichever is farther upfield. Five blocked kick outcomes represent defensive gains of zero or fewer yards, 1–10, 11–20, 21–40, or 41 or more.</p>
       </article>
     </div>
 
     <div className="panel guide-section">
       <div className="guide-section-head"><span className="kicker">03 / Game state transitions</span><h2>Updating the game state</h2></div>
-      <p className="guide-lead">The three action models assign probabilities to possible results, but those results still need to become valid game states before the win probability or halftime margin model can evaluate them. The transition code accounts for time used by the play and possible clock runoff afterward, including timeouts and the two minute warning. It also handles scoring plays, extra points, kickoffs, and the end of a quarter or half.</p>
-      <p className="guide-note">Each resulting state has the correct score, clock, possession, field position, down and distance, and timeouts. When possession changes, the engine converts the value model&apos;s result back to the perspective of the team that originally faced fourth down before comparing the three actions.</p>
+      <p className="guide-lead">On fourth and two at the opponent&apos;s 35, a three-yard gain gives the offense first and ten at the 32. A failed attempt with no gain gives the opponent first and ten at its own 35. The engine also accounts for time used by the play, clock runoff, timeouts, and the two minute warning. A touchdown can lead to an extra point and a kickoff, each with its own possible outcomes.</p>
+      <p className="guide-note">The value models take the perspective of the team with the ball. After a turnover, a predicted halftime lead of 3 for the opponent means a margin of −3 for the original offense. In the second half, a 70% chance of winning for the opponent means 30% for the original offense.</p>
     </div>
 
     <div className="panel guide-section">
       <div className="guide-section-head"><span className="kicker">04 / State value models</span><h2>Win probability and halftime margin</h2></div>
       <div className="guide-grid detail-grid">
-        <article className="guide-value-card"><span>Quarters 1, 3, and 4</span><h3>Win probability</h3><p>A separate logistic regression is fitted for each quarter. It combines game state inputs, then uses a sigmoid function to estimate a chance of winning between zero and 100 percent. Separate fits allow the effects of score and time to vary by quarter. The fourth quarter model also includes score difference multiplied by time remaining.</p><p>For each action, the engine multiplies each outcome&apos;s probability by the resulting win probability and adds the products. The largest expected win probability wins.</p></article>
-        <article className="guide-value-card"><span>Quarter 2</span><h3>Expected halftime margin</h3><p>A Ridge regression estimates the team&apos;s point margin at halftime from the resulting game state. Ridge regression fits weighted inputs while limiting large coefficients. The model includes interactions between time to halftime and both score and field position.</p><p>The same probability weighted calculation is used here, but its values are expected halftime margins in points. The action with the highest expected halftime margin is recommended.</p></article>
+        <article className="guide-value-card"><span>Quarters 1 and 2</span><h3>Expected halftime margin</h3>
+          <p>One Ridge regression uses both quarters to predict the point differential at halftime. Ridge limits the size of the fitted coefficients, which helps when inputs such as game clock and half clock are closely related.</p>
+          <p>First-half win probabilities are shown for comparison. Only the expected halftime margin determines the call.</p></article>
+        <article className="guide-value-card"><span>Quarters 3 and 4</span><h3>Win probability</h3>
+          <p>Both quarters use logistic regression with L2 regularization. Fitting them separately lets the same lead and field position carry different weights in each quarter. The Q4 model also multiplies the score differential by the time remaining.</p>
+          <p>For example, a seven point lead with ten seconds left has a different effect on win probability than the same lead with ten minutes left. The interaction lets the model account for that difference.</p></article>
       </div>
     </div>
 
     <div className="panel guide-section">
-      <div className="guide-section-head"><span className="kicker">05 / Model objective</span><h2>The second quarter objective</h2></div>
-      <p className="guide-lead">A team&apos;s objective changes as the clock runs down. Early in a game, improving the expected score margin is a useful way to value a decision because many possessions remain. Near the end, a team trailing by four needs a touchdown. It may choose a play with a better chance of scoring even if that play also carries a greater risk of a turnover or an opposing touchdown. The play could have a lower expected point margin than a safer option while still giving the team a better chance to win. At that stage, the size of a loss matters less than the chance of avoiding one.</p>
-      <p className="guide-lead">The historical analysis found that second quarter choices, especially near halftime, were more closely associated with halftime margin than with game win probability. That motivated using expected halftime margin for Q2 recommendations. The other quarters use win probability.</p>
+      <div className="guide-section-head"><span className="kicker">05 / Model objective</span><h2>Why the objective changes at halftime</h2></div>
+      <p className="guide-lead">Early in the game, I use the expected halftime lead to compare decisions in points. On the last play of a game, a team down four needs a touchdown. A risky play might give it the best chance to score while also increasing the chance of an interception returned for a touchdown. Losing by four or eleven has the same value to the team. That makes win probability a better fit for this decision.</p>
+      <p className="guide-lead">I chose halftime as a consistent cutoff. In a replay of 2024 and 2025 fourth downs, the margin model matched coaches more often in Q2 (72.6% versus 69.2%) and less often in Q1 (54.2% versus 56.0%). Those seasons contributed to model fitting. These figures describe agreement with coaches. We only observe the outcome of the play each team actually chose.</p>
     </div>
 
     <div className="panel guide-section">
       <div className="guide-section-head"><span className="kicker">06 / Model inputs</span><h2>Features used by the models</h2></div>
       <ul className="feature-list">
         <li><strong>Pregame spread and point total.</strong> The spread is expressed from the team with the ball&apos;s perspective. Both inputs are used by the go, win probability, and halftime margin models.</li>
-        <li><strong>Yards-to-go category.</strong> The go model uses exact yards to go and a category of 1–5, 6–9, or 10+ yards. A separate go model handles attempts needing two yards or less.</li>
-        <li><strong>Scoring-state index.</strong> A tie is 0. Margins of 1–3, 4–8, 9–11, and 12–15 points become 1, 2, 3, and 4; larger margins are divided by 3.5. Leads are positive and deficits negative. The win probability models use this value.</li>
+        <li><strong>Yards-to-go category.</strong> The go model uses exact yards to go and a category of 1–5, 6–9, or 10+ yards. The categories let the regression capture changes between distance ranges.</li>
+        <li><strong>Scoring-state index.</strong> A tie is 0. Margins of 1–3, 4–8, 9–11, and 12–15 points become 1, 2, 3, and 4. Larger margins are divided by 3.5. Leads are positive and deficits negative. The win probability models use this value.</li>
         <li><strong>Score × game time.</strong> The fourth-quarter win probability model uses score difference multiplied by game seconds remaining.</li>
         <li><strong>Score and field position × time to halftime.</strong> The halftime margin model uses both interactions with seconds remaining in the half.</li>
+        <li><strong>Field position for conversion attempts.</strong> The go model treats every spot in the offense&apos;s own half as midfield. Inside the opponent&apos;s half, it uses the actual distance to the goal line.</li>
       </ul>
+    </div>
+    <div className="panel guide-section evaluation">
+      <div className="guide-section-head"><span className="kicker">07 / Validation</span><h2>Model evaluation</h2></div>
+      <p>I compared the models on later seasons using the same plays for each candidate within a comparison. Lower scores are better. Log loss penalizes assigning a low probability to the observed outcome. Root mean squared error measures prediction error in points.</p>
+      <dl>
+        <dt>Go for it</dt><dd>On 2024 and 2025 attempts, adding the short-yardage regression reduced log loss from 0.763 to 0.759. The improvement was small.</dd>
+        <dt>Field goal</dt><dd>The league distance curve predicted an average make rate of 83.5% across 2,263 unblocked kicks in 2024 and 2025. Kickers made 86.5%. This comparison measures the curve before individual kicker adjustments.</dd>
+        <dt>Punt</dt><dd>I trained on earlier seasons and evaluated each year from 2020 through 2025. CatBoost had the lowest mean log loss at 1.7182, compared with 1.7257 for XGBoost and 1.7257 for logistic regression. CatBoost beat XGBoost in all six seasons and logistic regression in five.</dd>
+        <dt>Halftime margin</dt><dd>In 2023, Ridge had a root mean squared error of 7.49 points, compared with 7.54 for XGBoost and 8.21 for using the current margin alone.</dd>
+        <dt>Win probability</dt><dd>Across all quarters in 2024 and 2025, adding the scoring index alongside the raw point differential changed log loss from 0.4478 to 0.4476. The two approaches performed nearly identically.</dd>
+      </dl>
+      <p>These results come from individual experiments before the final models were fitted through 2025. Only one action is observed per play. We can measure how well the models predict those outcomes, but we cannot count how often an alternative call would have won the game.</p>
+      <a href="https://github.com/Jakebohane24/fourth-down-decision-model/tree/main/reports">View the evaluation reports on GitHub</a>
     </div>
   </section>;
 }
@@ -564,10 +576,10 @@ function ModelGuide() {
 export default function Home() {
   const [mode, setMode] = useState<"game" | "explorer" | "builder" | "guide">("game");
   return <main>
-    <header className="hero"><div><div className="eyebrow">Fourth Down Decision Lab</div><h1>Fourth down decisions</h1><p>Compare your decision with the model and investigate fourth downs from NFL games.</p></div>
+    <header className="hero"><h1>Fourth Down Decision Lab</h1>
       <nav><button className={mode === "game" ? "active" : ""} onClick={() => setMode("game")}>Decision game</button><button className={mode === "explorer" ? "active" : ""} onClick={() => setMode("explorer")}>Scenario explorer</button><button className={mode === "builder" ? "active" : ""} onClick={() => setMode("builder")}>Scenario builder</button><button className={mode === "guide" ? "active" : ""} onClick={() => setMode("guide")}>How it works</button></nav>
     </header>
     {mode === "game" ? <GuessGame /> : mode === "explorer" ? <Explorer /> : mode === "builder" ? <ScenarioBuilder /> : <ModelGuide />}
-    <footer><span>Decision quality, not outcome hindsight.</span><span>Historical plays: nflverse 2016–2025</span></footer>
+    <footer><span>Jake Bohane · <a href="https://github.com/Jakebohane24/fourth-down-decision-model">GitHub</a></span><span>Play data from <a href="https://github.com/nflverse/nflverse-data">nflverse</a> · 2016–2025</span></footer>
   </main>;
 }

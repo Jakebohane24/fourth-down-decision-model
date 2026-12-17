@@ -14,7 +14,6 @@ from api.schemas import (
 )
 from src.decision_engine import DecisionEngine
 from src.historical_scenarios import HistoricalScenarioStore, ScenarioFilters
-from src.prediction_index import DEFAULT_PREDICTION_DATABASE
 
 
 def create_app() -> FastAPI:
@@ -37,7 +36,7 @@ def create_app() -> FastAPI:
     engine = DecisionEngine()
     scenarios = HistoricalScenarioStore()
     prediction_database = Path(
-        os.getenv("NFL_PREDICTION_DB", str(DEFAULT_PREDICTION_DATABASE))
+        os.getenv("NFL_PREDICTION_DB", str(Path(__file__).resolve().parents[1] / "data" / "deployment_predictions.sqlite"))
     ).expanduser().resolve()
 
     @application.get("/health", response_model=HealthResponse)

@@ -28,46 +28,46 @@ def parse_args():
     return parser.parse_args()
 
 
+def punt_metrics(model, frame):
+    probabilities = model.predict_proba(frame)
+    target = frame["outcome_class"].to_numpy()
+    weights = frame["game_weight"].to_numpy()
+    one_hot = np.column_stack(
+        [target == name for name in PUNT_OUTCOME_CLASSES]
+    ).astype(float)
+    positions = {name: index for index, name in enumerate(PUNT_OUTCOME_CLASSES)}
+    observed = np.clip(
+        probabilities[np.arange(len(frame)), [positions[name] for name in target]],
+        1e-12, 1.0,
+    )
+    return {
+        "rows": len(frame),
+        "multiclass_log_loss": float(np.average(-np.log(observed), weights=weights)),
+        "multiclass_brier": float(np.average(
+            np.sum((probabilities - one_hot) ** 2, axis=1), weights=weights
+        )),
+        "class_brier": {
+            name: float(np.average(
+                (probabilities[:, index] - one_hot[:, index]) ** 2,
+                weights=weights,
+            ))
+            for index, name in enumerate(PUNT_OUTCOME_CLASSES)
+        },
+        "class_rows": {
+            name: int((target == name).sum()) for name in PUNT_OUTCOME_CLASSES
+        },
+    }
+
 def evaluate(model, partitions):
     model.fit(partitions["train"])
 
-    def metrics(frame):
-        probabilities = model.predict_proba(frame)
-        target = frame["outcome_class"].to_numpy()
-        weights = frame["game_weight"].to_numpy()
-        one_hot = np.column_stack(
-            [target == name for name in PUNT_OUTCOME_CLASSES]
-        ).astype(float)
-        positions = {name: index for index, name in enumerate(PUNT_OUTCOME_CLASSES)}
-        observed = np.clip(
-            probabilities[np.arange(len(frame)), [positions[name] for name in target]],
-            1e-12, 1.0,
-        )
-        return {
-            "rows": len(frame),
-            "multiclass_log_loss": float(np.average(-np.log(observed), weights=weights)),
-            "multiclass_brier": float(np.average(
-                np.sum((probabilities - one_hot) ** 2, axis=1), weights=weights
-            )),
-            "class_brier": {
-                name: float(np.average(
-                    (probabilities[:, index] - one_hot[:, index]) ** 2,
-                    weights=weights,
-                ))
-                for index, name in enumerate(PUNT_OUTCOME_CLASSES)
-            },
-            "class_rows": {
-                name: int((target == name).sum()) for name in PUNT_OUTCOME_CLASSES
-            },
-        }
-
     report = {
-        "validation": metrics(partitions["validation"]),
-        "test": metrics(partitions["test"]),
+        "validation": punt_metrics(model, partitions["validation"]),
+        "test": punt_metrics(model, partitions["test"]),
         "test_by_season": {},
     }
     for season, frame in partitions["test"].groupby("season"):
-        report["test_by_season"][str(int(season))] = metrics(frame)
+        report["test_by_season"][str(int(season))] = punt_metrics(model, frame)
     return report
 
 

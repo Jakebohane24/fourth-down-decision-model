@@ -18,3 +18,5 @@ artifacts/*
 web/.next/
 web/node_modules/
 web/.env.local
+
+.ipynb_checkpoints/

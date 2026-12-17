@@ -52,11 +52,30 @@ def test_q2_decision_uses_halftime_margin_objective(state: DecisionRequest) -> N
     ).action
 
 
-def test_q1_decision_keeps_wp_objective(state: DecisionRequest) -> None:
-    request = state.model_copy(update={"game_seconds_remaining": 2800})
-    result = DecisionEngine().decide(request)
+@pytest.mark.parametrize("clock", [3200, 2701, 2700, 1801])
+def test_first_half_policy_and_branches(state, clock):
+    request = state.model_copy(update={"game_seconds_remaining": clock, "yardline_100": 35,
+        "score_differential": -2, "home_team_has_ball": True, "defense_timeouts": 1})
+    engine = DecisionEngine()
+    result = engine.decide(request)
+    reference = engine.evaluate_halftime_margin(request)
+    assert result.decision_objective == "halftime_margin"
+    assert result.recommendation == max(reference, key=reference.get)
+    assert result.timeout_after_conversion_wp_gain is None
+    assert result.break_even_conversion_probability is None
+    for action in result.actions:
+        assert action.expected_halftime_margin == pytest.approx(reference[action.action])
+    if clock == 3200:
+        assert result.recommendation == "go"
+        assert max(result.actions, key=lambda a: a.expected_win_probability).action == "field_goal"
+
+
+@pytest.mark.parametrize("clock", [1800, 900])
+def test_second_half_uses_wp(state, clock):
+    result = DecisionEngine().decide(state.model_copy(update={"game_seconds_remaining": clock}))
     assert result.decision_objective == "win_probability"
-    assert all(action.expected_halftime_margin is None for action in result.actions)
+    assert all(a.expected_halftime_margin is None for a in result.actions)
+    assert result.recommendation == max(result.actions, key=lambda a: a.expected_win_probability).action
 
 
 def test_shorter_distance_increases_prototype_go_value(state: DecisionRequest) -> None:

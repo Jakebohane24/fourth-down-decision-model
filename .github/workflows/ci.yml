@@ -13,8 +13,8 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: pytest -q
+      - run: pip install -r requirements-api.txt -r requirements-model.txt
+      - run: python -m pytest -q
 
   web:
     runs-on: ubuntu-latest

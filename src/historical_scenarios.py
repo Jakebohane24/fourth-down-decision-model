@@ -9,9 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-DEFAULT_DATABASE = Path(
-    "/Users/jakebohane/anaconda_projects/MLProjects/NFL_Project2_clean/data/nfl.db"
-)
+DEFAULT_DATABASE = Path(__file__).resolve().parents[1] / "data" / "deployment_nfl.sqlite"
 
 
 @dataclass(frozen=True)
